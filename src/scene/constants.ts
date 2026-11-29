@@ -1,6 +1,10 @@
 export const DARK_BACKGROUND_HEX = 0x1b1b1b;
+export const LIGHT_BACKGROUND_HEX = 0xf6f3eb;
 
 export const ORB_SURFACE_HEX = 0x101114;
+export const SOLAR_ORB_SURFACE_HEX = 0xf7e3a6;
+export const SOLAR_ORB_EMISSIVE_HEX = 0xefbe58;
+export const SOLAR_HALO_HEX = 0xffe8a3;
 
 export const ORB_RADIUS = 1.32;
 export const ORB_WIDTH_SEGMENTS = 64;
@@ -26,6 +30,9 @@ export const ELECTRIC_ARC_COUNT = 7;
 export const ELECTRIC_ARC_SEGMENTS = 14;
 export const ELECTRIC_CORE_HEX = 0xdbeafe;
 export const ELECTRIC_ACCENT_HEX = 0x93c5fd;
+
+export const SOLAR_PARTICLE_COUNT = 130;
+export const SOLAR_PARTICLE_HEX = 0xe8b954;
 
 export const SATELLITE_RADIUS = 0.31;
 export const SATELLITE_ORBIT_RADIUS = 2.26;

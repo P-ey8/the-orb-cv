@@ -28,6 +28,7 @@ export interface SatelliteOrbsResources {
   hitMeshes: THREE.Mesh[];
   getState: () => SatelliteOrbitState;
   toggle: (reducedMotion: boolean) => void;
+  retract: (reducedMotion: boolean) => void;
   setHoveredMesh: (mesh: THREE.Object3D | null) => void;
   getHoveredDefinition: () => JojoSymbolDefinition | null;
   getDefinitionForMesh: (
@@ -665,6 +666,7 @@ export function createSatelliteOrbs(
     hitMeshes,
     getState: () => orbitState,
     toggle,
+    retract,
     setHoveredMesh,
     getHoveredDefinition: () =>
       hoveredIndex !== null

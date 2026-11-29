@@ -3,12 +3,13 @@ import {
   createOrbStage,
   type OrbStageController,
 } from '../scene/OrbStageController';
-import type { PuzzleProgressSnapshot } from '../types/orb';
+import type { PuzzleProgressSnapshot, UniverseState } from '../types/orb';
 
 export interface OrbCanvasProps {
   onControllerReady?: (controller: OrbStageController | null) => void;
   onSnapshotChange?: (snapshot: PuzzleProgressSnapshot) => void;
   onPuzzleSolved?: () => void;
+  onUniverseStateChange?: (state: UniverseState) => void;
 }
 
 function isWebGLAvailable(): boolean {
@@ -57,6 +58,7 @@ export function OrbCanvas({
   onControllerReady,
   onSnapshotChange,
   onPuzzleSolved,
+  onUniverseStateChange,
 }: OrbCanvasProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const [webglSupported] = useState<boolean>(() => isWebGLAvailable());
@@ -65,6 +67,7 @@ export function OrbCanvas({
     onControllerReady,
     onSnapshotChange,
     onPuzzleSolved,
+    onUniverseStateChange,
   });
 
   useEffect(() => {
@@ -72,8 +75,14 @@ export function OrbCanvas({
       onControllerReady,
       onSnapshotChange,
       onPuzzleSolved,
+      onUniverseStateChange,
     };
-  }, [onControllerReady, onSnapshotChange, onPuzzleSolved]);
+  }, [
+    onControllerReady,
+    onSnapshotChange,
+    onPuzzleSolved,
+    onUniverseStateChange,
+  ]);
 
   useEffect(() => {
     const container = containerRef.current;
@@ -88,6 +97,9 @@ export function OrbCanvas({
         },
         onPuzzleSolved: () => {
           callbacksRef.current.onPuzzleSolved?.();
+        },
+        onUniverseStateChange: (state) => {
+          callbacksRef.current.onUniverseStateChange?.(state);
         },
       });
 
@@ -107,7 +119,7 @@ export function OrbCanvas({
       ref={containerRef}
       className="orb-stage"
       role="img"
-      aria-label="Sphère centrale noire interactive flottant dans un espace sombre minimaliste"
+      aria-label="Sphère centrale interactive THE ORB"
     >
       {!webglSupported ? (
         <div className="orb-fallback" role="alert">

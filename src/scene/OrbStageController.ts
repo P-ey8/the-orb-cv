@@ -5,6 +5,7 @@ import type {
   PuzzleProgressSnapshot,
   SatelliteOrbitState,
   SymbolOrder,
+  UniverseState,
 } from '../types/orb';
 import {
   CAMERA_BASE_DISTANCE,
@@ -15,6 +16,7 @@ import {
   DOUBLE_TAP_MAX_DELAY_MS,
   DOUBLE_TAP_MAX_DISTANCE_PX,
   DRAG_CLICK_THRESHOLD_PX,
+  LIGHT_BACKGROUND_HEX,
   MAX_PIXEL_RATIO,
   ORB_AMBIENT_ROTATION_X,
   ORB_AMBIENT_ROTATION_Y,
@@ -29,10 +31,12 @@ import { createMainOrb } from './createMainOrb';
 import { createPuzzleBeams } from './createPuzzleBeams';
 import { createSatelliteOrbs } from './createSatelliteOrbs';
 import { createSceneLighting } from './createSceneLighting';
+import { createSolarAtmosphere } from './createSolarAtmosphere';
 
 export interface OrbStageCallbacks {
   onSnapshotChange?: (snapshot: PuzzleProgressSnapshot) => void;
   onPuzzleSolved?: () => void;
+  onUniverseStateChange?: (state: UniverseState) => void;
 }
 
 export interface OrbStageController {
@@ -42,6 +46,7 @@ export interface OrbStageController {
   triggerDirectUnlock: () => void;
   highlightNextHint: () => void;
   resetPuzzle: () => void;
+  returnToDarkUniverse: () => void;
   dispose: () => void;
 }
 
@@ -50,16 +55,20 @@ const WORLD_AXIS_Y = new THREE.Vector3(0, 1, 0);
 const Z_ZERO_PLANE = new THREE.Plane(new THREE.Vector3(0, 0, 1), 0);
 
 /**
- * Initialise et anime la scène WebGL jusqu'à la Phase 4 :
- * sphère centrale vivante, aura électrique, 9 sphères symboliques mélangées,
- * énigme de liaison 1→9 (clic successif & drag-to-connect) et impulsion d'accès.
+ * Initialise et anime la scène WebGL jusqu'à la Phase 5 :
+ * univers sombre interactif (sphère, aura électrique, 9 symboles JoJo, énigme 1→9)
+ * et transition lumineuse apaisante vers l'atmosphère solaire.
  */
 export function createOrbStage(
   container: HTMLElement,
   callbacks: OrbStageCallbacks = {},
 ): OrbStageController {
+  const darkBgColor = new THREE.Color(DARK_BACKGROUND_HEX);
+  const lightBgColor = new THREE.Color(LIGHT_BACKGROUND_HEX);
+  const workingBgColor = new THREE.Color(DARK_BACKGROUND_HEX);
+
   const scene = new THREE.Scene();
-  scene.background = new THREE.Color(DARK_BACKGROUND_HEX);
+  scene.background = workingBgColor;
 
   const width = Math.max(container.clientWidth, 1);
   const height = Math.max(container.clientHeight, 1);
@@ -99,13 +108,17 @@ export function createOrbStage(
   mainOrb.pivot.add(hoverLight);
 
   const puzzleBeams = createPuzzleBeams();
+  const solarAtmosphere = createSolarAtmosphere();
 
   let isDisposed = false;
   let validatedCount = 0;
   let errorCount = 0;
   let isPuzzleSolved = false;
+  let universeState: UniverseState = 'dark';
   let currentHoveredSymbol: JojoSymbolDefinition | null = null;
   let currentOrbitState: SatelliteOrbitState = 'hidden';
+  let transitionTimeline: gsap.core.Timeline | null = null;
+  const solarTransition = { value: 0 };
 
   const emitSnapshot = (): void => {
     if (isDisposed) {
@@ -118,6 +131,20 @@ export function createOrbStage(
       hoveredSymbol: currentHoveredSymbol,
       solved: isPuzzleSolved,
     });
+  };
+
+  const setUniverseState = (next: UniverseState): void => {
+    if (universeState === next) {
+      return;
+    }
+    universeState = next;
+    callbacks.onUniverseStateChange?.(next);
+  };
+
+  const applySolarProgress = (progress: number): void => {
+    workingBgColor.copy(darkBgColor).lerp(lightBgColor, progress);
+    mainOrb.setSolarProgress(progress);
+    lighting.setSolarProgress(progress);
   };
 
   const render = (): void => {
@@ -139,6 +166,7 @@ export function createOrbStage(
 
   scene.add(
     lighting.group,
+    solarAtmosphere.group,
     mainOrb.pivot,
     satelliteOrbs.group,
     puzzleBeams.group,
@@ -187,6 +215,8 @@ export function createOrbStage(
   const findClosestHit = (): THREE.Intersection | null => {
     raycaster.setFromCamera(pointerNdc, camera);
     const targets: THREE.Object3D[] =
+      universeState === 'dark' &&
+      !isPuzzleSolved &&
       satelliteOrbs.getState() === 'deployed'
         ? [mainOrb.mesh, ...satelliteOrbs.hitMeshes]
         : [mainOrb.mesh];
@@ -196,15 +226,18 @@ export function createOrbStage(
   };
 
   const syncCursorAndHover = (): void => {
-    const orbActive = isOrbHovered || isOrbDragging || isPuzzleSolved;
+    const inDarkInteractive = universeState === 'dark' && !isPuzzleSolved;
+    const orbActive = inDarkInteractive && (isOrbHovered || isOrbDragging);
     electricAura.setActive(orbActive);
 
-    gsap.to(hoverLight, {
-      intensity: isPuzzleSolved ? 3.8 : orbActive ? 2.4 : 0,
-      duration: isPuzzleSolved ? 0.5 : orbActive ? 0.45 : 0.7,
-      ease: 'power2.out',
-      overwrite: 'auto',
-    });
+    if (universeState === 'dark') {
+      gsap.to(hoverLight, {
+        intensity: isPuzzleSolved ? 3.8 : orbActive ? 2.4 : 0,
+        duration: isPuzzleSolved ? 0.5 : orbActive ? 0.45 : 0.7,
+        ease: 'power2.out',
+        overwrite: 'auto',
+      });
+    }
 
     if (isOrbDragging) {
       canvas.style.cursor = 'grabbing';
@@ -212,7 +245,10 @@ export function createOrbStage(
       canvas.style.cursor = 'crosshair';
     } else if (isOrbHovered) {
       canvas.style.cursor = 'grab';
-    } else if (satelliteOrbs.getHoveredDefinition() !== null) {
+    } else if (
+      inDarkInteractive &&
+      satelliteOrbs.getHoveredDefinition() !== null
+    ) {
       canvas.style.cursor = 'pointer';
     } else {
       canvas.style.cursor = 'default';
@@ -233,9 +269,10 @@ export function createOrbStage(
     isLinkingDrag = false;
     puzzleBeams.setPreview(null, null);
     puzzleBeams.flashCompletion(reducedMotion);
+    setUniverseState('transitioning');
 
     hoverLight.color.setHex(0xf4d27a);
-    syncCursorAndHover();
+    electricAura.setActive(false);
 
     if (!reducedMotion) {
       gsap.killTweensOf(mainOrb.mesh.scale);
@@ -253,6 +290,56 @@ export function createOrbStage(
         },
       );
     }
+
+    transitionTimeline?.kill();
+    const timeline = gsap.timeline({
+      onComplete: () => {
+        setUniverseState('light');
+      },
+    });
+    transitionTimeline = timeline;
+
+    const dissolveAt = reducedMotion ? 0.1 : 0.42;
+    const transformAt = reducedMotion ? 0.14 : 0.56;
+    const transformDuration = reducedMotion ? 0.3 : 1.45;
+
+    timeline.call(
+      () => {
+        puzzleBeams.clearBeams(true);
+        if (satelliteOrbs.getState() !== 'hidden') {
+          satelliteOrbs.retract(reducedMotion);
+        }
+        gsap.to(hoverLight, {
+          intensity: 0,
+          duration: 0.55,
+          ease: 'power2.out',
+          overwrite: 'auto',
+        });
+      },
+      [],
+      dissolveAt,
+    );
+
+    timeline.to(
+      solarTransition,
+      {
+        value: 1,
+        duration: transformDuration,
+        ease: 'power2.inOut',
+        onUpdate: () => {
+          applySolarProgress(solarTransition.value);
+        },
+      },
+      transformAt,
+    );
+
+    timeline.call(
+      () => {
+        solarAtmosphere.setActive(true, reducedMotion);
+      },
+      [],
+      transformAt + transformDuration * 0.25,
+    );
 
     emitSnapshot();
     callbacks.onPuzzleSolved?.();
@@ -300,6 +387,7 @@ export function createOrbStage(
 
   const updatePreviewBeam = (): void => {
     if (
+      universeState !== 'dark' ||
       isPuzzleSolved ||
       satelliteOrbs.getState() !== 'deployed' ||
       validatedCount <= 0 ||
@@ -339,14 +427,13 @@ export function createOrbStage(
   };
 
   const triggerOrbToggle = (): void => {
-    if (isPuzzleSolved) {
+    if (isPuzzleSolved || universeState !== 'dark') {
       return;
     }
 
     const reducedMotion = reducedMotionQuery.matches;
     const prevState = satelliteOrbs.getState();
 
-    // Réinitialise une séquence partielle si l'utilisateur replie les sphères
     if (prevState === 'deployed' || prevState === 'ejecting') {
       validatedCount = 0;
       isLinkingDrag = false;
@@ -491,7 +578,12 @@ export function createOrbStage(
     }
 
     const satDef = satelliteOrbs.getDefinitionForMesh(hit.object);
-    if (satDef && !isPuzzleSolved && satelliteOrbs.getState() === 'deployed') {
+    if (
+      satDef &&
+      universeState === 'dark' &&
+      !isPuzzleSolved &&
+      satelliteOrbs.getState() === 'deployed'
+    ) {
       satelliteOrbs.setHoveredMesh(hit.object);
       syncHoveredSymbolState(satDef);
 
@@ -552,7 +644,7 @@ export function createOrbStage(
       canvas.releasePointerCapture(event.pointerId);
     }
 
-    if (wasCleanTap) {
+    if (wasCleanTap && universeState === 'dark' && !isPuzzleSolved) {
       const now = performance.now();
       const tapDistance = Math.hypot(
         event.clientX - lastOrbTapX,
@@ -646,6 +738,7 @@ export function createOrbStage(
     }
 
     electricAura.update(deltaTime, elapsedTime);
+    solarAtmosphere.update(deltaTime, elapsedTime, reducedMotion);
     satelliteOrbs.update(elapsedTime, camera.quaternion);
     updatePreviewBeam();
     puzzleBeams.update(
@@ -710,7 +803,7 @@ export function createOrbStage(
   };
 
   const triggerDirectUnlock = (): void => {
-    if (isDisposed || isPuzzleSolved) {
+    if (isDisposed || isPuzzleSolved || universeState !== 'dark') {
       return;
     }
     if (satelliteOrbs.getState() === 'deployed') {
@@ -720,7 +813,7 @@ export function createOrbStage(
   };
 
   const highlightNextHint = (): void => {
-    if (isDisposed || isPuzzleSolved) {
+    if (isDisposed || isPuzzleSolved || universeState !== 'dark') {
       return;
     }
     if (satelliteOrbs.getState() === 'hidden') {
@@ -744,6 +837,34 @@ export function createOrbStage(
     satelliteOrbs.setValidatedUpTo(0);
     syncCursorAndHover();
     emitSnapshot();
+  };
+
+  const returnToDarkUniverse = (): void => {
+    if (isDisposed || universeState === 'dark') {
+      return;
+    }
+
+    const reducedMotion = reducedMotionQuery.matches;
+    transitionTimeline?.kill();
+    setUniverseState('transitioning');
+    solarAtmosphere.setActive(false, reducedMotion);
+
+    const timeline = gsap.timeline({
+      onComplete: () => {
+        resetPuzzle();
+        setUniverseState('dark');
+      },
+    });
+    transitionTimeline = timeline;
+
+    timeline.to(solarTransition, {
+      value: 0,
+      duration: reducedMotion ? 0.25 : 0.95,
+      ease: 'power2.inOut',
+      onUpdate: () => {
+        applySolarProgress(solarTransition.value);
+      },
+    });
   };
 
   canvas.addEventListener('pointermove', handlePointerMove);
@@ -776,6 +897,7 @@ export function createOrbStage(
     triggerDirectUnlock,
     highlightNextHint,
     resetPuzzle,
+    returnToDarkUniverse,
     dispose: () => {
       if (isDisposed) {
         return;
@@ -783,7 +905,8 @@ export function createOrbStage(
       isDisposed = true;
 
       stopLoop();
-      gsap.killTweensOf([hoverLight, mainOrb.mesh.scale]);
+      transitionTimeline?.kill();
+      gsap.killTweensOf([hoverLight, mainOrb.mesh.scale, solarTransition]);
 
       resizeObserver.disconnect();
       window.removeEventListener('resize', resize);
@@ -798,12 +921,14 @@ export function createOrbStage(
 
       scene.remove(
         lighting.group,
+        solarAtmosphere.group,
         mainOrb.pivot,
         satelliteOrbs.group,
         puzzleBeams.group,
       );
       hoverLight.dispose();
       electricAura.dispose();
+      solarAtmosphere.dispose();
       puzzleBeams.dispose();
       satelliteOrbs.dispose();
       mainOrb.dispose();

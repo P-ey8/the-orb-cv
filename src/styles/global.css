@@ -40,6 +40,11 @@ body,
   height: 100dvh;
   overflow: hidden;
   background-color: var(--color-dark-bg);
+  transition: background-color 1.2s ease;
+}
+
+.orb-app[data-universe='light'] {
+  background-color: var(--color-light-bg);
 }
 
 .orb-stage {
@@ -207,6 +212,70 @@ body,
   outline: none;
 }
 
+.light-hud {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem;
+  animation: lightHudFadeIn 0.8s ease forwards;
+}
+
+.light-hud__whisper {
+  margin: 0;
+  padding: 0.45rem 1rem;
+  border-radius: 999px;
+  background-color: rgba(255, 252, 245, 0.72);
+  border: 1px solid rgba(28, 27, 24, 0.1);
+  backdrop-filter: blur(8px);
+  font-size: 0.8125rem;
+  letter-spacing: 0.06em;
+  color: rgba(28, 27, 24, 0.78);
+  text-align: center;
+}
+
+.light-hud__return-btn {
+  pointer-events: auto;
+  align-self: flex-end;
+  appearance: none;
+  border: 1px solid rgba(28, 27, 24, 0.16);
+  background-color: rgba(255, 252, 245, 0.76);
+  backdrop-filter: blur(8px);
+  color: rgba(28, 27, 24, 0.84);
+  border-radius: 999px;
+  padding: 0.48rem 0.95rem;
+  font-family: inherit;
+  font-size: 0.78rem;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.light-hud__return-btn:hover,
+.light-hud__return-btn:focus-visible {
+  background-color: rgba(244, 210, 122, 0.28);
+  border-color: rgba(28, 27, 24, 0.32);
+  color: var(--color-light-text);
+  outline: none;
+}
+
+@keyframes lightHudFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 .puzzle-hud {
   position: absolute;
   inset: 0;
@@ -329,4 +398,68 @@ body,
   border-color: rgba(244, 210, 122, 0.48);
   color: var(--color-dark-text);
   outline: none;
+}
+
+.light-hud {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem;
+  animation: lightHudFadeIn 0.8s ease forwards;
+}
+
+.light-hud__whisper {
+  margin: 0;
+  padding: 0.45rem 1rem;
+  border-radius: 999px;
+  background-color: rgba(255, 252, 245, 0.72);
+  border: 1px solid rgba(28, 27, 24, 0.1);
+  backdrop-filter: blur(8px);
+  font-size: 0.8125rem;
+  letter-spacing: 0.06em;
+  color: rgba(28, 27, 24, 0.78);
+  text-align: center;
+}
+
+.light-hud__return-btn {
+  pointer-events: auto;
+  align-self: flex-end;
+  appearance: none;
+  border: 1px solid rgba(28, 27, 24, 0.16);
+  background-color: rgba(255, 252, 245, 0.76);
+  backdrop-filter: blur(8px);
+  color: rgba(28, 27, 24, 0.84);
+  border-radius: 999px;
+  padding: 0.48rem 0.95rem;
+  font-family: inherit;
+  font-size: 0.78rem;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.light-hud__return-btn:hover,
+.light-hud__return-btn:focus-visible {
+  background-color: rgba(244, 210, 122, 0.28);
+  border-color: rgba(28, 27, 24, 0.32);
+  color: var(--color-light-text);
+  outline: none;
+}
+
+@keyframes lightHudFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
