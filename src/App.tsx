@@ -2,6 +2,7 @@ import { useCallback, useRef, useState } from 'react';
 import { OrbCanvas } from './components/OrbCanvas';
 import { PuzzleHud } from './components/PuzzleHud';
 import { RadialNavMenu } from './components/RadialNavMenu';
+import { CV_DATA } from './data/cvData';
 import type { OrbStageController } from './scene/OrbStageController';
 import type {
   NavCategoryId,
@@ -22,6 +23,9 @@ export function App() {
   const [universe, setUniverse] = useState<UniverseState>('dark');
   const [activeCategoryId, setActiveCategoryId] =
     useState<NavCategoryId | null>(null);
+  const [activeSubcategoryId, setActiveSubcategoryId] = useState<string | null>(
+    null,
+  );
   const [snapshot, setSnapshot] =
     useState<PuzzleProgressSnapshot>(INITIAL_SNAPSHOT);
 
@@ -47,13 +51,21 @@ export function App() {
   const handleSelectCategory = useCallback(
     (categoryId: NavCategoryId | null) => {
       setActiveCategoryId(categoryId);
+      setActiveSubcategoryId(
+        categoryId ? (CV_DATA[categoryId].items[0]?.id ?? null) : null,
+      );
       stageControllerRef.current?.setNavigationFocus(categoryId !== null);
     },
     [],
   );
 
+  const handleSelectSubcategory = useCallback((subcategoryId: string) => {
+    setActiveSubcategoryId(subcategoryId);
+  }, []);
+
   const handleReturnToDark = useCallback(() => {
     setActiveCategoryId(null);
+    setActiveSubcategoryId(null);
     stageControllerRef.current?.returnToDarkUniverse();
   }, []);
 
@@ -77,7 +89,9 @@ export function App() {
       {universe === 'light' ? (
         <RadialNavMenu
           activeCategoryId={activeCategoryId}
+          activeSubcategoryId={activeSubcategoryId}
           onSelectCategory={handleSelectCategory}
+          onSelectSubcategory={handleSelectSubcategory}
           onReturnToDark={handleReturnToDark}
         />
       ) : null}

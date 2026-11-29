@@ -1,11 +1,15 @@
 import gsap from 'gsap';
 import { useEffect, useRef, type CSSProperties } from 'react';
+import { CV_DATA } from '../data/cvData';
 import { NAV_CATEGORIES } from '../data/navigation';
 import type { NavCategoryId } from '../types/orb';
+import { SubcategoryMenu } from './SubcategoryMenu';
 
 export interface RadialNavMenuProps {
   activeCategoryId: NavCategoryId | null;
+  activeSubcategoryId: string | null;
   onSelectCategory: (categoryId: NavCategoryId | null) => void;
+  onSelectSubcategory: (subcategoryId: string) => void;
   onReturnToDark: () => void;
 }
 
@@ -16,11 +20,14 @@ interface RadialCssVars extends CSSProperties {
 
 /**
  * Menu principal rayonnant autour de la sphère lumineuse :
- * alimenté exclusivement par `NAV_CATEGORIES` (src/data/navigation.ts).
+ * alimenté exclusivement par `NAV_CATEGORIES` (src/data/navigation.ts)
+ * et `CV_DATA` (src/data/cvData.ts) pour ses sous-catégories dynamiques.
  */
 export function RadialNavMenu({
   activeCategoryId,
+  activeSubcategoryId,
   onSelectCategory,
+  onSelectSubcategory,
   onReturnToDark,
 }: RadialNavMenuProps) {
   const navRef = useRef<HTMLElement | null>(null);
@@ -146,33 +153,15 @@ export function RadialNavMenu({
       </nav>
 
       {activeCategory ? (
-        <section
-          className="radial-preview-card"
-          aria-label={`Section ${activeCategory.label}`}
-        >
-          <header className="radial-preview-card__header">
-            <p className="radial-preview-card__eyebrow">Section active</p>
-            <h2 className="radial-preview-card__title">
-              {activeCategory.label}
-            </h2>
-          </header>
-          <p className="radial-preview-card__desc">
-            {activeCategory.shortDescription}
-          </p>
-          <p className="radial-preview-card__note">
-            Les sous-catégories dynamiques et gabarits de contenu seront
-            branchés aux Phases 7 et 8.
-          </p>
-          <button
-            type="button"
-            className="radial-preview-card__back"
-            onClick={() => {
-              onSelectCategory(null);
-            }}
-          >
-            Recentrer la sphère
-          </button>
-        </section>
+        <SubcategoryMenu
+          category={activeCategory}
+          collection={CV_DATA[activeCategory.id]}
+          activeSubcategoryId={activeSubcategoryId}
+          onSelectSubcategory={onSelectSubcategory}
+          onCloseSection={() => {
+            onSelectCategory(null);
+          }}
+        />
       ) : null}
 
       <div className="radial-stage__footer">

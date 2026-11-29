@@ -29,6 +29,43 @@ export interface NavCategoryDefinition {
 }
 
 /**
+ * Type de gabarit éditorial associé à une section du CV.
+ */
+export type CvSectionKind =
+  | 'profile'
+  | 'experience'
+  | 'education'
+  | 'project'
+  | 'skill'
+  | 'certification'
+  | 'contact';
+
+/**
+ * Entrée individuelle d'une sous-catégorie du CV (données structurées).
+ */
+export interface CvSubcategoryEntry {
+  id: string;
+  title: string;
+  subtitle?: string;
+  period?: string;
+  location?: string;
+  summary: string;
+  highlights?: readonly string[];
+  tags?: readonly string[];
+  href?: string;
+}
+
+/**
+ * Collection complète associée à une catégorie principale dans `cvData.ts`.
+ */
+export interface CvSectionCollection {
+  categoryId: NavCategoryId;
+  sectionKind: CvSectionKind;
+  intro: string;
+  items: readonly CvSubcategoryEntry[];
+}
+
+/**
  * Identifiants ordonnés des 9 symboles (Parties 1 à 9 de JoJo's Bizarre Adventure).
  */
 export type SymbolOrder = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9;
