@@ -1,8 +1,13 @@
 import { useCallback, useRef, useState } from 'react';
 import { OrbCanvas } from './components/OrbCanvas';
 import { PuzzleHud } from './components/PuzzleHud';
+import { RadialNavMenu } from './components/RadialNavMenu';
 import type { OrbStageController } from './scene/OrbStageController';
-import type { PuzzleProgressSnapshot, UniverseState } from './types/orb';
+import type {
+  NavCategoryId,
+  PuzzleProgressSnapshot,
+  UniverseState,
+} from './types/orb';
 
 const INITIAL_SNAPSHOT: PuzzleProgressSnapshot = {
   orbitState: 'hidden',
@@ -15,6 +20,8 @@ const INITIAL_SNAPSHOT: PuzzleProgressSnapshot = {
 export function App() {
   const stageControllerRef = useRef<OrbStageController | null>(null);
   const [universe, setUniverse] = useState<UniverseState>('dark');
+  const [activeCategoryId, setActiveCategoryId] =
+    useState<NavCategoryId | null>(null);
   const [snapshot, setSnapshot] =
     useState<PuzzleProgressSnapshot>(INITIAL_SNAPSHOT);
 
@@ -37,7 +44,16 @@ export function App() {
     stageControllerRef.current?.resetPuzzle();
   }, []);
 
+  const handleSelectCategory = useCallback(
+    (categoryId: NavCategoryId | null) => {
+      setActiveCategoryId(categoryId);
+      stageControllerRef.current?.setNavigationFocus(categoryId !== null);
+    },
+    [],
+  );
+
   const handleReturnToDark = useCallback(() => {
+    setActiveCategoryId(null);
     stageControllerRef.current?.returnToDarkUniverse();
   }, []);
 
@@ -59,21 +75,11 @@ export function App() {
       ) : null}
 
       {universe === 'light' ? (
-        <aside
-          className="light-hud"
-          aria-label="Contrôles de l'univers lumineux"
-        >
-          <p className="light-hud__whisper">
-            Univers solaire actif — prêt pour le menu rayonnant (Phase 6)
-          </p>
-          <button
-            type="button"
-            className="light-hud__return-btn"
-            onClick={handleReturnToDark}
-          >
-            Revenir à l&apos;écran sombre
-          </button>
-        </aside>
+        <RadialNavMenu
+          activeCategoryId={activeCategoryId}
+          onSelectCategory={handleSelectCategory}
+          onReturnToDark={handleReturnToDark}
+        />
       ) : null}
     </main>
   );

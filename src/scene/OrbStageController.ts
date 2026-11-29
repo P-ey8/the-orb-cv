@@ -46,6 +46,7 @@ export interface OrbStageController {
   triggerDirectUnlock: () => void;
   highlightNextHint: () => void;
   resetPuzzle: () => void;
+  setNavigationFocus: (focused: boolean) => void;
   returnToDarkUniverse: () => void;
   dispose: () => void;
 }
@@ -114,11 +115,13 @@ export function createOrbStage(
   let validatedCount = 0;
   let errorCount = 0;
   let isPuzzleSolved = false;
+  let isNavigationFocused = false;
   let universeState: UniverseState = 'dark';
   let currentHoveredSymbol: JojoSymbolDefinition | null = null;
   let currentOrbitState: SatelliteOrbitState = 'hidden';
   let transitionTimeline: gsap.core.Timeline | null = null;
   const solarTransition = { value: 0 };
+  const pivotOffset = { x: 0, y: 0, scale: 1 };
 
   const emitSnapshot = (): void => {
     if (isDisposed) {
@@ -700,8 +703,9 @@ export function createOrbStage(
 
     if (!reducedMotion) {
       elapsedTime += deltaTime;
-      mainOrb.pivot.position.y =
+      const floatY =
         Math.sin(elapsedTime * ORB_FLOAT_SPEED) * ORB_FLOAT_AMPLITUDE;
+      mainOrb.pivot.position.set(pivotOffset.x, pivotOffset.y + floatY, 0);
 
       const tiltDamping = 1 - Math.exp(-5.5 * deltaTime);
       mainOrb.pivot.rotation.x +=
@@ -709,9 +713,10 @@ export function createOrbStage(
       mainOrb.pivot.rotation.y +=
         (targetTiltY - mainOrb.pivot.rotation.y) * tiltDamping;
     } else {
-      mainOrb.pivot.position.y = 0;
+      mainOrb.pivot.position.set(pivotOffset.x, pivotOffset.y, 0);
       mainOrb.pivot.rotation.set(0, 0, 0);
     }
+    mainOrb.pivot.scale.setScalar(pivotOffset.scale);
 
     if (!isOrbDragging) {
       if (Math.abs(velocityYaw) > 0.0005 || Math.abs(velocityPitch) > 0.0005) {
@@ -773,6 +778,42 @@ export function createOrbStage(
     }
   };
 
+  const applyNavigationFocusLayout = (immediate: boolean): void => {
+    const aspect =
+      Math.max(container.clientWidth, 1) / Math.max(container.clientHeight, 1);
+    const target = !isNavigationFocused
+      ? { x: 0, y: 0, scale: 1 }
+      : aspect >= 1
+        ? { x: -1.85, y: 0.25, scale: 0.72 }
+        : { x: 0, y: 1.45, scale: 0.62 };
+
+    if (immediate) {
+      gsap.killTweensOf(pivotOffset);
+      pivotOffset.x = target.x;
+      pivotOffset.y = target.y;
+      pivotOffset.scale = target.scale;
+      return;
+    }
+
+    const reducedMotion = reducedMotionQuery.matches;
+    gsap.to(pivotOffset, {
+      x: target.x,
+      y: target.y,
+      scale: target.scale,
+      duration: reducedMotion ? 0.2 : 0.75,
+      ease: 'power3.out',
+      overwrite: 'auto',
+    });
+  };
+
+  const setNavigationFocus = (focused: boolean): void => {
+    if (isDisposed || isNavigationFocused === focused) {
+      return;
+    }
+    isNavigationFocused = focused;
+    applyNavigationFocusLayout(false);
+  };
+
   const resize = (): void => {
     if (isDisposed) {
       return;
@@ -784,6 +825,10 @@ export function createOrbStage(
     camera.aspect = aspect;
     camera.position.z = computeCameraDistance(aspect);
     camera.updateProjectionMatrix();
+
+    if (isNavigationFocused) {
+      applyNavigationFocusLayout(true);
+    }
 
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, MAX_PIXEL_RATIO));
     renderer.setSize(nextWidth, nextHeight, false);
@@ -845,6 +890,8 @@ export function createOrbStage(
     }
 
     const reducedMotion = reducedMotionQuery.matches;
+    isNavigationFocused = false;
+    applyNavigationFocusLayout(false);
     transitionTimeline?.kill();
     setUniverseState('transitioning');
     solarAtmosphere.setActive(false, reducedMotion);
@@ -897,6 +944,7 @@ export function createOrbStage(
     triggerDirectUnlock,
     highlightNextHint,
     resetPuzzle,
+    setNavigationFocus,
     returnToDarkUniverse,
     dispose: () => {
       if (isDisposed) {
@@ -906,7 +954,12 @@ export function createOrbStage(
 
       stopLoop();
       transitionTimeline?.kill();
-      gsap.killTweensOf([hoverLight, mainOrb.mesh.scale, solarTransition]);
+      gsap.killTweensOf([
+        hoverLight,
+        mainOrb.mesh.scale,
+        solarTransition,
+        pivotOffset,
+      ]);
 
       resizeObserver.disconnect();
       window.removeEventListener('resize', resize);

@@ -19,6 +19,16 @@ export type NavCategoryId =
   | 'contact';
 
 /**
+ * Définition d'une catégorie du menu principal rayonnant.
+ */
+export interface NavCategoryDefinition {
+  id: NavCategoryId;
+  label: string;
+  shortDescription: string;
+  angleDeg: number;
+}
+
+/**
  * Identifiants ordonnés des 9 symboles (Parties 1 à 9 de JoJo's Bizarre Adventure).
  */
 export type SymbolOrder = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9;
