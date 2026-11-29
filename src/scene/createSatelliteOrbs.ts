@@ -1,13 +1,20 @@
 import gsap from 'gsap';
 import * as THREE from 'three';
 import { JOJO_SYMBOLS } from '../data/symbols';
-import type { JojoSymbolDefinition, SatelliteOrbitState } from '../types/orb';
+import type {
+  JojoSymbolDefinition,
+  SatelliteOrbitState,
+  SymbolOrder,
+} from '../types/orb';
 import {
+  SATELLITE_ERROR_HEX,
   SATELLITE_HOVER_EMISSIVE_HEX,
   SATELLITE_ORBIT_RADIUS,
   SATELLITE_RADIUS,
   SATELLITE_RING_HEX,
   SATELLITE_SURFACE_HEX,
+  SATELLITE_VALIDATED_EMISSIVE_HEX,
+  SATELLITE_VALIDATED_RING_HEX,
 } from './constants';
 
 export interface SatelliteItem {
@@ -23,6 +30,14 @@ export interface SatelliteOrbsResources {
   toggle: (reducedMotion: boolean) => void;
   setHoveredMesh: (mesh: THREE.Object3D | null) => void;
   getHoveredDefinition: () => JojoSymbolDefinition | null;
+  getDefinitionForMesh: (
+    mesh: THREE.Object3D | null,
+  ) => JojoSymbolDefinition | null;
+  getPositionByOrder: (order: number, target: THREE.Vector3) => boolean;
+  setValidatedUpTo: (maxOrder: number) => void;
+  flashErrorOnOrder: (order: SymbolOrder) => void;
+  flashHintOrder: (order: SymbolOrder) => void;
+  pulseCompletion: () => void;
   update: (elapsedTime: number, cameraQuaternion: THREE.Quaternion) => void;
   dispose: () => void;
 }
@@ -42,6 +57,7 @@ interface InternalSatellite {
   hoverScale: { value: number };
   revealProgress: { value: number };
   floatPhase: number;
+  isValidated: boolean;
 }
 
 /**
@@ -77,7 +93,6 @@ function createSymbolTexture(
 
     context.clearRect(0, 0, size, size);
 
-    // Médaillon discret assurant un contraste constant du symbole
     const center = size / 2;
     const backdrop = context.createRadialGradient(
       center,
@@ -119,11 +134,12 @@ function createSymbolTexture(
 }
 
 /**
- * Crée les 9 sphères secondaires porteuses des symboles JoJo,
- * leur chorégraphie d'éjection/rétraction en cascade (GSAP) et leur gestion de survol.
+ * Crée les 9 sphères secondaires porteuses des symboles JoJo dans un placement
+ * mélangé lisible, gère leur chorégraphie d'éjection/rétraction et leurs états d'énigme.
  */
 export function createSatelliteOrbs(
   onTextureLoaded: () => void,
+  onStateChange?: (state: SatelliteOrbitState) => void,
 ): SatelliteOrbsResources {
   const group = new THREE.Group();
   group.name = 'SatelliteOrbs';
@@ -145,12 +161,26 @@ export function createSatelliteOrbs(
 
   const satellites: InternalSatellite[] = [];
   const hitMeshes: THREE.Mesh[] = [];
-  const meshIndexMap = new Map<THREE.Object3D, number>();
+  const meshToSatellite = new Map<THREE.Object3D, InternalSatellite>();
+  const orderToSatellite = new Map<number, InternalSatellite>();
   const cancelTextureLoads: Array<() => void> = [];
+
+  const hoverEmissiveColor = new THREE.Color(SATELLITE_HOVER_EMISSIVE_HEX);
+  const validatedEmissiveColor = new THREE.Color(
+    SATELLITE_VALIDATED_EMISSIVE_HEX,
+  );
+  const errorEmissiveColor = new THREE.Color(SATELLITE_ERROR_HEX);
+  const defaultRingColor = new THREE.Color(SATELLITE_RING_HEX);
+  const validatedRingColor = new THREE.Color(SATELLITE_VALIDATED_RING_HEX);
 
   let orbitState: SatelliteOrbitState = 'hidden';
   let activeTimeline: gsap.core.Timeline | null = null;
   let hoveredIndex: number | null = null;
+
+  const setOrbitState = (next: SatelliteOrbitState): void => {
+    orbitState = next;
+    onStateChange?.(next);
+  };
 
   const total = JOJO_SYMBOLS.length;
 
@@ -160,11 +190,11 @@ export function createSatelliteOrbs(
       continue;
     }
 
-    const angle = Math.PI / 2 - (i * Math.PI * 2) / total;
+    const angle = Math.PI / 2 - (definition.orbitSlot * Math.PI * 2) / total;
     const targetPosition = new THREE.Vector3(
       Math.cos(angle) * SATELLITE_ORBIT_RADIUS,
       Math.sin(angle) * SATELLITE_ORBIT_RADIUS,
-      i % 2 === 0 ? 0.12 : -0.12,
+      definition.orbitSlot % 2 === 0 ? 0.12 : -0.12,
     );
 
     const satGroup = new THREE.Group();
@@ -184,7 +214,6 @@ export function createSatelliteOrbs(
 
     const hitMesh = new THREE.Mesh(sharedSphereGeometry, sphereMaterial);
     hitMesh.name = `SatelliteMesh-${definition.id}`;
-    meshIndexMap.set(hitMesh, i);
 
     const billboardGroup = new THREE.Group();
 
@@ -217,7 +246,7 @@ export function createSatelliteOrbs(
     group.add(satGroup);
     hitMeshes.push(hitMesh);
 
-    satellites.push({
+    const internal: InternalSatellite = {
       index: i,
       definition,
       group: satGroup,
@@ -231,34 +260,56 @@ export function createSatelliteOrbs(
       basePosition: new THREE.Vector3(0, 0, 0),
       hoverScale: { value: 1 },
       revealProgress: { value: 0 },
-      floatPhase: i * 0.72,
-    });
+      floatPhase: definition.orbitSlot * 0.72,
+      isValidated: false,
+    };
+
+    satellites.push(internal);
+    meshToSatellite.set(hitMesh, internal);
+    orderToSatellite.set(definition.order, internal);
   }
 
-  const applyHoverStyling = (
+  const syncSatelliteVisual = (
     sat: InternalSatellite,
     hovered: boolean,
   ): void => {
+    const targetScale = hovered ? 1.16 : sat.isValidated ? 1.07 : 1;
+    const targetEmissive = sat.isValidated
+      ? hovered
+        ? 0.85
+        : 0.55
+      : hovered
+        ? 0.62
+        : 0.08;
+    const targetRingOpacity = sat.isValidated ? 0.92 : hovered ? 0.86 : 0.24;
+
+    sat.sphereMaterial.emissive.copy(
+      sat.isValidated ? validatedEmissiveColor : hoverEmissiveColor,
+    );
+    sat.ringMaterial.color.copy(
+      sat.isValidated ? validatedRingColor : defaultRingColor,
+    );
+
     gsap.to(sat.hoverScale, {
-      value: hovered ? 1.15 : 1,
+      value: targetScale,
       duration: 0.26,
       ease: 'power2.out',
       overwrite: 'auto',
     });
     gsap.to(sat.sphereMaterial, {
-      emissiveIntensity: hovered ? 0.62 : 0.08,
+      emissiveIntensity: targetEmissive,
       duration: 0.26,
       ease: 'power2.out',
       overwrite: 'auto',
     });
     gsap.to(sat.ringMaterial, {
-      opacity: hovered ? 0.88 : 0.24,
+      opacity: targetRingOpacity,
       duration: 0.26,
       ease: 'power2.out',
       overwrite: 'auto',
     });
     gsap.to(sat.symbolMaterial, {
-      opacity: hovered ? 1 : 0.92,
+      opacity: hovered || sat.isValidated ? 1 : 0.92,
       duration: 0.22,
       ease: 'power2.out',
       overwrite: 'auto',
@@ -270,14 +321,15 @@ export function createSatelliteOrbs(
       if (hoveredIndex !== null) {
         const prev = satellites[hoveredIndex];
         if (prev) {
-          applyHoverStyling(prev, false);
+          syncSatelliteVisual(prev, false);
         }
         hoveredIndex = null;
       }
       return;
     }
 
-    const nextIndex = mesh ? (meshIndexMap.get(mesh) ?? null) : null;
+    const matched = mesh ? meshToSatellite.get(mesh) : undefined;
+    const nextIndex = matched ? matched.index : null;
 
     if (nextIndex === hoveredIndex) {
       return;
@@ -286,7 +338,7 @@ export function createSatelliteOrbs(
     if (hoveredIndex !== null) {
       const prev = satellites[hoveredIndex];
       if (prev) {
-        applyHoverStyling(prev, false);
+        syncSatelliteVisual(prev, false);
       }
     }
 
@@ -295,28 +347,155 @@ export function createSatelliteOrbs(
     if (nextIndex !== null) {
       const next = satellites[nextIndex];
       if (next) {
-        applyHoverStyling(next, true);
+        syncSatelliteVisual(next, true);
       }
     }
   };
 
+  const setValidatedUpTo = (maxOrder: number): void => {
+    for (const sat of satellites) {
+      const shouldValidate = sat.definition.order <= maxOrder;
+      if (shouldValidate === sat.isValidated) {
+        continue;
+      }
+      sat.isValidated = shouldValidate;
+      syncSatelliteVisual(sat, sat.index === hoveredIndex);
+
+      if (shouldValidate) {
+        gsap.fromTo(
+          sat.hoverScale,
+          { value: 1.24 },
+          {
+            value: sat.index === hoveredIndex ? 1.16 : 1.07,
+            duration: 0.36,
+            ease: 'back.out(1.6)',
+            overwrite: 'auto',
+          },
+        );
+      }
+    }
+  };
+
+  const flashErrorOnOrder = (order: SymbolOrder): void => {
+    const sat = orderToSatellite.get(order);
+    if (!sat) {
+      return;
+    }
+
+    sat.sphereMaterial.emissive.copy(errorEmissiveColor);
+    sat.ringMaterial.color.copy(errorEmissiveColor);
+
+    gsap.fromTo(
+      sat.sphereMaterial,
+      { emissiveIntensity: 0.95 },
+      {
+        emissiveIntensity: 0.08,
+        duration: 0.55,
+        ease: 'power2.out',
+        overwrite: 'auto',
+        onComplete: () => {
+          syncSatelliteVisual(sat, sat.index === hoveredIndex);
+        },
+      },
+    );
+
+    gsap.fromTo(
+      sat.ringMaterial,
+      { opacity: 0.9 },
+      {
+        opacity: 0.24,
+        duration: 0.55,
+        ease: 'power2.out',
+        overwrite: 'auto',
+      },
+    );
+  };
+
+  const flashHintOrder = (order: SymbolOrder): void => {
+    const sat = orderToSatellite.get(order);
+    if (!sat || orbitState !== 'deployed') {
+      return;
+    }
+
+    sat.ringMaterial.color.copy(validatedRingColor);
+    gsap.fromTo(
+      sat.hoverScale,
+      { value: 1 },
+      {
+        value: 1.22,
+        duration: 0.32,
+        yoyo: true,
+        repeat: 1,
+        ease: 'sine.inOut',
+        onComplete: () => {
+          syncSatelliteVisual(sat, sat.index === hoveredIndex);
+        },
+      },
+    );
+    gsap.fromTo(
+      sat.ringMaterial,
+      { opacity: 0.28 },
+      {
+        opacity: 0.95,
+        duration: 0.32,
+        yoyo: true,
+        repeat: 1,
+        ease: 'sine.inOut',
+      },
+    );
+  };
+
+  const pulseCompletion = (): void => {
+    for (const sat of satellites) {
+      sat.isValidated = true;
+      sat.sphereMaterial.emissive.copy(validatedEmissiveColor);
+      sat.ringMaterial.color.copy(validatedRingColor);
+
+      gsap.to(sat.hoverScale, {
+        value: 1.18,
+        duration: 0.32,
+        yoyo: true,
+        repeat: 1,
+        ease: 'sine.inOut',
+        overwrite: 'auto',
+      });
+      gsap.to(sat.sphereMaterial, {
+        emissiveIntensity: 1.05,
+        duration: 0.38,
+        ease: 'power2.out',
+        overwrite: 'auto',
+      });
+      gsap.to(sat.ringMaterial, {
+        opacity: 1,
+        duration: 0.35,
+        ease: 'power2.out',
+        overwrite: 'auto',
+      });
+    }
+  };
+
+  // Trie l'animation de sortie/rentrée selon l'orbite horaire pour un déploiement harmonieux
+  const orderedByOrbit = [...satellites].sort(
+    (a, b) => a.definition.orbitSlot - b.definition.orbitSlot,
+  );
+
   const eject = (reducedMotion: boolean): void => {
     activeTimeline?.kill();
     setHoveredMesh(null);
-    orbitState = 'ejecting';
+    setOrbitState('ejecting');
 
     const staggerStep = reducedMotion ? 0.025 : 0.07;
     const duration = reducedMotion ? 0.22 : 0.64;
 
     const timeline = gsap.timeline({
       onComplete: () => {
-        orbitState = 'deployed';
+        setOrbitState('deployed');
       },
     });
     activeTimeline = timeline;
 
-    for (let i = 0; i < satellites.length; i += 1) {
-      const sat = satellites[i];
+    for (let i = 0; i < orderedByOrbit.length; i += 1) {
+      const sat = orderedByOrbit[i];
       if (!sat) {
         continue;
       }
@@ -349,7 +528,7 @@ export function createSatelliteOrbs(
       timeline.to(
         sat.ringMaterial,
         {
-          opacity: 0.24,
+          opacity: sat.isValidated ? 0.92 : 0.24,
           duration: duration * 0.85,
           ease: 'power2.out',
         },
@@ -371,7 +550,7 @@ export function createSatelliteOrbs(
   const retract = (reducedMotion: boolean): void => {
     activeTimeline?.kill();
     setHoveredMesh(null);
-    orbitState = 'retracting';
+    setOrbitState('retracting');
 
     const staggerStep = reducedMotion ? 0.02 : 0.055;
     const duration = reducedMotion ? 0.2 : 0.48;
@@ -381,18 +560,18 @@ export function createSatelliteOrbs(
         for (const sat of satellites) {
           sat.group.visible = false;
         }
-        orbitState = 'hidden';
+        setOrbitState('hidden');
       },
     });
     activeTimeline = timeline;
 
-    for (let i = satellites.length - 1; i >= 0; i -= 1) {
-      const sat = satellites[i];
+    for (let i = orderedByOrbit.length - 1; i >= 0; i -= 1) {
+      const sat = orderedByOrbit[i];
       if (!sat) {
         continue;
       }
 
-      const reverseOrder = satellites.length - 1 - i;
+      const reverseOrder = orderedByOrbit.length - 1 - i;
       const startOffset = reverseOrder * staggerStep;
 
       timeline.to(
@@ -491,6 +670,20 @@ export function createSatelliteOrbs(
       hoveredIndex !== null
         ? (satellites[hoveredIndex]?.definition ?? null)
         : null,
+    getDefinitionForMesh: (mesh: THREE.Object3D | null) =>
+      mesh ? (meshToSatellite.get(mesh)?.definition ?? null) : null,
+    getPositionByOrder: (order: number, target: THREE.Vector3) => {
+      const sat = orderToSatellite.get(order);
+      if (!sat || !sat.group.visible) {
+        return false;
+      }
+      target.copy(sat.group.position);
+      return true;
+    },
+    setValidatedUpTo,
+    flashErrorOnOrder,
+    flashHintOrder,
+    pulseCompletion,
     update,
     dispose: () => {
       activeTimeline?.kill();

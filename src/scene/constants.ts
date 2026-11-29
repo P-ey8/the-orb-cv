@@ -32,6 +32,14 @@ export const SATELLITE_ORBIT_RADIUS = 2.26;
 export const SATELLITE_SURFACE_HEX = 0x18191e;
 export const SATELLITE_RING_HEX = 0xcbdcf7;
 export const SATELLITE_HOVER_EMISSIVE_HEX = 0x3b6ca8;
+export const SATELLITE_VALIDATED_RING_HEX = 0xf4d27a;
+export const SATELLITE_VALIDATED_EMISSIVE_HEX = 0xd9a84e;
+export const SATELLITE_ERROR_HEX = 0xe58d76;
+
+export const BEAM_CORE_HEX = 0xfff3d1;
+export const BEAM_GLOW_HEX = 0xf4d27a;
+export const BEAM_PREVIEW_HEX = 0xa7c8f8;
+
 export const DOUBLE_TAP_MAX_DELAY_MS = 340;
 export const DOUBLE_TAP_MAX_DISTANCE_PX = 24;
 export const DRAG_CLICK_THRESHOLD_PX = 6;

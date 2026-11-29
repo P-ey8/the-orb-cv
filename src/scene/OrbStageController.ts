@@ -1,5 +1,11 @@
 import gsap from 'gsap';
 import * as THREE from 'three';
+import type {
+  JojoSymbolDefinition,
+  PuzzleProgressSnapshot,
+  SatelliteOrbitState,
+  SymbolOrder,
+} from '../types/orb';
 import {
   CAMERA_BASE_DISTANCE,
   CAMERA_FAR,
@@ -20,24 +26,38 @@ import {
 } from './constants';
 import { createElectricAura } from './createElectricAura';
 import { createMainOrb } from './createMainOrb';
+import { createPuzzleBeams } from './createPuzzleBeams';
 import { createSatelliteOrbs } from './createSatelliteOrbs';
 import { createSceneLighting } from './createSceneLighting';
+
+export interface OrbStageCallbacks {
+  onSnapshotChange?: (snapshot: PuzzleProgressSnapshot) => void;
+  onPuzzleSolved?: () => void;
+}
 
 export interface OrbStageController {
   resize: () => void;
   render: () => void;
+  toggleSatellites: () => void;
+  triggerDirectUnlock: () => void;
+  highlightNextHint: () => void;
+  resetPuzzle: () => void;
   dispose: () => void;
 }
 
 const WORLD_AXIS_X = new THREE.Vector3(1, 0, 0);
 const WORLD_AXIS_Y = new THREE.Vector3(0, 1, 0);
+const Z_ZERO_PLANE = new THREE.Plane(new THREE.Vector3(0, 0, 1), 0);
 
 /**
- * Initialise et anime la scène WebGL jusqu'à la Phase 3 :
- * sphère centrale vivante, rotation libre avec inertie, aura électrique
- * au survol et déploiement/rétraction en cascade des 9 sphères symboliques.
+ * Initialise et anime la scène WebGL jusqu'à la Phase 4 :
+ * sphère centrale vivante, aura électrique, 9 sphères symboliques mélangées,
+ * énigme de liaison 1→9 (clic successif & drag-to-connect) et impulsion d'accès.
  */
-export function createOrbStage(container: HTMLElement): OrbStageController {
+export function createOrbStage(
+  container: HTMLElement,
+  callbacks: OrbStageCallbacks = {},
+): OrbStageController {
   const scene = new THREE.Scene();
   scene.background = new THREE.Color(DARK_BACKGROUND_HEX);
 
@@ -74,12 +94,31 @@ export function createOrbStage(container: HTMLElement): OrbStageController {
   const electricAura = createElectricAura();
   mainOrb.pivot.add(electricAura.group);
 
-  // Halo subtil frontal activé par GSAP lors du survol de la sphère centrale
   const hoverLight = new THREE.PointLight(0x93c5fd, 0, 8, 2);
   hoverLight.position.set(0, 0.35, 2.25);
   mainOrb.pivot.add(hoverLight);
 
+  const puzzleBeams = createPuzzleBeams();
+
   let isDisposed = false;
+  let validatedCount = 0;
+  let errorCount = 0;
+  let isPuzzleSolved = false;
+  let currentHoveredSymbol: JojoSymbolDefinition | null = null;
+  let currentOrbitState: SatelliteOrbitState = 'hidden';
+
+  const emitSnapshot = (): void => {
+    if (isDisposed) {
+      return;
+    }
+    callbacks.onSnapshotChange?.({
+      orbitState: currentOrbitState,
+      validatedCount,
+      errorCount,
+      hoveredSymbol: currentHoveredSymbol,
+      solved: isPuzzleSolved,
+    });
+  };
 
   const render = (): void => {
     if (isDisposed) {
@@ -88,20 +127,35 @@ export function createOrbStage(container: HTMLElement): OrbStageController {
     renderer.render(scene, camera);
   };
 
-  const satelliteOrbs = createSatelliteOrbs(() => {
-    render();
-  });
+  const satelliteOrbs = createSatelliteOrbs(
+    () => {
+      render();
+    },
+    (nextState) => {
+      currentOrbitState = nextState;
+      emitSnapshot();
+    },
+  );
 
-  scene.add(lighting.group, mainOrb.pivot, satelliteOrbs.group);
+  scene.add(
+    lighting.group,
+    mainOrb.pivot,
+    satelliteOrbs.group,
+    puzzleBeams.group,
+  );
 
   const raycaster = new THREE.Raycaster();
   const pointerNdc = new THREE.Vector2(0, 0);
+  const pointerWorld = new THREE.Vector3();
+  const previewOrigin = new THREE.Vector3();
+  const previewTarget = new THREE.Vector3();
   const reducedMotionQuery = window.matchMedia(
     '(prefers-reduced-motion: reduce)',
   );
 
   let isOrbHovered = false;
-  let isDragging = false;
+  let isOrbDragging = false;
+  let isLinkingDrag = false;
   let activePointerId: number | null = null;
   let downPointerX = 0;
   let downPointerY = 0;
@@ -118,6 +172,7 @@ export function createOrbStage(container: HTMLElement): OrbStageController {
   let elapsedTime = 0;
   let lastTimestamp = performance.now();
   let animationFrameId: number | null = null;
+  let hasPointerInCanvas = false;
 
   const updatePointerNdc = (clientX: number, clientY: number): void => {
     const rect = canvas.getBoundingClientRect();
@@ -126,6 +181,7 @@ export function createOrbStage(container: HTMLElement): OrbStageController {
     }
     pointerNdc.x = ((clientX - rect.left) / rect.width) * 2 - 1;
     pointerNdc.y = -((clientY - rect.top) / rect.height) * 2 + 1;
+    hasPointerInCanvas = true;
   };
 
   const findClosestHit = (): THREE.Intersection | null => {
@@ -140,18 +196,20 @@ export function createOrbStage(container: HTMLElement): OrbStageController {
   };
 
   const syncCursorAndHover = (): void => {
-    const orbActive = isOrbHovered || isDragging;
+    const orbActive = isOrbHovered || isOrbDragging || isPuzzleSolved;
     electricAura.setActive(orbActive);
 
     gsap.to(hoverLight, {
-      intensity: orbActive ? 2.4 : 0,
-      duration: orbActive ? 0.45 : 0.7,
+      intensity: isPuzzleSolved ? 3.8 : orbActive ? 2.4 : 0,
+      duration: isPuzzleSolved ? 0.5 : orbActive ? 0.45 : 0.7,
       ease: 'power2.out',
       overwrite: 'auto',
     });
 
-    if (isDragging) {
+    if (isOrbDragging) {
       canvas.style.cursor = 'grabbing';
+    } else if (isLinkingDrag) {
+      canvas.style.cursor = 'crosshair';
     } else if (isOrbHovered) {
       canvas.style.cursor = 'grab';
     } else if (satelliteOrbs.getHoveredDefinition() !== null) {
@@ -161,8 +219,143 @@ export function createOrbStage(container: HTMLElement): OrbStageController {
     }
   };
 
-  const triggerOrbToggle = (): void => {
+  const syncHoveredSymbolState = (next: JojoSymbolDefinition | null): void => {
+    if (next?.id === currentHoveredSymbol?.id) {
+      return;
+    }
+    currentHoveredSymbol = next;
+    emitSnapshot();
+  };
+
+  const triggerGlobalCompletionImpulse = (): void => {
     const reducedMotion = reducedMotionQuery.matches;
+    isPuzzleSolved = true;
+    isLinkingDrag = false;
+    puzzleBeams.setPreview(null, null);
+    puzzleBeams.flashCompletion(reducedMotion);
+
+    hoverLight.color.setHex(0xf4d27a);
+    syncCursorAndHover();
+
+    if (!reducedMotion) {
+      gsap.killTweensOf(mainOrb.mesh.scale);
+      gsap.fromTo(
+        mainOrb.mesh.scale,
+        { x: 1, y: 1, z: 1 },
+        {
+          x: 1.11,
+          y: 1.11,
+          z: 1.11,
+          duration: 0.36,
+          yoyo: true,
+          repeat: 1,
+          ease: 'sine.inOut',
+        },
+      );
+    }
+
+    emitSnapshot();
+    callbacks.onPuzzleSolved?.();
+  };
+
+  const handleSequenceError = (wrongOrder: SymbolOrder): void => {
+    errorCount += 1;
+    isLinkingDrag = false;
+    validatedCount = 0;
+
+    puzzleBeams.clearBeams(true);
+    satelliteOrbs.setValidatedUpTo(0);
+    satelliteOrbs.flashErrorOnOrder(wrongOrder);
+
+    emitSnapshot();
+  };
+
+  const advancePuzzleWithSymbol = (satDef: JojoSymbolDefinition): void => {
+    if (isPuzzleSolved || satelliteOrbs.getState() !== 'deployed') {
+      return;
+    }
+
+    const expectedOrder = validatedCount + 1;
+    if (satDef.order === expectedOrder) {
+      const reducedMotion = reducedMotionQuery.matches;
+      if (validatedCount > 0) {
+        puzzleBeams.addBeam(validatedCount, satDef.order, reducedMotion);
+      }
+      validatedCount = satDef.order;
+      satelliteOrbs.setValidatedUpTo(validatedCount);
+
+      if (validatedCount === 9) {
+        satelliteOrbs.pulseCompletion();
+        triggerGlobalCompletionImpulse();
+      } else {
+        emitSnapshot();
+      }
+      return;
+    }
+
+    if (satDef.order > expectedOrder) {
+      handleSequenceError(satDef.order);
+    }
+  };
+
+  const updatePreviewBeam = (): void => {
+    if (
+      isPuzzleSolved ||
+      satelliteOrbs.getState() !== 'deployed' ||
+      validatedCount <= 0 ||
+      validatedCount >= 9 ||
+      !hasPointerInCanvas
+    ) {
+      puzzleBeams.setPreview(null, null);
+      return;
+    }
+
+    const hasOrigin = satelliteOrbs.getPositionByOrder(
+      validatedCount,
+      previewOrigin,
+    );
+    if (!hasOrigin) {
+      puzzleBeams.setPreview(null, null);
+      return;
+    }
+
+    const hovered = satelliteOrbs.getHoveredDefinition();
+    if (hovered && hovered.order !== validatedCount) {
+      satelliteOrbs.getPositionByOrder(hovered.order, previewTarget);
+      puzzleBeams.setPreview(previewOrigin, previewTarget);
+      return;
+    }
+
+    raycaster.setFromCamera(pointerNdc, camera);
+    const intersected = raycaster.ray.intersectPlane(
+      Z_ZERO_PLANE,
+      pointerWorld,
+    );
+    if (intersected) {
+      puzzleBeams.setPreview(previewOrigin, pointerWorld);
+    } else {
+      puzzleBeams.setPreview(null, null);
+    }
+  };
+
+  const triggerOrbToggle = (): void => {
+    if (isPuzzleSolved) {
+      return;
+    }
+
+    const reducedMotion = reducedMotionQuery.matches;
+    const prevState = satelliteOrbs.getState();
+
+    // Réinitialise une séquence partielle si l'utilisateur replie les sphères
+    if (prevState === 'deployed' || prevState === 'ejecting') {
+      validatedCount = 0;
+      isLinkingDrag = false;
+      puzzleBeams.clearBeams(true);
+      satelliteOrbs.setValidatedUpTo(0);
+      syncHoveredSymbolState(null);
+      emitSnapshot();
+    }
+
     satelliteOrbs.toggle(reducedMotion);
 
     if (!reducedMotion) {
@@ -190,6 +383,7 @@ export function createOrbStage(container: HTMLElement): OrbStageController {
     if (!hit) {
       isOrbHovered = false;
       satelliteOrbs.setHoveredMesh(null);
+      syncHoveredSymbolState(null);
       syncCursorAndHover();
       return;
     }
@@ -197,9 +391,11 @@ export function createOrbStage(container: HTMLElement): OrbStageController {
     if (hit.object === mainOrb.mesh) {
       isOrbHovered = true;
       satelliteOrbs.setHoveredMesh(null);
+      syncHoveredSymbolState(null);
     } else {
       isOrbHovered = false;
       satelliteOrbs.setHoveredMesh(hit.object);
+      syncHoveredSymbolState(satelliteOrbs.getHoveredDefinition());
     }
 
     syncCursorAndHover();
@@ -217,7 +413,7 @@ export function createOrbStage(container: HTMLElement): OrbStageController {
       targetTiltX = -pointerNdc.y * ORB_TILT_MAX_RAD;
     }
 
-    if (isDragging && event.pointerId === activePointerId) {
+    if (isOrbDragging && event.pointerId === activePointerId) {
       const dx = event.clientX - lastPointerX;
       const dy = event.clientY - lastPointerY;
       lastPointerX = event.clientX;
@@ -237,9 +433,27 @@ export function createOrbStage(container: HTMLElement): OrbStageController {
       mainOrb.mesh.rotateOnWorldAxis(WORLD_AXIS_Y, deltaYaw);
       mainOrb.mesh.rotateOnWorldAxis(WORLD_AXIS_X, deltaPitch);
 
-      // Lissage de la vitesse pour une inertie naturelle au relâchement
       velocityYaw = velocityYaw * 0.35 + deltaYaw * 60 * 0.65;
       velocityPitch = velocityPitch * 0.35 + deltaPitch * 60 * 0.65;
+      return;
+    }
+
+    if (isLinkingDrag && event.pointerId === activePointerId) {
+      const hitObject = findClosestHit()?.object ?? null;
+      const satDef = satelliteOrbs.getDefinitionForMesh(hitObject);
+
+      satelliteOrbs.setHoveredMesh(satDef ? hitObject : null);
+      syncHoveredSymbolState(satDef);
+
+      if (satDef && !isPuzzleSolved) {
+        if (satDef.order === validatedCount + 1) {
+          advancePuzzleWithSymbol(satDef);
+        } else if (satDef.order > validatedCount + 1) {
+          handleSequenceError(satDef.order);
+        }
+      }
+
+      syncCursorAndHover();
       return;
     }
 
@@ -253,35 +467,86 @@ export function createOrbStage(container: HTMLElement): OrbStageController {
 
     updatePointerNdc(event.clientX, event.clientY);
     const hit = findClosestHit();
-    if (hit?.object !== mainOrb.mesh) {
+    if (!hit) {
       return;
     }
 
-    isOrbHovered = true;
-    satelliteOrbs.setHoveredMesh(null);
-    isDragging = true;
-    activePointerId = event.pointerId;
-    downPointerX = event.clientX;
-    downPointerY = event.clientY;
-    maxDragDistance = 0;
-    lastPointerX = event.clientX;
-    lastPointerY = event.clientY;
-    velocityYaw = 0;
-    velocityPitch = 0;
+    if (hit.object === mainOrb.mesh) {
+      isOrbHovered = true;
+      satelliteOrbs.setHoveredMesh(null);
+      syncHoveredSymbolState(null);
+      isOrbDragging = true;
+      activePointerId = event.pointerId;
+      downPointerX = event.clientX;
+      downPointerY = event.clientY;
+      maxDragDistance = 0;
+      lastPointerX = event.clientX;
+      lastPointerY = event.clientY;
+      velocityYaw = 0;
+      velocityPitch = 0;
 
-    canvas.setPointerCapture(event.pointerId);
-    syncCursorAndHover();
+      canvas.setPointerCapture(event.pointerId);
+      syncCursorAndHover();
+      return;
+    }
+
+    const satDef = satelliteOrbs.getDefinitionForMesh(hit.object);
+    if (satDef && !isPuzzleSolved && satelliteOrbs.getState() === 'deployed') {
+      satelliteOrbs.setHoveredMesh(hit.object);
+      syncHoveredSymbolState(satDef);
+
+      if (satDef.order === validatedCount + 1) {
+        const shouldContinueLinking = satDef.order < 9;
+        advancePuzzleWithSymbol(satDef);
+        if (shouldContinueLinking) {
+          isLinkingDrag = true;
+          activePointerId = event.pointerId;
+          canvas.setPointerCapture(event.pointerId);
+        }
+      } else if (satDef.order === validatedCount && validatedCount > 0) {
+        isLinkingDrag = true;
+        activePointerId = event.pointerId;
+        canvas.setPointerCapture(event.pointerId);
+      } else if (satDef.order > validatedCount + 1) {
+        handleSequenceError(satDef.order);
+      }
+
+      syncCursorAndHover();
+    }
   };
 
-  const stopDragging = (event: PointerEvent): void => {
-    if (!isDragging || event.pointerId !== activePointerId) {
+  const stopPointerInteraction = (event: PointerEvent): void => {
+    if (event.pointerId !== activePointerId) {
+      return;
+    }
+
+    if (isLinkingDrag) {
+      isLinkingDrag = false;
+      activePointerId = null;
+      if (canvas.hasPointerCapture(event.pointerId)) {
+        canvas.releasePointerCapture(event.pointerId);
+      }
+
+      updatePointerNdc(event.clientX, event.clientY);
+      if (event.pointerType === 'mouse') {
+        updateHoverTargets();
+      } else {
+        hasPointerInCanvas = false;
+        satelliteOrbs.setHoveredMesh(null);
+        syncHoveredSymbolState(null);
+        syncCursorAndHover();
+      }
+      return;
+    }
+
+    if (!isOrbDragging) {
       return;
     }
 
     const wasCleanTap =
       event.type === 'pointerup' && maxDragDistance < DRAG_CLICK_THRESHOLD_PX;
 
-    isDragging = false;
+    isOrbDragging = false;
     activePointerId = null;
     if (canvas.hasPointerCapture(event.pointerId)) {
       canvas.releasePointerCapture(event.pointerId);
@@ -311,8 +576,10 @@ export function createOrbStage(container: HTMLElement): OrbStageController {
     if (event.pointerType === 'mouse') {
       updateHoverTargets();
     } else {
+      hasPointerInCanvas = false;
       isOrbHovered = false;
       satelliteOrbs.setHoveredMesh(null);
+      syncHoveredSymbolState(null);
       syncCursorAndHover();
     }
   };
@@ -320,9 +587,11 @@ export function createOrbStage(container: HTMLElement): OrbStageController {
   const handlePointerLeave = (): void => {
     targetTiltX = 0;
     targetTiltY = 0;
-    if (!isDragging) {
+    hasPointerInCanvas = false;
+    if (!isOrbDragging && !isLinkingDrag) {
       isOrbHovered = false;
       satelliteOrbs.setHoveredMesh(null);
+      syncHoveredSymbolState(null);
       syncCursorAndHover();
     }
   };
@@ -352,7 +621,7 @@ export function createOrbStage(container: HTMLElement): OrbStageController {
       mainOrb.pivot.rotation.set(0, 0, 0);
     }
 
-    if (!isDragging) {
+    if (!isOrbDragging) {
       if (Math.abs(velocityYaw) > 0.0005 || Math.abs(velocityPitch) > 0.0005) {
         mainOrb.mesh.rotateOnWorldAxis(WORLD_AXIS_Y, velocityYaw * deltaTime);
         mainOrb.mesh.rotateOnWorldAxis(WORLD_AXIS_X, velocityPitch * deltaTime);
@@ -378,6 +647,11 @@ export function createOrbStage(container: HTMLElement): OrbStageController {
 
     electricAura.update(deltaTime, elapsedTime);
     satelliteOrbs.update(elapsedTime, camera.quaternion);
+    updatePreviewBeam();
+    puzzleBeams.update(
+      (order, target) => satelliteOrbs.getPositionByOrder(order, target),
+      elapsedTime,
+    );
     render();
 
     animationFrameId = window.requestAnimationFrame(stepFrame);
@@ -435,10 +709,47 @@ export function createOrbStage(container: HTMLElement): OrbStageController {
     }
   };
 
+  const triggerDirectUnlock = (): void => {
+    if (isDisposed || isPuzzleSolved) {
+      return;
+    }
+    if (satelliteOrbs.getState() === 'deployed') {
+      satelliteOrbs.pulseCompletion();
+    }
+    triggerGlobalCompletionImpulse();
+  };
+
+  const highlightNextHint = (): void => {
+    if (isDisposed || isPuzzleSolved) {
+      return;
+    }
+    if (satelliteOrbs.getState() === 'hidden') {
+      triggerOrbToggle();
+      return;
+    }
+    const nextOrder = Math.min(validatedCount + 1, 9) as SymbolOrder;
+    satelliteOrbs.flashHintOrder(nextOrder);
+  };
+
+  const resetPuzzle = (): void => {
+    if (isDisposed) {
+      return;
+    }
+    isPuzzleSolved = false;
+    isLinkingDrag = false;
+    validatedCount = 0;
+    errorCount = 0;
+    hoverLight.color.setHex(0x93c5fd);
+    puzzleBeams.clearBeams(false);
+    satelliteOrbs.setValidatedUpTo(0);
+    syncCursorAndHover();
+    emitSnapshot();
+  };
+
   canvas.addEventListener('pointermove', handlePointerMove);
   canvas.addEventListener('pointerdown', handlePointerDown);
-  canvas.addEventListener('pointerup', stopDragging);
-  canvas.addEventListener('pointercancel', stopDragging);
+  canvas.addEventListener('pointerup', stopPointerInteraction);
+  canvas.addEventListener('pointercancel', stopPointerInteraction);
   canvas.addEventListener('pointerleave', handlePointerLeave);
   canvas.addEventListener('webglcontextlost', handleContextLost);
   canvas.addEventListener('webglcontextrestored', handleContextRestored);
@@ -450,6 +761,8 @@ export function createOrbStage(container: HTMLElement): OrbStageController {
   resizeObserver.observe(container);
   window.addEventListener('resize', resize);
 
+  emitSnapshot();
+
   if (!document.hidden) {
     startLoop();
   } else {
@@ -459,6 +772,10 @@ export function createOrbStage(container: HTMLElement): OrbStageController {
   return {
     resize,
     render,
+    toggleSatellites: triggerOrbToggle,
+    triggerDirectUnlock,
+    highlightNextHint,
+    resetPuzzle,
     dispose: () => {
       if (isDisposed) {
         return;
@@ -473,15 +790,21 @@ export function createOrbStage(container: HTMLElement): OrbStageController {
       document.removeEventListener('visibilitychange', handleVisibilityChange);
       canvas.removeEventListener('pointermove', handlePointerMove);
       canvas.removeEventListener('pointerdown', handlePointerDown);
-      canvas.removeEventListener('pointerup', stopDragging);
-      canvas.removeEventListener('pointercancel', stopDragging);
+      canvas.removeEventListener('pointerup', stopPointerInteraction);
+      canvas.removeEventListener('pointercancel', stopPointerInteraction);
       canvas.removeEventListener('pointerleave', handlePointerLeave);
       canvas.removeEventListener('webglcontextlost', handleContextLost);
       canvas.removeEventListener('webglcontextrestored', handleContextRestored);
 
-      scene.remove(lighting.group, mainOrb.pivot, satelliteOrbs.group);
+      scene.remove(
+        lighting.group,
+        mainOrb.pivot,
+        satelliteOrbs.group,
+        puzzleBeams.group,
+      );
       hoverLight.dispose();
       electricAura.dispose();
+      puzzleBeams.dispose();
       satelliteOrbs.dispose();
       mainOrb.dispose();
       lighting.dispose();

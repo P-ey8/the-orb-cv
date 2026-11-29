@@ -1,5 +1,15 @@
 import { useEffect, useRef, useState } from 'react';
-import { createOrbStage } from '../scene/OrbStageController';
+import {
+  createOrbStage,
+  type OrbStageController,
+} from '../scene/OrbStageController';
+import type { PuzzleProgressSnapshot } from '../types/orb';
+
+export interface OrbCanvasProps {
+  onControllerReady?: (controller: OrbStageController | null) => void;
+  onSnapshotChange?: (snapshot: PuzzleProgressSnapshot) => void;
+  onPuzzleSolved?: () => void;
+}
 
 function isWebGLAvailable(): boolean {
   if (typeof window === 'undefined') {
@@ -43,9 +53,27 @@ function mountFallbackMessage(container: HTMLElement): () => void {
 /**
  * Composant React encapsulant le cycle de vie du canvas WebGL plein écran.
  */
-export function OrbCanvas() {
+export function OrbCanvas({
+  onControllerReady,
+  onSnapshotChange,
+  onPuzzleSolved,
+}: OrbCanvasProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const [webglSupported] = useState<boolean>(() => isWebGLAvailable());
+
+  const callbacksRef = useRef({
+    onControllerReady,
+    onSnapshotChange,
+    onPuzzleSolved,
+  });
+
+  useEffect(() => {
+    callbacksRef.current = {
+      onControllerReady,
+      onSnapshotChange,
+      onPuzzleSolved,
+    };
+  }, [onControllerReady, onSnapshotChange, onPuzzleSolved]);
 
   useEffect(() => {
     const container = containerRef.current;
@@ -54,8 +82,19 @@ export function OrbCanvas() {
     }
 
     try {
-      const controller = createOrbStage(container);
+      const controller = createOrbStage(container, {
+        onSnapshotChange: (snapshot) => {
+          callbacksRef.current.onSnapshotChange?.(snapshot);
+        },
+        onPuzzleSolved: () => {
+          callbacksRef.current.onPuzzleSolved?.();
+        },
+      });
+
+      callbacksRef.current.onControllerReady?.(controller);
+
       return () => {
+        callbacksRef.current.onControllerReady?.(null);
         controller.dispose();
       };
     } catch {

@@ -12,11 +12,14 @@ import type { JojoSymbolDefinition } from '../types/orb';
 /**
  * Référentiel isolé des 9 symboles correspondant aux Parties 1 à 9
  * de JoJo's Bizarre Adventure.
+ * Chaque `orbitSlot` (0..8) répartit les sphères dans un ordre mélangé
+ * non trivial afin qu'aucune étape consécutive ne soit adjacente.
  */
 export const JOJO_SYMBOLS: readonly JojoSymbolDefinition[] = [
   {
     id: 'stone-mask',
     order: 1,
+    orbitSlot: 3,
     symbolName: 'Masque de pierre',
     partTitle: 'Phantom Blood',
     svgMarkup: stoneMaskSvg,
@@ -24,6 +27,7 @@ export const JOJO_SYMBOLS: readonly JojoSymbolDefinition[] = [
   {
     id: 'red-aja',
     order: 2,
+    orbitSlot: 7,
     symbolName: "Pierre rouge d'Aja",
     partTitle: 'Battle Tendency',
     svgMarkup: redAjaSvg,
@@ -31,6 +35,7 @@ export const JOJO_SYMBOLS: readonly JojoSymbolDefinition[] = [
   {
     id: 'tarot-star',
     order: 3,
+    orbitSlot: 1,
     symbolName: 'Carte de tarot',
     partTitle: 'Stardust Crusaders',
     svgMarkup: tarotStarSvg,
@@ -38,6 +43,7 @@ export const JOJO_SYMBOLS: readonly JojoSymbolDefinition[] = [
   {
     id: 'stand-arrow',
     order: 4,
+    orbitSlot: 5,
     symbolName: 'Flèche',
     partTitle: 'Diamond is Unbreakable',
     svgMarkup: standArrowSvg,
@@ -45,6 +51,7 @@ export const JOJO_SYMBOLS: readonly JojoSymbolDefinition[] = [
   {
     id: 'ladybug',
     order: 5,
+    orbitSlot: 8,
     symbolName: 'Coccinelle',
     partTitle: 'Golden Wind',
     svgMarkup: ladybugSvg,
@@ -52,6 +59,7 @@ export const JOJO_SYMBOLS: readonly JojoSymbolDefinition[] = [
   {
     id: 'butterfly',
     order: 6,
+    orbitSlot: 2,
     symbolName: 'Papillon',
     partTitle: 'Stone Ocean',
     svgMarkup: butterflySvg,
@@ -59,6 +67,7 @@ export const JOJO_SYMBOLS: readonly JojoSymbolDefinition[] = [
   {
     id: 'horse',
     order: 7,
+    orbitSlot: 6,
     symbolName: 'Cheval',
     partTitle: 'Steel Ball Run',
     svgMarkup: horseSvg,
@@ -66,6 +75,7 @@ export const JOJO_SYMBOLS: readonly JojoSymbolDefinition[] = [
   {
     id: 'anchor',
     order: 8,
+    orbitSlot: 0,
     symbolName: 'Ancre',
     partTitle: 'JoJolion',
     svgMarkup: anchorSvg,
@@ -73,6 +83,7 @@ export const JOJO_SYMBOLS: readonly JojoSymbolDefinition[] = [
   {
     id: 'volcano',
     order: 9,
+    orbitSlot: 4,
     symbolName: 'Volcan',
     partTitle: 'The JOJOLands',
     svgMarkup: volcanoSvg,

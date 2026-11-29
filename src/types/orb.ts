@@ -35,7 +35,19 @@ export type SatelliteOrbitState =
 export interface JojoSymbolDefinition {
   id: string;
   order: SymbolOrder;
+  orbitSlot: number;
   symbolName: string;
   partTitle: string;
   svgMarkup: string;
+}
+
+/**
+ * Instantané d'état de l'énigme d'accès exposé à l'interface React.
+ */
+export interface PuzzleProgressSnapshot {
+  orbitState: SatelliteOrbitState;
+  validatedCount: number;
+  errorCount: number;
+  hoveredSymbol: JojoSymbolDefinition | null;
+  solved: boolean;
 }
