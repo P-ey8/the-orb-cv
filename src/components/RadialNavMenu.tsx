@@ -164,15 +164,16 @@ export function RadialNavMenu({
         />
       ) : null}
 
-      <div className="radial-stage__footer">
-        <button
-          type="button"
-          className="light-hud__return-btn"
-          onClick={onReturnToDark}
-        >
-          Écran sombre
-        </button>
-      </div>
+      <button
+        type="button"
+        className="dark-shortcut-btn"
+        aria-label="Revenir à l'écran sombre"
+        title="Revenir à l'écran sombre"
+        onClick={onReturnToDark}
+      >
+        <span className="dark-shortcut-btn__halo" aria-hidden="true" />
+        <span className="dark-shortcut-btn__core" aria-hidden="true" />
+      </button>
     </div>
   );
 }

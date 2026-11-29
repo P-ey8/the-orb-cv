@@ -40,14 +40,6 @@ export function App() {
     stageControllerRef.current?.triggerDirectUnlock();
   }, []);
 
-  const handleHighlightNext = useCallback(() => {
-    stageControllerRef.current?.highlightNextHint();
-  }, []);
-
-  const handleResetPuzzle = useCallback(() => {
-    stageControllerRef.current?.resetPuzzle();
-  }, []);
-
   const handleSelectCategory = useCallback(
     (categoryId: NavCategoryId | null) => {
       setActiveCategoryId(categoryId);
@@ -78,12 +70,7 @@ export function App() {
       />
 
       {universe === 'dark' ? (
-        <PuzzleHud
-          snapshot={snapshot}
-          onDirectUnlock={handleDirectUnlock}
-          onHighlightNext={handleHighlightNext}
-          onResetPuzzle={handleResetPuzzle}
-        />
+        <PuzzleHud snapshot={snapshot} onDirectUnlock={handleDirectUnlock} />
       ) : null}
 
       {universe === 'light' ? (

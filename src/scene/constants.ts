@@ -1,4 +1,7 @@
-export const DARK_BACKGROUND_HEX = 0x1b1b1b;
+export const DARK_BACKGROUND_HEX = 0x0b0b10;
+export const DARK_FOG_HEX = 0x0d0d13;
+export const DARK_FOG_DENSITY = 0.042;
+export const DARK_DUST_COUNT = 120;
 export const LIGHT_BACKGROUND_HEX = 0xf6f3eb;
 
 export const ORB_SURFACE_HEX = 0x101114;
@@ -13,7 +16,7 @@ export const ORB_HEIGHT_SEGMENTS = 64;
 export const CAMERA_FOV = 42;
 export const CAMERA_NEAR = 0.1;
 export const CAMERA_FAR = 50;
-export const CAMERA_BASE_DISTANCE = 7.6;
+export const CAMERA_BASE_DISTANCE = 7.9;
 
 export const MAX_PIXEL_RATIO = 2;
 
@@ -25,27 +28,32 @@ export const ORB_TILT_MAX_RAD = 0.09;
 export const ORB_DRAG_SENSITIVITY = 0.0065;
 export const ORB_INERTIA_DAMPING = 4.2;
 
-export const ELECTRIC_PARTICLE_COUNT = 110;
-export const ELECTRIC_ARC_COUNT = 7;
-export const ELECTRIC_ARC_SEGMENTS = 14;
-export const ELECTRIC_CORE_HEX = 0xdbeafe;
-export const ELECTRIC_ACCENT_HEX = 0x93c5fd;
+export const ELECTRIC_PARTICLE_COUNT = 140;
+export const ELECTRIC_ARC_COUNT = 10;
+export const ELECTRIC_ARC_DEPTH = 4;
+export const ELECTRIC_ARC_SEGMENTS = 16;
+export const ELECTRIC_PINK_HEX = 0xf472b6;
+export const ELECTRIC_MAUVE_HEX = 0xc084fc;
+export const ELECTRIC_VIOLET_HEX = 0x7c3aed;
 
 export const SOLAR_PARTICLE_COUNT = 130;
 export const SOLAR_PARTICLE_HEX = 0xe8b954;
 
-export const SATELLITE_RADIUS = 0.31;
-export const SATELLITE_ORBIT_RADIUS = 2.26;
-export const SATELLITE_SURFACE_HEX = 0x18191e;
-export const SATELLITE_RING_HEX = 0xcbdcf7;
-export const SATELLITE_HOVER_EMISSIVE_HEX = 0x3b6ca8;
-export const SATELLITE_VALIDATED_RING_HEX = 0xf4d27a;
-export const SATELLITE_VALIDATED_EMISSIVE_HEX = 0xd9a84e;
-export const SATELLITE_ERROR_HEX = 0xe58d76;
+export const SATELLITE_RADIUS = 0.34;
+export const SATELLITE_ORBIT_RADIUS = 2.28;
+export const SATELLITE_SURFACE_HEX = 0x100d1a;
+export const SATELLITE_RING_HEX = 0xc4b5fd;
+export const SATELLITE_HOVER_EMISSIVE_HEX = 0xc084fc;
+export const SATELLITE_VALIDATED_RING_HEX = 0xf472b6;
+export const SATELLITE_VALIDATED_EMISSIVE_HEX = 0xc084fc;
+export const SATELLITE_ERROR_HEX = 0xfb7185;
+export const SATELLITE_MAGNET_RADIUS = 1.45;
+export const SATELLITE_MAGNET_STRENGTH = 0.11;
 
-export const BEAM_CORE_HEX = 0xfff3d1;
-export const BEAM_GLOW_HEX = 0xf4d27a;
-export const BEAM_PREVIEW_HEX = 0xa7c8f8;
+export const BEAM_CORE_HEX = 0xfce7f3;
+export const BEAM_GLOW_HEX = 0xc084fc;
+export const BEAM_ACCENT_HEX = 0xf472b6;
+export const BEAM_PREVIEW_HEX = 0xc4b5fd;
 
 export const DOUBLE_TAP_MAX_DELAY_MS = 340;
 export const DOUBLE_TAP_MAX_DISTANCE_PX = 24;

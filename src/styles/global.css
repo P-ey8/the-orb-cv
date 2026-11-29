@@ -1,5 +1,5 @@
 :root {
-  --color-dark-bg: #1b1b1b;
+  --color-dark-bg: #0b0b10;
   --color-dark-surface: #242426;
   --color-dark-text: #f3f1eb;
   --color-dark-muted: #9e9c96;
@@ -92,124 +92,183 @@ body,
   position: absolute;
   inset: 0;
   pointer-events: none;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  padding: 1.5rem;
 }
 
-.puzzle-hud__top {
-  display: flex;
-  justify-content: center;
-}
-
-.puzzle-hud__whisper {
+.puzzle-hud__caption {
+  position: absolute;
+  left: 50%;
+  bottom: 1.15rem;
+  transform: translateX(-50%);
   margin: 0;
-  padding: 0.45rem 0.95rem;
-  border-radius: 999px;
-  background-color: rgba(20, 21, 25, 0.55);
-  border: 1px solid rgba(243, 241, 235, 0.08);
-  backdrop-filter: blur(8px);
-  font-size: 0.8125rem;
-  letter-spacing: 0.06em;
-  color: rgba(243, 241, 235, 0.78);
-  text-align: center;
-}
-
-.puzzle-hud__whisper--unlocked {
-  border-color: rgba(244, 210, 122, 0.45);
-  color: var(--color-solar-accent);
-}
-
-.puzzle-hud__bottom {
-  margin-top: auto;
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-}
-
-.puzzle-hud__hint-card {
-  pointer-events: auto;
-  align-self: center;
-  max-width: 28rem;
-  padding: 0.9rem 1.1rem;
-  border-radius: 0.875rem;
-  background-color: rgba(22, 23, 28, 0.84);
-  border: 1px solid rgba(243, 241, 235, 0.14);
-  backdrop-filter: blur(12px);
-  display: flex;
-  flex-direction: column;
-  gap: 0.65rem;
-  align-items: flex-start;
-}
-
-.puzzle-hud__hint-text {
-  margin: 0;
-  font-size: 0.8125rem;
-  line-height: 1.5;
-  color: rgba(243, 241, 235, 0.86);
-}
-
-.puzzle-hud__hint-action {
-  appearance: none;
-  border: 1px solid rgba(244, 210, 122, 0.4);
-  background-color: rgba(244, 210, 122, 0.1);
-  color: var(--color-solar-accent);
-  border-radius: 999px;
-  padding: 0.35rem 0.85rem;
-  font-family: inherit;
-  font-size: 0.75rem;
-  letter-spacing: 0.04em;
-  cursor: pointer;
-  transition:
-    background-color 0.2s ease,
-    border-color 0.2s ease;
-}
-
-.puzzle-hud__hint-action:hover,
-.puzzle-hud__hint-action:focus-visible {
-  background-color: rgba(244, 210, 122, 0.2);
-  border-color: rgba(244, 210, 122, 0.7);
-  outline: none;
-}
-
-.puzzle-hud__controls {
-  display: flex;
-  justify-content: flex-end;
-  flex-wrap: wrap;
-  gap: 0.6rem;
-}
-
-.puzzle-hud__btn {
-  pointer-events: auto;
-  appearance: none;
-  border: 1px solid rgba(243, 241, 235, 0.16);
-  background-color: rgba(24, 25, 30, 0.72);
-  backdrop-filter: blur(8px);
-  color: rgba(243, 241, 235, 0.86);
-  border-radius: 999px;
-  padding: 0.48rem 0.95rem;
-  font-family: inherit;
+  padding: 0 1rem;
+  max-width: min(84vw, 32rem);
   font-size: 0.78rem;
-  letter-spacing: 0.05em;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(243, 240, 250, 0.56);
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: opacity 0.4s ease;
+}
+
+.solar-shortcut-btn {
+  pointer-events: auto;
+  position: absolute;
+  right: 1.6rem;
+  bottom: 1.5rem;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  display: grid;
+  place-items: center;
   cursor: pointer;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.solar-shortcut-btn__halo {
+  position: absolute;
+  inset: -0.35rem;
+  border-radius: 999px;
+  background: radial-gradient(
+    circle,
+    rgba(255, 244, 214, 0.52) 0%,
+    rgba(244, 210, 122, 0.24) 48%,
+    rgba(244, 210, 122, 0) 74%
+  );
+  animation: solarShortcutPulse 3.8s ease-in-out infinite;
   transition:
-    background-color 0.2s ease,
-    border-color 0.2s ease,
-    color 0.2s ease;
+    opacity 0.3s ease,
+    transform 0.3s ease;
 }
 
-.puzzle-hud__btn--ghost {
-  background-color: rgba(24, 25, 30, 0.45);
-  color: rgba(243, 241, 235, 0.68);
+.solar-shortcut-btn__core {
+  position: relative;
+  width: 1.05rem;
+  height: 1.05rem;
+  border-radius: 999px;
+  background: radial-gradient(
+    circle at 35% 35%,
+    #fffdf5 0%,
+    #fce7ad 55%,
+    #e8b954 100%
+  );
+  box-shadow:
+    0 0 12px rgba(244, 210, 122, 0.7),
+    0 0 26px rgba(244, 210, 122, 0.32);
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
 }
 
-.puzzle-hud__btn:hover,
-.puzzle-hud__btn:focus-visible {
-  background-color: rgba(36, 38, 46, 0.9);
-  border-color: rgba(244, 210, 122, 0.48);
-  color: var(--color-dark-text);
+.solar-shortcut-btn:hover,
+.solar-shortcut-btn:focus-visible {
+  transform: scale(1.12);
   outline: none;
+}
+
+.solar-shortcut-btn:hover .solar-shortcut-btn__core,
+.solar-shortcut-btn:focus-visible .solar-shortcut-btn__core {
+  box-shadow:
+    0 0 16px rgba(255, 246, 220, 0.95),
+    0 0 34px rgba(244, 210, 122, 0.58);
+}
+
+.solar-shortcut-btn:focus-visible {
+  box-shadow: 0 0 0 2px rgba(244, 210, 122, 0.72);
+}
+
+.dark-shortcut-btn {
+  pointer-events: auto;
+  position: absolute;
+  right: 1.6rem;
+  bottom: 1.5rem;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dark-shortcut-btn__halo {
+  position: absolute;
+  inset: -0.35rem;
+  border-radius: 999px;
+  background: radial-gradient(
+    circle,
+    rgba(124, 58, 237, 0.38) 0%,
+    rgba(192, 132, 252, 0.2) 48%,
+    rgba(124, 58, 237, 0) 74%
+  );
+  animation: solarShortcutPulse 3.8s ease-in-out infinite;
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s ease;
+}
+
+.dark-shortcut-btn__core {
+  position: relative;
+  width: 1.05rem;
+  height: 1.05rem;
+  border-radius: 999px;
+  background: radial-gradient(
+    circle at 35% 35%,
+    #2e2444 0%,
+    #13101d 55%,
+    #07060b 100%
+  );
+  box-shadow:
+    0 0 10px rgba(124, 58, 237, 0.45),
+    0 0 22px rgba(192, 132, 252, 0.24);
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.dark-shortcut-btn:hover,
+.dark-shortcut-btn:focus-visible {
+  transform: scale(1.12);
+  outline: none;
+}
+
+.dark-shortcut-btn:hover .dark-shortcut-btn__core,
+.dark-shortcut-btn:focus-visible .dark-shortcut-btn__core {
+  box-shadow:
+    0 0 14px rgba(192, 132, 252, 0.72),
+    0 0 28px rgba(244, 114, 182, 0.42);
+}
+
+.dark-shortcut-btn:focus-visible {
+  box-shadow: 0 0 0 2px rgba(124, 58, 237, 0.65);
+}
+
+@keyframes solarShortcutPulse {
+  0%,
+  100% {
+    opacity: 0.65;
+    transform: scale(0.95);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .solar-shortcut-btn__halo,
+  .dark-shortcut-btn__halo {
+    animation: none;
+  }
 }
 
 .light-hud {

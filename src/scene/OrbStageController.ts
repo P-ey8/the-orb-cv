@@ -13,6 +13,8 @@ import {
   CAMERA_FOV,
   CAMERA_NEAR,
   DARK_BACKGROUND_HEX,
+  DARK_FOG_DENSITY,
+  DARK_FOG_HEX,
   DOUBLE_TAP_MAX_DELAY_MS,
   DOUBLE_TAP_MAX_DISTANCE_PX,
   DRAG_CLICK_THRESHOLD_PX,
@@ -26,6 +28,7 @@ import {
   ORB_INERTIA_DAMPING,
   ORB_TILT_MAX_RAD,
 } from './constants';
+import { createDarkAtmosphere } from './createDarkAtmosphere';
 import { createElectricAura } from './createElectricAura';
 import { createMainOrb } from './createMainOrb';
 import { createPuzzleBeams } from './createPuzzleBeams';
@@ -44,7 +47,6 @@ export interface OrbStageController {
   render: () => void;
   toggleSatellites: () => void;
   triggerDirectUnlock: () => void;
-  highlightNextHint: () => void;
   resetPuzzle: () => void;
   setNavigationFocus: (focused: boolean) => void;
   returnToDarkUniverse: () => void;
@@ -65,11 +67,14 @@ export function createOrbStage(
   callbacks: OrbStageCallbacks = {},
 ): OrbStageController {
   const darkBgColor = new THREE.Color(DARK_BACKGROUND_HEX);
+  const darkFogColor = new THREE.Color(DARK_FOG_HEX);
   const lightBgColor = new THREE.Color(LIGHT_BACKGROUND_HEX);
   const workingBgColor = new THREE.Color(DARK_BACKGROUND_HEX);
 
   const scene = new THREE.Scene();
   scene.background = workingBgColor;
+  const sceneFog = new THREE.FogExp2(DARK_FOG_HEX, DARK_FOG_DENSITY);
+  scene.fog = sceneFog;
 
   const width = Math.max(container.clientWidth, 1);
   const height = Math.max(container.clientHeight, 1);
@@ -104,11 +109,13 @@ export function createOrbStage(
   const electricAura = createElectricAura();
   mainOrb.pivot.add(electricAura.group);
 
-  const hoverLight = new THREE.PointLight(0x93c5fd, 0, 8, 2);
+  const hoverLight = new THREE.PointLight(0xc084fc, 0, 8, 2);
   hoverLight.position.set(0, 0.35, 2.25);
   mainOrb.pivot.add(hoverLight);
 
   const puzzleBeams = createPuzzleBeams();
+  const darkAtmosphere = createDarkAtmosphere();
+  darkAtmosphere.resize(camera);
   const solarAtmosphere = createSolarAtmosphere();
 
   let isDisposed = false;
@@ -146,6 +153,9 @@ export function createOrbStage(
 
   const applySolarProgress = (progress: number): void => {
     workingBgColor.copy(darkBgColor).lerp(lightBgColor, progress);
+    sceneFog.color.copy(darkFogColor).lerp(lightBgColor, progress);
+    sceneFog.density = DARK_FOG_DENSITY * (1 - progress * 0.72);
+    darkAtmosphere.setSolarProgress(progress);
     mainOrb.setSolarProgress(progress);
     lighting.setSolarProgress(progress);
   };
@@ -169,6 +179,7 @@ export function createOrbStage(
 
   scene.add(
     lighting.group,
+    darkAtmosphere.group,
     solarAtmosphere.group,
     mainOrb.pivot,
     satelliteOrbs.group,
@@ -266,33 +277,17 @@ export function createOrbStage(
     emitSnapshot();
   };
 
-  const triggerGlobalCompletionImpulse = (): void => {
+  /**
+   * Scénario A — Résolution complète des 9 symboles (Transition spectaculaire) :
+   * convergence énergétique des 9 faisceaux → contraction & surcharge d'arcs →
+   * onde de choc lumineuse / flash solaire doux → univers lumineux et menu.
+   */
+  const triggerSpectacularUnlock = (): void => {
     const reducedMotion = reducedMotionQuery.matches;
     isPuzzleSolved = true;
     isLinkingDrag = false;
     puzzleBeams.setPreview(null, null);
-    puzzleBeams.flashCompletion(reducedMotion);
     setUniverseState('transitioning');
-
-    hoverLight.color.setHex(0xf4d27a);
-    electricAura.setActive(false);
-
-    if (!reducedMotion) {
-      gsap.killTweensOf(mainOrb.mesh.scale);
-      gsap.fromTo(
-        mainOrb.mesh.scale,
-        { x: 1, y: 1, z: 1 },
-        {
-          x: 1.11,
-          y: 1.11,
-          z: 1.11,
-          duration: 0.36,
-          yoyo: true,
-          repeat: 1,
-          ease: 'sine.inOut',
-        },
-      );
-    }
 
     transitionTimeline?.kill();
     const timeline = gsap.timeline({
@@ -302,38 +297,198 @@ export function createOrbStage(
     });
     transitionTimeline = timeline;
 
-    const dissolveAt = reducedMotion ? 0.1 : 0.42;
-    const transformAt = reducedMotion ? 0.14 : 0.56;
-    const transformDuration = reducedMotion ? 0.3 : 1.45;
+    if (reducedMotion) {
+      puzzleBeams.clearBeams(true);
+      if (satelliteOrbs.getState() !== 'hidden') {
+        satelliteOrbs.retract(true);
+      }
+      electricAura.setActive(false);
+      timeline.to(solarTransition, {
+        value: 1,
+        duration: 0.3,
+        ease: 'power2.out',
+        onUpdate: () => {
+          applySolarProgress(solarTransition.value);
+        },
+      });
+      timeline.call(
+        () => {
+          solarAtmosphere.setActive(true, true);
+        },
+        [],
+        0.1,
+      );
+      emitSnapshot();
+      callbacks.onPuzzleSolved?.();
+      return;
+    }
 
+    // Étape 1 : Convergence énergétique des 9 faisceaux vers la sphère centrale
+    satelliteOrbs.pulseCompletion();
+    puzzleBeams.triggerConvergence(
+      (order, target) => satelliteOrbs.getPositionByOrder(order, target),
+      false,
+    );
+    electricAura.setOvercharge(1.85);
+    electricAura.setActive(true);
+    hoverLight.color.setHex(0xf472b6);
+    gsap.to(hoverLight, {
+      intensity: 4.8,
+      duration: 0.45,
+      ease: 'power2.in',
+      overwrite: 'auto',
+    });
+
+    // Étape 2 : Aspiration des médaillons et contraction rapide de la sphère
     timeline.call(
       () => {
         puzzleBeams.clearBeams(true);
         if (satelliteOrbs.getState() !== 'hidden') {
-          satelliteOrbs.retract(reducedMotion);
+          satelliteOrbs.retract(false);
         }
+      },
+      [],
+      0.42,
+    );
+
+    timeline.to(
+      mainOrb.mesh.scale,
+      {
+        x: 0.8,
+        y: 0.8,
+        z: 0.8,
+        duration: 0.5,
+        ease: 'power2.in',
+      },
+      0.44,
+    );
+
+    // Étape 3 : Onde de choc lumineuse, flash solaire doux et dissipation de la brume
+    timeline.call(
+      () => {
+        electricAura.setOvercharge(1);
+        electricAura.setActive(false);
+        puzzleBeams.triggerSolarShockwave(false);
         gsap.to(hoverLight, {
           intensity: 0,
-          duration: 0.55,
+          duration: 0.65,
           ease: 'power2.out',
           overwrite: 'auto',
         });
       },
       [],
-      dissolveAt,
+      0.96,
+    );
+
+    timeline.to(
+      mainOrb.mesh.scale,
+      {
+        x: 1.13,
+        y: 1.13,
+        z: 1.13,
+        duration: 0.24,
+        ease: 'power2.out',
+      },
+      0.96,
+    );
+
+    timeline.to(
+      mainOrb.mesh.scale,
+      {
+        x: 1,
+        y: 1,
+        z: 1,
+        duration: 0.58,
+        ease: 'power2.out',
+      },
+      1.2,
     );
 
     timeline.to(
       solarTransition,
       {
         value: 1,
-        duration: transformDuration,
+        duration: 1.32,
+        ease: 'power2.out',
+        onUpdate: () => {
+          applySolarProgress(solarTransition.value);
+        },
+      },
+      0.98,
+    );
+
+    timeline.call(
+      () => {
+        solarAtmosphere.setActive(true, false);
+      },
+      [],
+      1.18,
+    );
+
+    emitSnapshot();
+    callbacks.onPuzzleSolved?.();
+  };
+
+  /**
+   * Scénario B — Clic sur le bouton sphère lumineuse (Transition directe et sobre) :
+   * fondu enchaîné rapide et fluide (~0.7s) avec légère illumination sans onde de choc.
+   */
+  const triggerSoberDirectUnlock = (): void => {
+    const reducedMotion = reducedMotionQuery.matches;
+    isPuzzleSolved = true;
+    isLinkingDrag = false;
+    puzzleBeams.setPreview(null, null);
+    puzzleBeams.clearBeams(true);
+    electricAura.setOvercharge(1);
+    electricAura.setActive(false);
+    setUniverseState('transitioning');
+
+    if (satelliteOrbs.getState() !== 'hidden') {
+      satelliteOrbs.retract(true);
+    }
+
+    gsap.to(hoverLight, {
+      intensity: 0,
+      duration: 0.35,
+      ease: 'power2.out',
+      overwrite: 'auto',
+    });
+
+    transitionTimeline?.kill();
+    const timeline = gsap.timeline({
+      onComplete: () => {
+        setUniverseState('light');
+      },
+    });
+    transitionTimeline = timeline;
+
+    if (!reducedMotion) {
+      timeline.to(
+        mainOrb.mesh.scale,
+        {
+          x: 1.035,
+          y: 1.035,
+          z: 1.035,
+          duration: 0.32,
+          yoyo: true,
+          repeat: 1,
+          ease: 'sine.inOut',
+        },
+        0,
+      );
+    }
+
+    timeline.to(
+      solarTransition,
+      {
+        value: 1,
+        duration: reducedMotion ? 0.25 : 0.72,
         ease: 'power2.inOut',
         onUpdate: () => {
           applySolarProgress(solarTransition.value);
         },
       },
-      transformAt,
+      0,
     );
 
     timeline.call(
@@ -341,7 +496,7 @@ export function createOrbStage(
         solarAtmosphere.setActive(true, reducedMotion);
       },
       [],
-      transformAt + transformDuration * 0.25,
+      reducedMotion ? 0.05 : 0.22,
     );
 
     emitSnapshot();
@@ -375,8 +530,7 @@ export function createOrbStage(
       satelliteOrbs.setValidatedUpTo(validatedCount);
 
       if (validatedCount === 9) {
-        satelliteOrbs.pulseCompletion();
-        triggerGlobalCompletionImpulse();
+        triggerSpectacularUnlock();
       } else {
         emitSnapshot();
       }
@@ -501,6 +655,7 @@ export function createOrbStage(
     if (event.pointerType === 'mouse' && !reducedMotionQuery.matches) {
       targetTiltY = pointerNdc.x * ORB_TILT_MAX_RAD;
       targetTiltX = -pointerNdc.y * ORB_TILT_MAX_RAD;
+      darkAtmosphere.setParallaxTarget(pointerNdc.x, pointerNdc.y);
     }
 
     if (isOrbDragging && event.pointerId === activePointerId) {
@@ -682,6 +837,7 @@ export function createOrbStage(
   const handlePointerLeave = (): void => {
     targetTiltX = 0;
     targetTiltY = 0;
+    darkAtmosphere.setParallaxTarget(0, 0);
     hasPointerInCanvas = false;
     if (!isOrbDragging && !isLinkingDrag) {
       isOrbHovered = false;
@@ -742,9 +898,30 @@ export function createOrbStage(
       }
     }
 
+    let magnetPointerWorld: THREE.Vector3 | null = null;
+    if (
+      hasPointerInCanvas &&
+      universeState === 'dark' &&
+      satelliteOrbs.getState() === 'deployed'
+    ) {
+      raycaster.setFromCamera(pointerNdc, camera);
+      if (raycaster.ray.intersectPlane(Z_ZERO_PLANE, pointerWorld)) {
+        magnetPointerWorld = pointerWorld;
+      }
+    }
+
     electricAura.update(deltaTime, elapsedTime);
+    mainOrb.setHoverEnergy(electricAura.getEnergyLevel());
+    mainOrb.update(elapsedTime, reducedMotion);
+    darkAtmosphere.update(deltaTime, elapsedTime, reducedMotion);
     solarAtmosphere.update(deltaTime, elapsedTime, reducedMotion);
-    satelliteOrbs.update(elapsedTime, camera.quaternion);
+    satelliteOrbs.update(
+      deltaTime,
+      elapsedTime,
+      camera.quaternion,
+      magnetPointerWorld,
+      reducedMotion,
+    );
     updatePreviewBeam();
     puzzleBeams.update(
       (order, target) => satelliteOrbs.getPositionByOrder(order, target),
@@ -825,6 +1002,7 @@ export function createOrbStage(
     camera.aspect = aspect;
     camera.position.z = computeCameraDistance(aspect);
     camera.updateProjectionMatrix();
+    darkAtmosphere.resize(camera);
 
     if (isNavigationFocused) {
       applyNavigationFocusLayout(true);
@@ -851,22 +1029,7 @@ export function createOrbStage(
     if (isDisposed || isPuzzleSolved || universeState !== 'dark') {
       return;
     }
-    if (satelliteOrbs.getState() === 'deployed') {
-      satelliteOrbs.pulseCompletion();
-    }
-    triggerGlobalCompletionImpulse();
-  };
-
-  const highlightNextHint = (): void => {
-    if (isDisposed || isPuzzleSolved || universeState !== 'dark') {
-      return;
-    }
-    if (satelliteOrbs.getState() === 'hidden') {
-      triggerOrbToggle();
-      return;
-    }
-    const nextOrder = Math.min(validatedCount + 1, 9) as SymbolOrder;
-    satelliteOrbs.flashHintOrder(nextOrder);
+    triggerSoberDirectUnlock();
   };
 
   const resetPuzzle = (): void => {
@@ -877,7 +1040,7 @@ export function createOrbStage(
     isLinkingDrag = false;
     validatedCount = 0;
     errorCount = 0;
-    hoverLight.color.setHex(0x93c5fd);
+    hoverLight.color.setHex(0xc084fc);
     puzzleBeams.clearBeams(false);
     satelliteOrbs.setValidatedUpTo(0);
     syncCursorAndHover();
@@ -942,7 +1105,6 @@ export function createOrbStage(
     render,
     toggleSatellites: triggerOrbToggle,
     triggerDirectUnlock,
-    highlightNextHint,
     resetPuzzle,
     setNavigationFocus,
     returnToDarkUniverse,
@@ -974,6 +1136,7 @@ export function createOrbStage(
 
       scene.remove(
         lighting.group,
+        darkAtmosphere.group,
         solarAtmosphere.group,
         mainOrb.pivot,
         satelliteOrbs.group,
@@ -981,6 +1144,7 @@ export function createOrbStage(
       );
       hoverLight.dispose();
       electricAura.dispose();
+      darkAtmosphere.dispose();
       solarAtmosphere.dispose();
       puzzleBeams.dispose();
       satelliteOrbs.dispose();

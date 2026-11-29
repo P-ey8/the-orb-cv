@@ -1,42 +1,48 @@
 import gsap from 'gsap';
 import * as THREE from 'three';
 import {
-  ELECTRIC_ACCENT_HEX,
   ELECTRIC_ARC_COUNT,
+  ELECTRIC_ARC_DEPTH,
   ELECTRIC_ARC_SEGMENTS,
-  ELECTRIC_CORE_HEX,
+  ELECTRIC_MAUVE_HEX,
   ELECTRIC_PARTICLE_COUNT,
+  ELECTRIC_PINK_HEX,
+  ELECTRIC_VIOLET_HEX,
   ORB_RADIUS,
 } from './constants';
 
 export interface ElectricAuraResources {
   group: THREE.Group;
   setActive: (active: boolean) => void;
+  setOvercharge: (multiplier: number) => void;
+  getEnergyLevel: () => number;
   update: (deltaTime: number, elapsedTime: number) => void;
   dispose: () => void;
 }
 
-interface ParticleOrbit {
+interface ElectricSpark {
   radius: number;
+  baseRadius: number;
   theta: number;
   phi: number;
   speedTheta: number;
   speedPhi: number;
-  phase: number;
+  outwardSpeed: number;
+  life: number;
+  maxLife: number;
 }
 
-interface ArcSeed {
+interface FractalArcSeed {
   startDir: THREE.Vector3;
   endDir: THREE.Vector3;
-  axis: THREE.Vector3;
+  driftAxis: THREE.Vector3;
+  driftSpeed: number;
   age: number;
   lifetime: number;
-  amplitude: number;
+  jitterScale: number;
+  seedOffset: number;
 }
 
-/**
- * Génère une texture radiale douce pour les étincelles électriques.
- */
 function createSparkTexture(): THREE.CanvasTexture {
   const size = 64;
   const canvas = document.createElement('canvas');
@@ -54,16 +60,17 @@ function createSparkTexture(): THREE.CanvasTexture {
       center,
       center,
     );
-    gradient.addColorStop(0, 'rgba(255, 255, 255, 1)');
-    gradient.addColorStop(0.28, 'rgba(219, 234, 254, 0.85)');
-    gradient.addColorStop(0.65, 'rgba(147, 197, 253, 0.25)');
-    gradient.addColorStop(1, 'rgba(147, 197, 253, 0)');
+    gradient.addColorStop(0, 'rgba(255, 245, 252, 1)');
+    gradient.addColorStop(0.26, 'rgba(244, 114, 182, 0.9)');
+    gradient.addColorStop(0.62, 'rgba(192, 132, 252, 0.34)');
+    gradient.addColorStop(1, 'rgba(124, 58, 237, 0)');
 
     context.fillStyle = gradient;
     context.fillRect(0, 0, size, size);
   }
 
   const texture = new THREE.CanvasTexture(canvas);
+  texture.colorSpace = THREE.SRGBColorSpace;
   texture.needsUpdate = true;
   return texture;
 }
@@ -81,29 +88,48 @@ function randomUnitVector(target: THREE.Vector3): THREE.Vector3 {
   return target;
 }
 
-function resetArcSeed(seed: ArcSeed, helperVec: THREE.Vector3): void {
-  randomUnitVector(seed.startDir);
-  randomUnitVector(helperVec);
+function resetSpark(spark: ElectricSpark, randomAge: boolean): void {
+  spark.baseRadius = ORB_RADIUS + 0.04 + Math.random() * 0.14;
+  spark.radius = spark.baseRadius;
+  spark.theta = Math.random() * Math.PI * 2;
+  spark.phi = Math.acos(2 * Math.random() - 1);
+  spark.speedTheta =
+    (Math.random() > 0.5 ? 1 : -1) * (0.55 + Math.random() * 1.1);
+  spark.speedPhi = (Math.random() - 0.5) * 0.65;
+  spark.outwardSpeed = 0.18 + Math.random() * 0.28;
+  spark.maxLife = 0.55 + Math.random() * 0.85;
+  spark.life = randomAge ? Math.random() * spark.maxLife : 0;
+}
 
-  // Aligne le point d'arrivée entre 0.35 et 0.85 rad autour du point de départ
-  const angle = 0.35 + Math.random() * 0.5;
-  seed.axis.crossVectors(seed.startDir, helperVec);
-  if (seed.axis.lengthSq() < 1e-4) {
-    seed.axis.set(0, 1, 0);
+function resetArcSeed(seed: FractalArcSeed, helper: THREE.Vector3): void {
+  randomUnitVector(seed.startDir);
+  randomUnitVector(helper);
+
+  seed.driftAxis.crossVectors(seed.startDir, helper);
+  if (seed.driftAxis.lengthSq() < 1e-4) {
+    seed.driftAxis.set(0, 1, 0);
   } else {
-    seed.axis.normalize();
+    seed.driftAxis.normalize();
   }
 
-  seed.endDir.copy(seed.startDir).applyAxisAngle(seed.axis, angle).normalize();
+  const spanAngle = 0.45 + Math.random() * 0.65;
+  seed.endDir
+    .copy(seed.startDir)
+    .applyAxisAngle(seed.driftAxis, spanAngle)
+    .normalize();
+  seed.driftSpeed =
+    (Math.random() > 0.5 ? 1 : -1) * (0.28 + Math.random() * 0.45);
   seed.age = 0;
-  seed.lifetime = 0.28 + Math.random() * 0.34;
-  seed.amplitude = 0.045 + Math.random() * 0.055;
+  seed.lifetime = 0.32 + Math.random() * 0.42;
+  seed.jitterScale = 0.15 + Math.random() * 0.11;
+  seed.seedOffset = Math.random() * 100;
 }
 
 /**
- * Crée l'aura électrique réactive au survol :
- * 1) nuage de micro-particules en orbite rasante autour de la sphère,
- * 2) micro-arcs électriques fins épousant la courbure de surface.
+ * Crée le système électrique rose / mauve / violet au survol (Phase 8.2) :
+ * - arcs électriques organiques générés par midpoint displacement fractal sur la sphère,
+ * - micro-étincelles en dégradé rose (#F472B6) → mauve (#C084FC) → violet (#7C3AED)
+ *   qui se dissipent autour de la surface en AdditiveBlending.
  */
 export function createElectricAura(): ElectricAuraResources {
   const group = new THREE.Group();
@@ -111,34 +137,62 @@ export function createElectricAura(): ElectricAuraResources {
   group.visible = false;
 
   const energy = { value: 0 };
+  const overcharge = { value: 1 };
   let isCurrentlyActive = false;
 
-  // --- 1. Particules orbitales ---
-  const particleOrbits: ParticleOrbit[] = [];
-  const particlePositions = new Float32Array(ELECTRIC_PARTICLE_COUNT * 3);
+  const colorPink = new THREE.Color(ELECTRIC_PINK_HEX);
+  const colorMauve = new THREE.Color(ELECTRIC_MAUVE_HEX);
+  const colorViolet = new THREE.Color(ELECTRIC_VIOLET_HEX);
+  const colorCoreHot = new THREE.Color(0xfce7f3);
+  const tempColor = new THREE.Color();
+
+  // --- 1. Micro-étincelles rose / mauve / violet ---
+  const sparks: ElectricSpark[] = [];
+  const sparkPositions = new Float32Array(ELECTRIC_PARTICLE_COUNT * 3);
+  const sparkColors = new Float32Array(ELECTRIC_PARTICLE_COUNT * 3);
 
   for (let i = 0; i < ELECTRIC_PARTICLE_COUNT; i += 1) {
-    const orbit: ParticleOrbit = {
-      radius: ORB_RADIUS + 0.06 + Math.random() * 0.34,
-      theta: Math.random() * Math.PI * 2,
-      phi: Math.acos(2 * Math.random() - 1),
-      speedTheta: (Math.random() > 0.5 ? 1 : -1) * (0.35 + Math.random() * 0.8),
-      speedPhi: (Math.random() - 0.5) * 0.45,
-      phase: Math.random() * Math.PI * 2,
+    const spark: ElectricSpark = {
+      radius: ORB_RADIUS + 0.08,
+      baseRadius: ORB_RADIUS + 0.08,
+      theta: 0,
+      phi: 0,
+      speedTheta: 0,
+      speedPhi: 0,
+      outwardSpeed: 0,
+      life: 0,
+      maxLife: 1,
     };
-    particleOrbits.push(orbit);
+    resetSpark(spark, true);
+    sparks.push(spark);
+
+    const t = i / ELECTRIC_PARTICLE_COUNT;
+    if (t < 0.35) {
+      tempColor.copy(colorPink).lerp(colorMauve, t / 0.35);
+    } else {
+      tempColor.copy(colorMauve).lerp(colorViolet, (t - 0.35) / 0.65);
+    }
+
+    const idx = i * 3;
+    sparkColors[idx] = tempColor.r;
+    sparkColors[idx + 1] = tempColor.g;
+    sparkColors[idx + 2] = tempColor.b;
   }
 
-  const particleGeometry = new THREE.BufferGeometry();
-  const particlePositionAttr = new THREE.BufferAttribute(particlePositions, 3);
-  particlePositionAttr.setUsage(THREE.DynamicDrawUsage);
-  particleGeometry.setAttribute('position', particlePositionAttr);
+  const sparkGeometry = new THREE.BufferGeometry();
+  const sparkPosAttr = new THREE.BufferAttribute(sparkPositions, 3);
+  sparkPosAttr.setUsage(THREE.DynamicDrawUsage);
+  sparkGeometry.setAttribute('position', sparkPosAttr);
+  sparkGeometry.setAttribute(
+    'color',
+    new THREE.BufferAttribute(sparkColors, 3),
+  );
 
   const sparkTexture = createSparkTexture();
-  const particleMaterial = new THREE.PointsMaterial({
-    color: ELECTRIC_CORE_HEX,
+  const sparkMaterial = new THREE.PointsMaterial({
     map: sparkTexture,
-    size: 0.095,
+    vertexColors: true,
+    size: 0.11,
     transparent: true,
     opacity: 0,
     depthWrite: false,
@@ -146,21 +200,25 @@ export function createElectricAura(): ElectricAuraResources {
     sizeAttenuation: true,
   });
 
-  const particles = new THREE.Points(particleGeometry, particleMaterial);
-  particles.name = 'ElectricParticles';
+  const sparkPoints = new THREE.Points(sparkGeometry, sparkMaterial);
+  sparkPoints.name = 'ElectricSparks';
 
-  // --- 2. Micro-arcs de surface ---
+  // --- 2. Arcs fractals dynamiques (Midpoint Displacement) ---
   const verticesPerArc = ELECTRIC_ARC_SEGMENTS * 2;
-  const arcPositions = new Float32Array(
-    ELECTRIC_ARC_COUNT * verticesPerArc * 3,
-  );
+  const totalVertices = ELECTRIC_ARC_COUNT * verticesPerArc;
+  const arcPositions = new Float32Array(totalVertices * 3);
+  const arcColors = new Float32Array(totalVertices * 3);
+
   const arcGeometry = new THREE.BufferGeometry();
-  const arcPositionAttr = new THREE.BufferAttribute(arcPositions, 3);
-  arcPositionAttr.setUsage(THREE.DynamicDrawUsage);
-  arcGeometry.setAttribute('position', arcPositionAttr);
+  const arcPosAttr = new THREE.BufferAttribute(arcPositions, 3);
+  arcPosAttr.setUsage(THREE.DynamicDrawUsage);
+  const arcColorAttr = new THREE.BufferAttribute(arcColors, 3);
+  arcColorAttr.setUsage(THREE.DynamicDrawUsage);
+  arcGeometry.setAttribute('position', arcPosAttr);
+  arcGeometry.setAttribute('color', arcColorAttr);
 
   const arcMaterial = new THREE.LineBasicMaterial({
-    color: ELECTRIC_ACCENT_HEX,
+    vertexColors: true,
     transparent: true,
     opacity: 0,
     depthWrite: false,
@@ -168,29 +226,112 @@ export function createElectricAura(): ElectricAuraResources {
   });
 
   const arcs = new THREE.LineSegments(arcGeometry, arcMaterial);
-  arcs.name = 'ElectricArcs';
+  arcs.name = 'ElectricFractalArcs';
+
+  // Pré-allocation des points fractals (ELECTRIC_ARC_SEGMENTS + 1 points par arc)
+  const fractalPoints: THREE.Vector3[] = [];
+  for (let i = 0; i <= ELECTRIC_ARC_SEGMENTS; i += 1) {
+    fractalPoints.push(new THREE.Vector3());
+  }
 
   const helperVec = new THREE.Vector3();
-  const tempPoint = new THREE.Vector3();
-  const prevPoint = new THREE.Vector3();
-  const jitterAxis = new THREE.Vector3();
+  const segDir = new THREE.Vector3();
+  const normalVec = new THREE.Vector3();
+  const tangentVec = new THREE.Vector3();
 
-  const arcSeeds: ArcSeed[] = [];
+  const arcSeeds: FractalArcSeed[] = [];
   for (let i = 0; i < ELECTRIC_ARC_COUNT; i += 1) {
-    const seed: ArcSeed = {
+    const seed: FractalArcSeed = {
       startDir: new THREE.Vector3(0, 1, 0),
       endDir: new THREE.Vector3(1, 0, 0),
-      axis: new THREE.Vector3(0, 0, 1),
-      age: Math.random() * 0.4,
-      lifetime: 0.4,
-      amplitude: 0.06,
+      driftAxis: new THREE.Vector3(0, 0, 1),
+      driftSpeed: 0.35,
+      age: 0,
+      lifetime: 0.45,
+      jitterScale: 0.18,
+      seedOffset: i * 13.7,
     };
     resetArcSeed(seed, helperVec);
     seed.age = Math.random() * seed.lifetime;
     arcSeeds.push(seed);
   }
 
-  group.add(particles, arcs);
+  group.add(sparkPoints, arcs);
+
+  const computeGradientColor = (t: number, out: THREE.Color): void => {
+    // Centre de l'arc chaud (rose-blanc), bords mauve → violet profond
+    const distFromMid = Math.abs(t - 0.5) * 2;
+    if (distFromMid < 0.35) {
+      out.copy(colorCoreHot).lerp(colorPink, distFromMid / 0.35);
+    } else if (distFromMid < 0.72) {
+      out.copy(colorPink).lerp(colorMauve, (distFromMid - 0.35) / 0.37);
+    } else {
+      out.copy(colorMauve).lerp(colorViolet, (distFromMid - 0.72) / 0.28);
+    }
+  };
+
+  const pseudoRand = (n: number): number => {
+    const x = Math.sin(n * 127.1 + 311.7) * 43758.5453123;
+    return (x - Math.floor(x)) * 2 - 1;
+  };
+
+  const buildFractalArc = (
+    seed: FractalArcSeed,
+    level: number,
+    timeBucket: number,
+    arcIndex: number,
+  ): void => {
+    const pStart = fractalPoints[0];
+    const pEnd = fractalPoints[ELECTRIC_ARC_SEGMENTS];
+    if (!pStart || !pEnd) {
+      return;
+    }
+
+    const baseShell = ORB_RADIUS + 0.032;
+    pStart.copy(seed.startDir).multiplyScalar(baseShell);
+    pEnd.copy(seed.endDir).multiplyScalar(baseShell);
+
+    let step = ELECTRIC_ARC_SEGMENTS;
+    let amp = seed.jitterScale * level;
+
+    for (let d = 0; d < ELECTRIC_ARC_DEPTH; d += 1) {
+      const half = step >> 1;
+      for (let i = 0; i < ELECTRIC_ARC_SEGMENTS; i += step) {
+        const pA = fractalPoints[i];
+        const pB = fractalPoints[i + step];
+        const pMid = fractalPoints[i + half];
+        if (!pA || !pB || !pMid) {
+          continue;
+        }
+
+        pMid.addVectors(pA, pB).multiplyScalar(0.5);
+        normalVec.copy(pMid).normalize();
+        segDir.subVectors(pB, pA);
+
+        tangentVec.crossVectors(normalVec, segDir);
+        if (tangentVec.lengthSq() < 1e-6) {
+          tangentVec.set(0, 1, 0);
+        } else {
+          tangentVec.normalize();
+        }
+
+        const hashKey =
+          seed.seedOffset +
+          timeBucket * 19.3 +
+          d * 31.7 +
+          i * 7.1 +
+          arcIndex * 11.3;
+        const lateral = pseudoRand(hashKey) * amp;
+        const radialLift =
+          (0.03 + Math.abs(pseudoRand(hashKey + 5.7)) * 0.085) * level;
+
+        pMid.addScaledVector(tangentVec, lateral);
+        pMid.normalize().multiplyScalar(baseShell + radialLift);
+      }
+      step = half;
+      amp *= 0.54;
+    }
+  };
 
   const setActive = (active: boolean): void => {
     if (active === isCurrentlyActive) {
@@ -204,7 +345,7 @@ export function createElectricAura(): ElectricAuraResources {
 
     gsap.to(energy, {
       value: active ? 1 : 0,
-      duration: active ? 0.45 : 0.72,
+      duration: active ? 0.38 : 0.65,
       ease: 'power2.out',
       overwrite: 'auto',
       onComplete: () => {
@@ -215,39 +356,55 @@ export function createElectricAura(): ElectricAuraResources {
     });
   };
 
+  const setOvercharge = (multiplier: number): void => {
+    gsap.to(overcharge, {
+      value: Math.max(0.5, multiplier),
+      duration: 0.35,
+      ease: 'power2.out',
+      overwrite: 'auto',
+    });
+  };
+
   const update = (deltaTime: number, elapsedTime: number): void => {
-    const level = energy.value;
-    if (level <= 0.005) {
+    const baseLevel = energy.value;
+    if (baseLevel <= 0.005) {
       return;
     }
 
+    const level = baseLevel * overcharge.value;
     group.visible = true;
 
-    // Mise à jour des particules orbitales
-    for (let i = 0; i < particleOrbits.length; i += 1) {
-      const orbit = particleOrbits[i];
-      if (!orbit) {
+    // --- 1. Mise à jour des étincelles qui se dissipent ---
+    for (let i = 0; i < sparks.length; i += 1) {
+      const spark = sparks[i];
+      if (!spark) {
         continue;
       }
 
-      orbit.theta += orbit.speedTheta * deltaTime * (0.6 + level * 0.7);
-      orbit.phi += orbit.speedPhi * deltaTime;
+      spark.life += deltaTime;
+      if (spark.life >= spark.maxLife) {
+        resetSpark(spark, false);
+      }
 
-      const sinPhi = Math.sin(orbit.phi);
-      const radialPulse =
-        orbit.radius + Math.sin(elapsedTime * 2.4 + orbit.phase) * 0.035;
+      const lifeRatio = spark.life / spark.maxLife;
+      spark.theta += spark.speedTheta * deltaTime * (0.7 + level * 0.9);
+      spark.phi += spark.speedPhi * deltaTime;
+      spark.radius = spark.baseRadius + lifeRatio * spark.outwardSpeed;
 
+      const sinPhi = Math.sin(spark.phi);
       const idx = i * 3;
-      particlePositions[idx] = radialPulse * sinPhi * Math.cos(orbit.theta);
-      particlePositions[idx + 1] = radialPulse * Math.cos(orbit.phi);
-      particlePositions[idx + 2] = radialPulse * sinPhi * Math.sin(orbit.theta);
+      sparkPositions[idx] = spark.radius * sinPhi * Math.cos(spark.theta);
+      sparkPositions[idx + 1] = spark.radius * Math.cos(spark.phi);
+      sparkPositions[idx + 2] = spark.radius * sinPhi * Math.sin(spark.theta);
     }
-    particlePositionAttr.needsUpdate = true;
+    sparkPosAttr.needsUpdate = true;
 
-    particleMaterial.opacity = level * 0.85;
-    particleMaterial.size = 0.08 + level * 0.03;
+    sparkMaterial.opacity = level * 0.92;
+    sparkMaterial.size = 0.085 + level * 0.045;
 
-    // Mise à jour des micro-arcs électriques
+    // --- 2. Mise à jour des arcs fractals rampants ---
+    const timeBucket = Math.floor(elapsedTime * 28);
+
     for (let a = 0; a < arcSeeds.length; a += 1) {
       const seed = arcSeeds[a];
       if (!seed) {
@@ -259,53 +416,62 @@ export function createElectricAura(): ElectricAuraResources {
         resetArcSeed(seed, helperVec);
       }
 
+      // Les points d'ancrage rampent doucement à la surface de la sphère
+      const crawlAngle = seed.driftSpeed * deltaTime;
+      seed.startDir.applyAxisAngle(seed.driftAxis, crawlAngle).normalize();
+      seed.endDir.applyAxisAngle(seed.driftAxis, crawlAngle * 1.15).normalize();
+
+      const lifeEnvelope = Math.sin((seed.age / seed.lifetime) * Math.PI);
+      buildFractalArc(seed, level, timeBucket, a);
+
       const arcBaseOffset = a * verticesPerArc * 3;
 
       for (let s = 0; s < ELECTRIC_ARC_SEGMENTS; s += 1) {
-        const t1 = (s + 1) / ELECTRIC_ARC_SEGMENTS;
-
-        if (s === 0) {
-          prevPoint.copy(seed.startDir).multiplyScalar(ORB_RADIUS + 0.025);
+        const p0 = fractalPoints[s];
+        const p1 = fractalPoints[s + 1];
+        if (!p0 || !p1) {
+          continue;
         }
 
-        // Interpolation sphérique simple normalisée entre startDir et endDir
-        tempPoint.copy(seed.startDir).lerp(seed.endDir, t1).normalize();
-
-        const envelope = Math.sin(t1 * Math.PI);
-        const jitter =
-          Math.sin(elapsedTime * 42 + a * 7.3 + s * 3.1) *
-          seed.amplitude *
-          envelope *
-          level;
-        const radialLift = ORB_RADIUS + 0.025 + envelope * 0.085 * level;
-
-        jitterAxis.copy(seed.axis).multiplyScalar(jitter);
-        tempPoint.multiplyScalar(radialLift).add(jitterAxis);
-
         const segOffset = arcBaseOffset + s * 6;
-        arcPositions[segOffset] = prevPoint.x;
-        arcPositions[segOffset + 1] = prevPoint.y;
-        arcPositions[segOffset + 2] = prevPoint.z;
+        arcPositions[segOffset] = p0.x;
+        arcPositions[segOffset + 1] = p0.y;
+        arcPositions[segOffset + 2] = p0.z;
+        arcPositions[segOffset + 3] = p1.x;
+        arcPositions[segOffset + 4] = p1.y;
+        arcPositions[segOffset + 5] = p1.z;
 
-        arcPositions[segOffset + 3] = tempPoint.x;
-        arcPositions[segOffset + 4] = tempPoint.y;
-        arcPositions[segOffset + 5] = tempPoint.z;
+        const t0 = s / ELECTRIC_ARC_SEGMENTS;
+        const t1 = (s + 1) / ELECTRIC_ARC_SEGMENTS;
+        const brightness = (0.45 + lifeEnvelope * 0.65) * level;
 
-        prevPoint.copy(tempPoint);
+        computeGradientColor(t0, tempColor);
+        arcColors[segOffset] = tempColor.r * brightness;
+        arcColors[segOffset + 1] = tempColor.g * brightness;
+        arcColors[segOffset + 2] = tempColor.b * brightness;
+
+        computeGradientColor(t1, tempColor);
+        arcColors[segOffset + 3] = tempColor.r * brightness;
+        arcColors[segOffset + 4] = tempColor.g * brightness;
+        arcColors[segOffset + 5] = tempColor.b * brightness;
       }
     }
-    arcPositionAttr.needsUpdate = true;
-    arcMaterial.opacity = level * (0.45 + Math.sin(elapsedTime * 18) * 0.12);
+
+    arcPosAttr.needsUpdate = true;
+    arcColorAttr.needsUpdate = true;
+    arcMaterial.opacity = level * (0.78 + Math.sin(elapsedTime * 22) * 0.14);
   };
 
   return {
     group,
     setActive,
+    setOvercharge,
+    getEnergyLevel: () => Math.min(1, energy.value * overcharge.value),
     update,
     dispose: () => {
-      gsap.killTweensOf(energy);
-      particleGeometry.dispose();
-      particleMaterial.dispose();
+      gsap.killTweensOf([energy, overcharge]);
+      sparkGeometry.dispose();
+      sparkMaterial.dispose();
       sparkTexture.dispose();
       arcGeometry.dispose();
       arcMaterial.dispose();
