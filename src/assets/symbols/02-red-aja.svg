@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <!-- Part 2: Red Stone of Aja (Battle Tendency) -->
+  <!-- 4 cardinal ornate rays -->
+  <path
+    d="M64 10l8 18H56l8-18ZM64 118l8-18H56l8 18ZM10 64l18-8v16l-18-8ZM118 64l-18-8v16l18-8Z"
+    stroke="#F4F2EC"
+    stroke-width="3.2"
+    stroke-linejoin="round"
+  />
+  <!-- 4 diagonal rays -->
+  <path
+    d="M26 26l16 6-10 10-6-16ZM102 26l-16 6 10 10 6-16ZM26 102l16-6-10-10-6 16ZM102 102l-16-6 10-10 6 16Z"
+    stroke="#F4F2EC"
+    stroke-width="3"
+    stroke-linejoin="round"
+  />
+  <!-- Outer bezel -->
+  <circle cx="64" cy="64" r="29" stroke="#F4F2EC" stroke-width="3.8" />
+  <circle cx="64" cy="64" r="22" stroke="#F4F2EC" stroke-width="2.4" />
+  <!-- Central faceted oval gem -->
+  <ellipse cx="64" cy="64" rx="11" ry="15" fill="#F4F2EC" />
+  <path
+    d="M64 42v7m0 30v7M42 64h11m22 0h11M49 49l6 6m18 18 6 6M79 49l-6 6M55 73l-6 6"
+    stroke="#F4F2EC"
+    stroke-width="2.2"
+    stroke-linecap="round"
+  />
+  <ellipse cx="60" cy="59" rx="3" ry="4.5" fill="#18191D" />
+</svg>

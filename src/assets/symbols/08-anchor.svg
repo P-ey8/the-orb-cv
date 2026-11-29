@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <!-- Part 8: Anchor (JoJolion) -->
+  <!-- Top ring -->
+  <circle cx="64" cy="24" r="8" stroke="#F4F2EC" stroke-width="4" />
+  <!-- Crossbar & vertical shaft -->
+  <path
+    d="M44 42h40M64 32v72"
+    stroke="#F4F2EC"
+    stroke-width="5"
+    stroke-linecap="round"
+  />
+  <!-- Curved flukes -->
+  <path
+    d="M28 76c4 19 18 30 36 30s32-11 36-30"
+    stroke="#F4F2EC"
+    stroke-width="5"
+    stroke-linecap="round"
+  />
+  <!-- Arrow tips on flukes -->
+  <path
+    d="M23 82l5-12 10 8-15 4ZM105 82l-5-12-10 8 15 4Z"
+    fill="#F4F2EC"
+  />
+  <!-- Coiled rope detail -->
+  <path
+    d="M71 33c7 6 7 15 0 21-8 6-14 14-14 23 0 8 5 14 13 18"
+    stroke="#F4F2EC"
+    stroke-width="3"
+    stroke-linecap="round"
+    stroke-dasharray="4 3"
+  />
+</svg>

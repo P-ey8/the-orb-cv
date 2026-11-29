@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <!-- Part 7: Galloping Horse (Steel Ball Run) -->
+  <path
+    d="M95 30l4-6 3 6 8 7-3 5-9-1c-3 4-5 9-7 13 6 5 12 10 15 17l-6 4-9-9-3 6 7 12-5 4-9-12c-7 2-17 2-26 1l-11 16-7-3 8-15-9-4c-4 6-7 13-9 20l-7-1c2-11 7-21 14-27-6-2-12-1-19 2-3-5-1-10 4-14 6-4 13-4 19-1 9-9 23-12 36-10 6-6 12-12 20-16l3-3Z"
+    fill="#F4F2EC"
+  />
+  <!-- Flowing mane accent -->
+  <path
+    d="M78 34c-6 3-11 7-15 12M83 39c-5 3-9 6-12 10"
+    stroke="#18191D"
+    stroke-width="2.4"
+    stroke-linecap="round"
+  />
+</svg>

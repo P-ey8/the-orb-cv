@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <!-- Part 4: Stand Arrow (Diamond is Unbreakable) -->
+  <!-- Outer arrowhead contour -->
+  <path
+    d="M64 12L34 62l13 18 11-11v19h12V69l11 11 13-18L64 12Z"
+    stroke="#F4F2EC"
+    stroke-width="4"
+    stroke-linejoin="round"
+  />
+  <!-- Heart crest near tip -->
+  <path
+    d="M64 47s-8-5.5-8-11c0-3 2.3-5.2 5-5.2 1.6 0 2.6.9 3 2 .4-1.1 1.4-2 3-2 2.7 0 5 2.2 5 5.2 0 5.5-8 11-8 11Z"
+    fill="#F4F2EC"
+  />
+  <!-- Ornamental inner filigree -->
+  <path
+    d="M52 54c-4 1-7 4-6 8 1 3 4 4 7 2M76 54c4 1 7 4 6 8-1 3-4 4-7 2"
+    stroke="#F4F2EC"
+    stroke-width="2.6"
+    stroke-linecap="round"
+  />
+  <!-- Collar & shaft -->
+  <rect x="54" y="88" width="20" height="7" rx="3" fill="#F4F2EC" />
+  <path
+    d="M59 95v21M69 95v21"
+    stroke="#F4F2EC"
+    stroke-width="3.6"
+    stroke-linecap="round"
+  />
+</svg>

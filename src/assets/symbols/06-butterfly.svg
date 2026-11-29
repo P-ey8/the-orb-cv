@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <!-- Part 6: Butterfly (Stone Ocean) -->
+  <!-- Antennae & body -->
+  <path
+    d="M61 42c-4-11-10-18-17-21M67 42c4-11 10-18 17-21"
+    stroke="#F4F2EC"
+    stroke-width="2.8"
+    stroke-linecap="round"
+  />
+  <rect x="60.5" y="42" width="7" height="48" rx="3.5" fill="#F4F2EC" />
+  <!-- Left wings -->
+  <path
+    d="M60 52C44 30 22 25 16 35c-5 8 4 27 20 33-13 5-16 20-8 31 7 9 20 7 28-6l4-10"
+    stroke="#F4F2EC"
+    stroke-width="3.8"
+    stroke-linejoin="round"
+    fill="#F4F2EC"
+    fill-opacity="0.16"
+  />
+  <!-- Right wings -->
+  <path
+    d="M68 52c16-22 38-27 44-17 5 8-4 27-20 33 13 5 16 20 8 31-7 9-20 7-28-6l-4-10"
+    stroke="#F4F2EC"
+    stroke-width="3.8"
+    stroke-linejoin="round"
+    fill="#F4F2EC"
+    fill-opacity="0.16"
+  />
+  <!-- Inner wing veins -->
+  <path
+    d="M57 56L28 42M57 62L29 58M58 75L34 88M71 56l29-14M71 62l28-4M70 75l24 13"
+    stroke="#F4F2EC"
+    stroke-width="2.2"
+    stroke-linecap="round"
+  />
+</svg>

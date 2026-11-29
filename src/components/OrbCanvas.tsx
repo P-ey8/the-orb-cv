@@ -68,7 +68,7 @@ export function OrbCanvas() {
       ref={containerRef}
       className="orb-stage"
       role="img"
-      aria-label="Sphère centrale noire flottant dans un espace sombre minimaliste"
+      aria-label="Sphère centrale noire interactive flottant dans un espace sombre minimaliste"
     >
       {!webglSupported ? (
         <div className="orb-fallback" role="alert">

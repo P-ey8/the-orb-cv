@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <!-- Part 5: Ladybug (Golden Wind) -->
+  <!-- Antennae -->
+  <path
+    d="M56 26c-3-7-8-10-12-10M72 26c3-7 8-10 12-10"
+    stroke="#F4F2EC"
+    stroke-width="3.2"
+    stroke-linecap="round"
+  />
+  <!-- 6 legs -->
+  <path
+    d="M36 52l-13-7M33 68l-15 1M37 86l-12 10M92 52l13-7M95 68l15 1M91 86l12 10"
+    stroke="#F4F2EC"
+    stroke-width="3.6"
+    stroke-linecap="round"
+  />
+  <!-- Head & pronotum -->
+  <path
+    d="M46 39c3-9 10-14 18-14s15 5 18 14H46Z"
+    fill="#F4F2EC"
+  />
+  <!-- Wing casing -->
+  <path
+    d="M64 41c-19 0-31 14-31 35 0 21 13 37 31 37s31-16 31-37c0-21-12-35-31-35Z"
+    stroke="#F4F2EC"
+    stroke-width="4"
+    fill="#F4F2EC"
+    fill-opacity="0.16"
+  />
+  <path d="M64 41v72" stroke="#F4F2EC" stroke-width="3.4" />
+  <!-- Spots -->
+  <circle cx="48" cy="59" r="5.5" fill="#F4F2EC" />
+  <circle cx="80" cy="59" r="5.5" fill="#F4F2EC" />
+  <circle cx="44" cy="77" r="6" fill="#F4F2EC" />
+  <circle cx="84" cy="77" r="6" fill="#F4F2EC" />
+  <circle cx="52" cy="95" r="4.8" fill="#F4F2EC" />
+  <circle cx="76" cy="95" r="4.8" fill="#F4F2EC" />
+</svg>

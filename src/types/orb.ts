@@ -22,3 +22,20 @@ export type NavCategoryId =
  * Identifiants ordonnés des 9 symboles (Parties 1 à 9 de JoJo's Bizarre Adventure).
  */
 export type SymbolOrder = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9;
+
+/**
+ * État du déploiement des 9 sphères satellites autour de la sphère centrale.
+ */
+export type SatelliteOrbitState =
+  'hidden' | 'ejecting' | 'deployed' | 'retracting';
+
+/**
+ * Définition isolée d'un symbole JoJo associé à une sphère secondaire.
+ */
+export interface JojoSymbolDefinition {
+  id: string;
+  order: SymbolOrder;
+  symbolName: string;
+  partTitle: string;
+  svgMarkup: string;
+}

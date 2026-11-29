@@ -9,6 +9,29 @@ export const ORB_HEIGHT_SEGMENTS = 64;
 export const CAMERA_FOV = 42;
 export const CAMERA_NEAR = 0.1;
 export const CAMERA_FAR = 50;
-export const CAMERA_BASE_DISTANCE = 5.6;
+export const CAMERA_BASE_DISTANCE = 7.6;
 
 export const MAX_PIXEL_RATIO = 2;
+
+export const ORB_FLOAT_AMPLITUDE = 0.085;
+export const ORB_FLOAT_SPEED = 0.85;
+export const ORB_AMBIENT_ROTATION_Y = 0.065;
+export const ORB_AMBIENT_ROTATION_X = 0.022;
+export const ORB_TILT_MAX_RAD = 0.09;
+export const ORB_DRAG_SENSITIVITY = 0.0065;
+export const ORB_INERTIA_DAMPING = 4.2;
+
+export const ELECTRIC_PARTICLE_COUNT = 110;
+export const ELECTRIC_ARC_COUNT = 7;
+export const ELECTRIC_ARC_SEGMENTS = 14;
+export const ELECTRIC_CORE_HEX = 0xdbeafe;
+export const ELECTRIC_ACCENT_HEX = 0x93c5fd;
+
+export const SATELLITE_RADIUS = 0.31;
+export const SATELLITE_ORBIT_RADIUS = 2.26;
+export const SATELLITE_SURFACE_HEX = 0x18191e;
+export const SATELLITE_RING_HEX = 0xcbdcf7;
+export const SATELLITE_HOVER_EMISSIVE_HEX = 0x3b6ca8;
+export const DOUBLE_TAP_MAX_DELAY_MS = 340;
+export const DOUBLE_TAP_MAX_DISTANCE_PX = 24;
+export const DRAG_CLICK_THRESHOLD_PX = 6;

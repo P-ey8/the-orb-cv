@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <!-- Part 9: Volcanic Island (The JOJOLands) -->
+  <!-- Smoke plume -->
+  <path
+    d="M62 44c-3-6 0-12 6-14-1-6 4-11 11-11 6 0 11 4 12 9 5 1 8 5 7 10-1 4-6 7-11 6-3 3-8 4-13 2"
+    stroke="#F4F2EC"
+    stroke-width="3.2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <!-- Volcano cone -->
+  <path
+    d="M24 94c16-14 26-29 31-46h18c5 17 15 32 31 46H24Z"
+    fill="#F4F2EC"
+    fill-opacity="0.2"
+    stroke="#F4F2EC"
+    stroke-width="4"
+    stroke-linejoin="round"
+  />
+  <!-- Crater & ridge lines -->
+  <path
+    d="M55 48c5 3 13 3 18 0M60 54l-6 20M68 54l8 22"
+    stroke="#F4F2EC"
+    stroke-width="2.6"
+    stroke-linecap="round"
+  />
+  <!-- Palm trees -->
+  <path
+    d="M32 94c-1-7-1-13 1-18m0 0-8-3m8 3 7-4m-7 4-6 4M96 94c1-7 1-13-1-18m0 0 8-3m-8 3-7-4m7 4 6 4"
+    stroke="#F4F2EC"
+    stroke-width="2.6"
+    stroke-linecap="round"
+  />
+  <!-- Sea waves -->
+  <path
+    d="M16 102c8-4 16-4 24 0s16 4 24 0 16-4 24 0 16 4 24 0M26 112c9-3 17-3 26 0s17 3 26 0 17-3 24 0"
+    stroke="#F4F2EC"
+    stroke-width="3"
+    stroke-linecap="round"
+  />
+</svg>
