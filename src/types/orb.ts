@@ -41,18 +41,37 @@ export type CvSectionKind =
   | 'contact';
 
 /**
+ * Élément de compétence pour la grille dédiée.
+ */
+export interface CvSkillItem {
+  name: string;
+  level: string;
+}
+
+/**
+ * Lien externe ou action associée à une entrée du CV.
+ */
+export interface CvActionLink {
+  label: string;
+  href: string;
+  isDownload?: boolean;
+}
+
+/**
  * Entrée individuelle d'une sous-catégorie du CV (données structurées).
  */
 export interface CvSubcategoryEntry {
   id: string;
   title: string;
   subtitle?: string;
+  badge?: string;
   period?: string;
   location?: string;
   summary: string;
   highlights?: readonly string[];
   tags?: readonly string[];
-  href?: string;
+  skills?: readonly CvSkillItem[];
+  links?: readonly CvActionLink[];
 }
 
 /**

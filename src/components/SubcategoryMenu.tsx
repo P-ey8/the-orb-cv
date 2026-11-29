@@ -5,6 +5,7 @@ import type {
   CvSubcategoryEntry,
   NavCategoryDefinition,
 } from '../types/orb';
+import { SectionTemplate } from './SectionTemplates';
 
 export interface SubcategoryMenuProps {
   category: NavCategoryDefinition;
@@ -15,9 +16,8 @@ export interface SubcategoryMenuProps {
 }
 
 /**
- * Affiche dynamiquement les sous-catégories et un aperçu structuré
- * à partir de `CV_DATA[category.id]`. Toute modification dans `src/data/cvData.ts`
- * met automatiquement à jour la liste et le contenu sans toucher au code.
+ * Affiche dynamiquement les sous-catégories et le gabarit éditorial adapté
+ * à partir de `CV_DATA[category.id]`, avec transitions GSAP et navigation Précédent / Suivant.
  */
 export function SubcategoryMenu({
   category,
@@ -27,10 +27,14 @@ export function SubcategoryMenu({
   onCloseSection,
 }: SubcategoryMenuProps) {
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
+  const panelRef = useRef<HTMLElement | null>(null);
   const items = collection.items;
 
-  const selectedItem: CvSubcategoryEntry | null =
-    items.find((item) => item.id === activeSubcategoryId) ?? items[0] ?? null;
+  const selectedIndex = items.findIndex(
+    (item) => item.id === activeSubcategoryId,
+  );
+  const resolvedIndex = selectedIndex >= 0 ? selectedIndex : 0;
+  const selectedItem: CvSubcategoryEntry | null = items[resolvedIndex] ?? null;
 
   useEffect(() => {
     const tabs = tabRefs.current.filter(
@@ -65,10 +69,47 @@ export function SubcategoryMenu({
     };
   }, [category.id, items.length]);
 
+  useEffect(() => {
+    const panel = panelRef.current;
+    if (!panel || !selectedItem) {
+      return;
+    }
+
+    const reducedMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)',
+    ).matches;
+
+    const tween = gsap.fromTo(
+      panel,
+      {
+        opacity: 0,
+        y: reducedMotion ? 0 : 10,
+      },
+      {
+        opacity: 1,
+        y: 0,
+        duration: reducedMotion ? 0.15 : 0.32,
+        ease: 'power2.out',
+        clearProps: 'transform',
+      },
+    );
+
+    return () => {
+      tween.kill();
+    };
+  }, [category.id, selectedItem]);
+
   const countLabel =
     items.length <= 1
       ? `${String(items.length)} entrée`
       : `${String(items.length)} entrées`;
+
+  const prevItem =
+    items.length > 1
+      ? items[(resolvedIndex - 1 + items.length) % items.length]
+      : undefined;
+  const nextItem =
+    items.length > 1 ? items[(resolvedIndex + 1) % items.length] : undefined;
 
   return (
     <section
@@ -118,47 +159,15 @@ export function SubcategoryMenu({
           </div>
 
           {selectedItem ? (
-            <article className="subcategory-panel" role="tabpanel">
-              <div className="subcategory-panel__head">
-                <h3 className="subcategory-panel__title">
-                  {selectedItem.title}
-                </h3>
-                {selectedItem.subtitle ||
-                selectedItem.period ||
-                selectedItem.location ? (
-                  <p className="subcategory-panel__meta">
-                    {[
-                      selectedItem.subtitle,
-                      selectedItem.period,
-                      selectedItem.location,
-                    ]
-                      .filter(Boolean)
-                      .join(' · ')}
-                  </p>
-                ) : null}
-              </div>
-
-              <p className="subcategory-panel__summary">
-                {selectedItem.summary}
-              </p>
-
-              {selectedItem.highlights && selectedItem.highlights.length > 0 ? (
-                <ul className="subcategory-panel__highlights">
-                  {selectedItem.highlights.map((point) => (
-                    <li key={point}>{point}</li>
-                  ))}
-                </ul>
-              ) : null}
-
-              {selectedItem.tags && selectedItem.tags.length > 0 ? (
-                <div className="subcategory-panel__tags">
-                  {selectedItem.tags.map((tag) => (
-                    <span key={tag} className="subcategory-panel__tag">
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-              ) : null}
+            <article
+              ref={panelRef}
+              className="subcategory-panel"
+              role="tabpanel"
+            >
+              <SectionTemplate
+                sectionKind={collection.sectionKind}
+                entry={selectedItem}
+              />
             </article>
           ) : null}
         </>
@@ -177,6 +186,31 @@ export function SubcategoryMenu({
         >
           Recentrer la sphère
         </button>
+
+        {prevItem && nextItem ? (
+          <div className="tpl-nav-arrows">
+            <button
+              type="button"
+              className="tpl-arrow-btn"
+              onClick={() => {
+                onSelectSubcategory(prevItem.id);
+              }}
+              aria-label={`Sous-catégorie précédente : ${prevItem.title}`}
+            >
+              ← Précédent
+            </button>
+            <button
+              type="button"
+              className="tpl-arrow-btn"
+              onClick={() => {
+                onSelectSubcategory(nextItem.id);
+              }}
+              aria-label={`Sous-catégorie suivante : ${nextItem.title}`}
+            >
+              Suivant →
+            </button>
+          </div>
+        ) : null}
       </div>
     </section>
   );

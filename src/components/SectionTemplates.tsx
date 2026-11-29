@@ -1,0 +1,221 @@
+import { useState } from 'react';
+import type {
+  CvActionLink,
+  CvSectionKind,
+  CvSubcategoryEntry,
+} from '../types/orb';
+
+export interface SectionTemplateProps {
+  sectionKind: CvSectionKind;
+  entry: CvSubcategoryEntry;
+}
+
+function TemplateHeader({ entry }: { entry: CvSubcategoryEntry }) {
+  const meta = [entry.subtitle, entry.period, entry.location]
+    .filter(Boolean)
+    .join(' · ');
+
+  return (
+    <header className="tpl-header">
+      <div className="tpl-header__row">
+        <h3 className="subcategory-panel__title">{entry.title}</h3>
+        {entry.badge ? <span className="tpl-badge">{entry.badge}</span> : null}
+      </div>
+      {meta ? <p className="subcategory-panel__meta">{meta}</p> : null}
+    </header>
+  );
+}
+
+function HighlightList({
+  title,
+  highlights,
+}: {
+  title: string;
+  highlights?: readonly string[];
+}) {
+  if (!highlights || highlights.length === 0) {
+    return null;
+  }
+
+  return (
+    <div className="tpl-block">
+      <p className="tpl-block__label">{title}</p>
+      <ul className="subcategory-panel__highlights">
+        {highlights.map((point) => (
+          <li key={point}>{point}</li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+function TagList({ tags }: { tags?: readonly string[] }) {
+  if (!tags || tags.length === 0) {
+    return null;
+  }
+
+  return (
+    <div className="subcategory-panel__tags">
+      {tags.map((tag) => (
+        <span key={tag} className="subcategory-panel__tag">
+          {tag}
+        </span>
+      ))}
+    </div>
+  );
+}
+
+function ActionLinkList({ links }: { links?: readonly CvActionLink[] }) {
+  if (!links || links.length === 0) {
+    return null;
+  }
+
+  return (
+    <div className="tpl-links">
+      {links.map((link) => {
+        const isPlaceholderAnchor = link.href.startsWith('#');
+        return (
+          <a
+            key={link.label}
+            href={link.href}
+            className={`tpl-link${link.isDownload ? ' tpl-link--primary' : ''}`}
+            download={link.isDownload ? '' : undefined}
+            target={isPlaceholderAnchor ? undefined : '_blank'}
+            rel={isPlaceholderAnchor ? undefined : 'noopener noreferrer'}
+            onClick={
+              isPlaceholderAnchor
+                ? (event) => {
+                    event.preventDefault();
+                  }
+                : undefined
+            }
+          >
+            {link.label}
+          </a>
+        );
+      })}
+    </div>
+  );
+}
+
+function ContactLegalNotice() {
+  const [open, setOpen] = useState(false);
+
+  return (
+    <div className="tpl-legal">
+      <button
+        type="button"
+        className="tpl-legal__toggle"
+        aria-expanded={open}
+        onClick={() => {
+          setOpen((prev) => !prev);
+        }}
+      >
+        {open ? 'Masquer les mentions légales' : 'Mentions légales (aperçu)'}
+      </button>
+      {open ? (
+        <p className="tpl-legal__body">
+          [Emplacement placeholder des mentions légales : éditeur du site
+          statique, hébergement GitHub Pages, absence de traceurs et politique
+          de confidentialité — finalisé en Phase 11.]
+        </p>
+      ) : null}
+    </div>
+  );
+}
+
+/**
+ * Sélectionne le gabarit éditorial adapté au type de section du CV
+ * tout en conservant une présentation sobre et contrastée sur fond clair.
+ */
+export function SectionTemplate({ sectionKind, entry }: SectionTemplateProps) {
+  switch (sectionKind) {
+    case 'profile':
+      return (
+        <div className="tpl-layout tpl-layout--profile">
+          <TemplateHeader entry={entry} />
+          <p className="subcategory-panel__summary">{entry.summary}</p>
+          <HighlightList title="Points clés" highlights={entry.highlights} />
+          <TagList tags={entry.tags} />
+        </div>
+      );
+
+    case 'experience':
+      return (
+        <div className="tpl-layout tpl-layout--experience">
+          <TemplateHeader entry={entry} />
+          <p className="subcategory-panel__summary">{entry.summary}</p>
+          <HighlightList
+            title="Missions & réalisations"
+            highlights={entry.highlights}
+          />
+          <TagList tags={entry.tags} />
+        </div>
+      );
+
+    case 'education':
+      return (
+        <div className="tpl-layout tpl-layout--education">
+          <TemplateHeader entry={entry} />
+          <p className="subcategory-panel__summary">{entry.summary}</p>
+          <HighlightList
+            title="Axes de formation"
+            highlights={entry.highlights}
+          />
+          <TagList tags={entry.tags} />
+        </div>
+      );
+
+    case 'project':
+      return (
+        <div className="tpl-layout tpl-layout--project">
+          <TemplateHeader entry={entry} />
+          <p className="subcategory-panel__summary">{entry.summary}</p>
+          <HighlightList title="Livrables" highlights={entry.highlights} />
+          <TagList tags={entry.tags} />
+          <ActionLinkList links={entry.links} />
+        </div>
+      );
+
+    case 'skill':
+      return (
+        <div className="tpl-layout tpl-layout--skill">
+          <TemplateHeader entry={entry} />
+          <p className="subcategory-panel__summary">{entry.summary}</p>
+          {entry.skills && entry.skills.length > 0 ? (
+            <div className="tpl-skill-grid">
+              {entry.skills.map((skill) => (
+                <div key={skill.name} className="tpl-skill-card">
+                  <span className="tpl-skill-card__name">{skill.name}</span>
+                  <span className="tpl-skill-card__level">{skill.level}</span>
+                </div>
+              ))}
+            </div>
+          ) : null}
+          <TagList tags={entry.tags} />
+        </div>
+      );
+
+    case 'certification':
+      return (
+        <div className="tpl-layout tpl-layout--certification">
+          <div className="tpl-cert-box">
+            <TemplateHeader entry={entry} />
+            <p className="subcategory-panel__summary">{entry.summary}</p>
+            <TagList tags={entry.tags} />
+            <ActionLinkList links={entry.links} />
+          </div>
+        </div>
+      );
+
+    case 'contact':
+      return (
+        <div className="tpl-layout tpl-layout--contact">
+          <TemplateHeader entry={entry} />
+          <p className="subcategory-panel__summary">{entry.summary}</p>
+          <ActionLinkList links={entry.links} />
+          <ContactLegalNotice />
+        </div>
+      );
+  }
+}
