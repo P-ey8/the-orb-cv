@@ -4,6 +4,7 @@ import type {
   CvSectionCollection,
   CvSubcategoryEntry,
   NavCategoryDefinition,
+  UnlockedTheme,
 } from '../types/orb';
 import { SectionTemplate } from './SectionTemplates';
 
@@ -11,6 +12,8 @@ export interface SubcategoryMenuProps {
   category: NavCategoryDefinition;
   collection: CvSectionCollection;
   activeSubcategoryId: string | null;
+  isJojoUnlocked: boolean;
+  activeTheme: UnlockedTheme;
   onSelectSubcategory: (subcategoryId: string) => void;
   onCloseSection: () => void;
 }
@@ -23,6 +26,8 @@ export function SubcategoryMenu({
   category,
   collection,
   activeSubcategoryId,
+  isJojoUnlocked,
+  activeTheme,
   onSelectSubcategory,
   onCloseSection,
 }: SubcategoryMenuProps) {
@@ -129,63 +134,80 @@ export function SubcategoryMenu({
         <p className="radial-preview-card__intro">{collection.intro}</p>
       </header>
 
-      {items.length > 0 ? (
-        <>
-          <div
-            className="subcategory-tabs"
-            role="tablist"
-            aria-label={`Sous-catégories de ${category.label}`}
-          >
-            {items.map((item, index) => {
-              const isSelected = selectedItem?.id === item.id;
-              return (
-                <button
-                  key={item.id}
-                  ref={(el) => {
-                    tabRefs.current[index] = el;
-                  }}
-                  type="button"
-                  role="tab"
-                  aria-selected={isSelected}
-                  className={`subcategory-tab${isSelected ? ' is-selected' : ''}`}
-                  onClick={() => {
-                    onSelectSubcategory(item.id);
-                  }}
-                >
-                  {item.title}
-                </button>
-              );
-            })}
-          </div>
-
-          {selectedItem ? (
-            <article
-              ref={panelRef}
-              className="subcategory-panel"
-              role="tabpanel"
+      <div className="radial-preview-card__body">
+        {items.length > 0 ? (
+          <>
+            <div
+              className="subcategory-tabs"
+              role="tablist"
+              aria-label={`Sous-catégories de ${category.label}`}
             >
-              <SectionTemplate
-                sectionKind={collection.sectionKind}
-                entry={selectedItem}
-              />
-            </article>
-          ) : null}
-        </>
-      ) : (
-        <p className="subcategory-empty">
-          Aucune sous-catégorie définie dans <code>src/data/cvData.ts</code>{' '}
-          pour cette section.
-        </p>
-      )}
+              {items.map((item, index) => {
+                const isSelected = selectedItem?.id === item.id;
+                return (
+                  <button
+                    key={item.id}
+                    ref={(el) => {
+                      tabRefs.current[index] = el;
+                    }}
+                    type="button"
+                    role="tab"
+                    aria-selected={isSelected}
+                    className={`subcategory-tab${isSelected ? ' is-selected' : ''}`}
+                    onClick={() => {
+                      onSelectSubcategory(item.id);
+                    }}
+                  >
+                    {item.title}
+                  </button>
+                );
+              })}
+            </div>
+
+            {selectedItem ? (
+              <article
+                ref={panelRef}
+                className="subcategory-panel"
+                role="tabpanel"
+              >
+                <SectionTemplate
+                  sectionKind={collection.sectionKind}
+                  entry={selectedItem}
+                  isJojoUnlocked={isJojoUnlocked}
+                />
+              </article>
+            ) : null}
+          </>
+        ) : (
+          <p className="subcategory-empty">
+            Aucune sous-catégorie définie dans <code>src/data/cvData.ts</code>{' '}
+            pour cette section.
+          </p>
+        )}
+      </div>
 
       <div className="radial-preview-card__footer">
-        <button
-          type="button"
-          className="radial-preview-card__back"
-          onClick={onCloseSection}
-        >
-          Recentrer la sphère
-        </button>
+        {isJojoUnlocked && activeTheme === 'stand' ? (
+          <button
+            type="button"
+            className="tbc-btn"
+            onClick={onCloseSection}
+            aria-label="To Be Continued — Recentrer la sphère"
+          >
+            <span className="tbc-btn__label">To Be Continued</span>
+            <span className="tbc-btn__arrow" aria-hidden="true">
+              ➔
+            </span>
+          </button>
+        ) : (
+          <button
+            type="button"
+            className="radial-preview-card__back"
+            onClick={onCloseSection}
+          >
+            Recentrer la sphère
+          </button>
+        )}
 
         {prevItem && nextItem ? (
           <div className="tpl-nav-arrows">

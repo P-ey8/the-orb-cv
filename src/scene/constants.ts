@@ -3,6 +3,10 @@ export const DARK_FOG_HEX = 0x0d0d13;
 export const DARK_FOG_DENSITY = 0.042;
 export const DARK_DUST_COUNT = 120;
 export const LIGHT_BACKGROUND_HEX = 0xf6f3eb;
+export const STAND_BACKGROUND_HEX = 0x0e1024;
+export const STAND_FOG_HEX = 0x151836;
+export const STAND_GOLD_HEX = 0xfbbf24;
+export const STAND_VIOLET_HEX = 0xa855f7;
 
 export const ORB_SURFACE_HEX = 0x101114;
 export const SOLAR_ORB_SURFACE_HEX = 0xf7e3a6;

@@ -3,12 +3,16 @@ import {
   createOrbStage,
   type OrbStageController,
 } from '../scene/OrbStageController';
-import type { PuzzleProgressSnapshot, UniverseState } from '../types/orb';
+import type {
+  PuzzleProgressSnapshot,
+  UniverseState,
+  UnlockMode,
+} from '../types/orb';
 
 export interface OrbCanvasProps {
   onControllerReady?: (controller: OrbStageController | null) => void;
   onSnapshotChange?: (snapshot: PuzzleProgressSnapshot) => void;
-  onPuzzleSolved?: () => void;
+  onPuzzleSolved?: (mode: UnlockMode) => void;
   onUniverseStateChange?: (state: UniverseState) => void;
 }
 
@@ -95,8 +99,8 @@ export function OrbCanvas({
         onSnapshotChange: (snapshot) => {
           callbacksRef.current.onSnapshotChange?.(snapshot);
         },
-        onPuzzleSolved: () => {
-          callbacksRef.current.onPuzzleSolved?.();
+        onPuzzleSolved: (mode) => {
+          callbacksRef.current.onPuzzleSolved?.(mode);
         },
         onUniverseStateChange: (state) => {
           callbacksRef.current.onUniverseStateChange?.(state);

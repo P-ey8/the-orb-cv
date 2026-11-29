@@ -2,9 +2,35 @@
  * État global de l'expérience visuelle THE ORB.
  * - 'dark' : univers d'accueil sombre avant déverrouillage
  * - 'transitioning' : transformation lumineuse en cours
- * - 'light' : univers lumineux déverrouillé affichant la navigation du CV
+ * - 'light' : univers déverrouillé affichant la navigation du CV
  */
 export type UniverseState = 'dark' | 'transitioning' | 'light';
+
+/**
+ * Mode par lequel le visiteur a déverrouillé l'univers principal.
+ */
+export type UnlockMode = 'puzzle' | 'direct';
+
+/**
+ * Thème visuel actif dans l'univers principal déverrouillé.
+ */
+export type UnlockedTheme = 'solar' | 'stand';
+
+/**
+ * Rangs inspirés des fiches de Stand (de E à A).
+ */
+export type StandStatRank = 'E' | 'D' | 'C' | 'B' | 'A';
+
+/**
+ * Axe du diagramme radar hexagonal « Stand Stats » (données isolées).
+ */
+export interface StandStatAxis {
+  id: string;
+  label: string;
+  rank: StandStatRank;
+  /** Valeur normalisée entre 0.2 (E) et 1.0 (A). */
+  value: number;
+}
 
 /**
  * Identifiants des 7 catégories principales du CV.

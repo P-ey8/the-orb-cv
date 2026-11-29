@@ -1,4 +1,22 @@
-import type { CvSectionCollection, NavCategoryId } from '../types/orb';
+import type {
+  CvSectionCollection,
+  NavCategoryId,
+  StandStatAxis,
+} from '../types/orb';
+
+/**
+ * 6 axes placeholders pour le diagramme radar hexagonal « Stand Stats »
+ * débloqué dans la section Compétences après résolution de l'énigme JoJo.
+ * Les valeurs définitives seront renseignées en Phase 12.
+ */
+export const STAND_STATS_DATA: readonly StandStatAxis[] = [
+  { id: 'network-defense', label: '[Défense Réseau]', rank: 'A', value: 0.94 },
+  { id: 'soc-detection', label: '[Détection SOC]', rank: 'B', value: 0.8 },
+  { id: 'administration', label: '[Administration]', rank: 'A', value: 0.9 },
+  { id: 'automation', label: '[Automatisation]', rank: 'B', value: 0.76 },
+  { id: 'analysis', label: '[Analyse]', rank: 'A', value: 0.92 },
+  { id: 'resilience', label: '[Résilience]', rank: 'B', value: 0.82 },
+] as const;
 
 /**
  * Données structurées des sous-catégories et gabarits du CV.

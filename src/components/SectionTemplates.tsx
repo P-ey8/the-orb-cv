@@ -1,13 +1,16 @@
 import { useState } from 'react';
+import { STAND_STATS_DATA } from '../data/cvData';
 import type {
   CvActionLink,
   CvSectionKind,
   CvSubcategoryEntry,
 } from '../types/orb';
+import { StandStatsRadar } from './StandStatsRadar';
 
 export interface SectionTemplateProps {
   sectionKind: CvSectionKind;
   entry: CvSubcategoryEntry;
+  isJojoUnlocked: boolean;
 }
 
 function TemplateHeader({ entry }: { entry: CvSubcategoryEntry }) {
@@ -128,7 +131,11 @@ function ContactLegalNotice() {
  * Sélectionne le gabarit éditorial adapté au type de section du CV
  * tout en conservant une présentation sobre et contrastée sur fond clair.
  */
-export function SectionTemplate({ sectionKind, entry }: SectionTemplateProps) {
+export function SectionTemplate({
+  sectionKind,
+  entry,
+  isJojoUnlocked,
+}: SectionTemplateProps) {
   switch (sectionKind) {
     case 'profile':
       return (
@@ -192,6 +199,7 @@ export function SectionTemplate({ sectionKind, entry }: SectionTemplateProps) {
               ))}
             </div>
           ) : null}
+          {isJojoUnlocked ? <StandStatsRadar axes={STAND_STATS_DATA} /> : null}
           <TagList tags={entry.tags} />
         </div>
       );

@@ -6,6 +6,8 @@ import type {
   SatelliteOrbitState,
   SymbolOrder,
   UniverseState,
+  UnlockMode,
+  UnlockedTheme,
 } from '../types/orb';
 import {
   CAMERA_BASE_DISTANCE,
@@ -27,6 +29,8 @@ import {
   ORB_FLOAT_SPEED,
   ORB_INERTIA_DAMPING,
   ORB_TILT_MAX_RAD,
+  STAND_BACKGROUND_HEX,
+  STAND_FOG_HEX,
 } from './constants';
 import { createDarkAtmosphere } from './createDarkAtmosphere';
 import { createElectricAura } from './createElectricAura';
@@ -38,7 +42,7 @@ import { createSolarAtmosphere } from './createSolarAtmosphere';
 
 export interface OrbStageCallbacks {
   onSnapshotChange?: (snapshot: PuzzleProgressSnapshot) => void;
-  onPuzzleSolved?: () => void;
+  onPuzzleSolved?: (mode: UnlockMode) => void;
   onUniverseStateChange?: (state: UniverseState) => void;
 }
 
@@ -49,6 +53,7 @@ export interface OrbStageController {
   triggerDirectUnlock: () => void;
   resetPuzzle: () => void;
   setNavigationFocus: (focused: boolean) => void;
+  setUnlockedTheme: (theme: UnlockedTheme) => void;
   returnToDarkUniverse: () => void;
   dispose: () => void;
 }
@@ -69,6 +74,10 @@ export function createOrbStage(
   const darkBgColor = new THREE.Color(DARK_BACKGROUND_HEX);
   const darkFogColor = new THREE.Color(DARK_FOG_HEX);
   const lightBgColor = new THREE.Color(LIGHT_BACKGROUND_HEX);
+  const standBgColor = new THREE.Color(STAND_BACKGROUND_HEX);
+  const standFogColor = new THREE.Color(STAND_FOG_HEX);
+  const unlockedBgColor = new THREE.Color(LIGHT_BACKGROUND_HEX);
+  const unlockedFogColor = new THREE.Color(LIGHT_BACKGROUND_HEX);
   const workingBgColor = new THREE.Color(DARK_BACKGROUND_HEX);
 
   const scene = new THREE.Scene();
@@ -128,6 +137,7 @@ export function createOrbStage(
   let currentOrbitState: SatelliteOrbitState = 'hidden';
   let transitionTimeline: gsap.core.Timeline | null = null;
   const solarTransition = { value: 0 };
+  const standMix = { value: 0 };
   const pivotOffset = { x: 0, y: 0, scale: 1 };
 
   const emitSnapshot = (): void => {
@@ -152,12 +162,19 @@ export function createOrbStage(
   };
 
   const applySolarProgress = (progress: number): void => {
-    workingBgColor.copy(darkBgColor).lerp(lightBgColor, progress);
-    sceneFog.color.copy(darkFogColor).lerp(lightBgColor, progress);
-    sceneFog.density = DARK_FOG_DENSITY * (1 - progress * 0.72);
+    const sm = standMix.value;
+    unlockedBgColor.copy(lightBgColor).lerp(standBgColor, sm);
+    unlockedFogColor.copy(lightBgColor).lerp(standFogColor, sm);
+
+    workingBgColor.copy(darkBgColor).lerp(unlockedBgColor, progress);
+    sceneFog.color.copy(darkFogColor).lerp(unlockedFogColor, progress);
+    sceneFog.density = DARK_FOG_DENSITY * (1 - progress * (0.72 - sm * 0.25));
+
     darkAtmosphere.setSolarProgress(progress);
     mainOrb.setSolarProgress(progress);
-    lighting.setSolarProgress(progress);
+    mainOrb.setStandMix(sm);
+    solarAtmosphere.setStandMix(sm);
+    lighting.setSolarProgress(progress * (1 - sm * 0.35));
   };
 
   const render = (): void => {
@@ -286,6 +303,7 @@ export function createOrbStage(
     const reducedMotion = reducedMotionQuery.matches;
     isPuzzleSolved = true;
     isLinkingDrag = false;
+    standMix.value = 1;
     puzzleBeams.setPreview(null, null);
     setUniverseState('transitioning');
 
@@ -319,7 +337,7 @@ export function createOrbStage(
         0.1,
       );
       emitSnapshot();
-      callbacks.onPuzzleSolved?.();
+      callbacks.onPuzzleSolved?.('puzzle');
       return;
     }
 
@@ -426,7 +444,7 @@ export function createOrbStage(
     );
 
     emitSnapshot();
-    callbacks.onPuzzleSolved?.();
+    callbacks.onPuzzleSolved?.('puzzle');
   };
 
   /**
@@ -437,6 +455,7 @@ export function createOrbStage(
     const reducedMotion = reducedMotionQuery.matches;
     isPuzzleSolved = true;
     isLinkingDrag = false;
+    standMix.value = 0;
     puzzleBeams.setPreview(null, null);
     puzzleBeams.clearBeams(true);
     electricAura.setOvercharge(1);
@@ -500,7 +519,7 @@ export function createOrbStage(
     );
 
     emitSnapshot();
-    callbacks.onPuzzleSolved?.();
+    callbacks.onPuzzleSolved?.('direct');
   };
 
   const handleSequenceError = (wrongOrder: SymbolOrder): void => {
@@ -1047,6 +1066,22 @@ export function createOrbStage(
     emitSnapshot();
   };
 
+  const setUnlockedTheme = (theme: UnlockedTheme): void => {
+    if (isDisposed) {
+      return;
+    }
+    const reducedMotion = reducedMotionQuery.matches;
+    gsap.to(standMix, {
+      value: theme === 'stand' ? 1 : 0,
+      duration: reducedMotion ? 0.2 : 0.72,
+      ease: 'power2.inOut',
+      overwrite: 'auto',
+      onUpdate: () => {
+        applySolarProgress(solarTransition.value);
+      },
+    });
+  };
+
   const returnToDarkUniverse = (): void => {
     if (isDisposed || universeState === 'dark') {
       return;
@@ -1107,6 +1142,7 @@ export function createOrbStage(
     triggerDirectUnlock,
     resetPuzzle,
     setNavigationFocus,
+    setUnlockedTheme,
     returnToDarkUniverse,
     dispose: () => {
       if (isDisposed) {
@@ -1120,6 +1156,7 @@ export function createOrbStage(
         hoverLight,
         mainOrb.mesh.scale,
         solarTransition,
+        standMix,
         pivotOffset,
       ]);
 

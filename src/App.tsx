@@ -8,6 +8,8 @@ import type {
   NavCategoryId,
   PuzzleProgressSnapshot,
   UniverseState,
+  UnlockMode,
+  UnlockedTheme,
 } from './types/orb';
 
 const INITIAL_SNAPSHOT: PuzzleProgressSnapshot = {
@@ -21,6 +23,8 @@ const INITIAL_SNAPSHOT: PuzzleProgressSnapshot = {
 export function App() {
   const stageControllerRef = useRef<OrbStageController | null>(null);
   const [universe, setUniverse] = useState<UniverseState>('dark');
+  const [isJojoUnlocked, setIsJojoUnlocked] = useState(false);
+  const [activeTheme, setActiveTheme] = useState<UnlockedTheme>('solar');
   const [activeCategoryId, setActiveCategoryId] =
     useState<NavCategoryId | null>(null);
   const [activeSubcategoryId, setActiveSubcategoryId] = useState<string | null>(
@@ -36,8 +40,26 @@ export function App() {
     [],
   );
 
+  const handlePuzzleSolved = useCallback((mode: UnlockMode) => {
+    if (mode === 'puzzle') {
+      setIsJojoUnlocked(true);
+      setActiveTheme('stand');
+    } else {
+      setIsJojoUnlocked(false);
+      setActiveTheme('solar');
+    }
+  }, []);
+
   const handleDirectUnlock = useCallback(() => {
     stageControllerRef.current?.triggerDirectUnlock();
+  }, []);
+
+  const handleToggleTheme = useCallback(() => {
+    setActiveTheme((prev) => {
+      const next: UnlockedTheme = prev === 'stand' ? 'solar' : 'stand';
+      stageControllerRef.current?.setUnlockedTheme(next);
+      return next;
+    });
   }, []);
 
   const handleSelectCategory = useCallback(
@@ -62,10 +84,11 @@ export function App() {
   }, []);
 
   return (
-    <main className="orb-app" data-universe={universe}>
+    <main className="orb-app" data-universe={universe} data-theme={activeTheme}>
       <OrbCanvas
         onControllerReady={handleControllerReady}
         onSnapshotChange={setSnapshot}
+        onPuzzleSolved={handlePuzzleSolved}
         onUniverseStateChange={setUniverse}
       />
 
@@ -77,8 +100,11 @@ export function App() {
         <RadialNavMenu
           activeCategoryId={activeCategoryId}
           activeSubcategoryId={activeSubcategoryId}
+          isJojoUnlocked={isJojoUnlocked}
+          activeTheme={activeTheme}
           onSelectCategory={handleSelectCategory}
           onSelectSubcategory={handleSelectSubcategory}
+          onToggleTheme={handleToggleTheme}
           onReturnToDark={handleReturnToDark}
         />
       ) : null}

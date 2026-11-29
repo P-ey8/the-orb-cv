@@ -2,14 +2,17 @@ import gsap from 'gsap';
 import { useEffect, useRef, type CSSProperties } from 'react';
 import { CV_DATA } from '../data/cvData';
 import { NAV_CATEGORIES } from '../data/navigation';
-import type { NavCategoryId } from '../types/orb';
+import type { NavCategoryId, UnlockedTheme } from '../types/orb';
 import { SubcategoryMenu } from './SubcategoryMenu';
 
 export interface RadialNavMenuProps {
   activeCategoryId: NavCategoryId | null;
   activeSubcategoryId: string | null;
+  isJojoUnlocked: boolean;
+  activeTheme: UnlockedTheme;
   onSelectCategory: (categoryId: NavCategoryId | null) => void;
   onSelectSubcategory: (subcategoryId: string) => void;
+  onToggleTheme: () => void;
   onReturnToDark: () => void;
 }
 
@@ -20,14 +23,17 @@ interface RadialCssVars extends CSSProperties {
 
 /**
  * Menu principal rayonnant autour de la sphère lumineuse :
- * alimenté exclusivement par `NAV_CATEGORIES` (src/data/navigation.ts)
- * et `CV_DATA` (src/data/cvData.ts) pour ses sous-catégories dynamiques.
+ * alimenté par `NAV_CATEGORIES` et `CV_DATA`, avec récompenses exclusives
+ * du mode « Aura Stand » (badge honorifique, sélecteur de thème et onomatopées ゴゴゴゴ).
  */
 export function RadialNavMenu({
   activeCategoryId,
   activeSubcategoryId,
+  isJojoUnlocked,
+  activeTheme,
   onSelectCategory,
   onSelectSubcategory,
+  onToggleTheme,
   onReturnToDark,
 }: RadialNavMenuProps) {
   const navRef = useRef<HTMLElement | null>(null);
@@ -86,36 +92,45 @@ export function RadialNavMenu({
   const activeCategory =
     NAV_CATEGORIES.find((cat) => cat.id === activeCategoryId) ?? null;
   const isDocked = activeCategory !== null;
+  const isStandActive = isJojoUnlocked && activeTheme === 'stand';
 
   return (
     <div
       className={`radial-stage${isDocked ? ' radial-stage--docked' : ''}`}
       data-docked={isDocked}
     >
-      {!isDocked ? (
-        <svg
-          className="radial-stage__rays"
-          viewBox="-200 -200 400 400"
-          aria-hidden="true"
+      {/* Badge honorifique & sélecteur de thème (uniquement si énigme résolue) */}
+      {isJojoUnlocked ? (
+        <div
+          className="jojo-bar"
+          role="region"
+          aria-label="Mode Stand débloqué et sélecteur de thème"
         >
-          {NAV_CATEGORIES.map((category) => {
-            const rad = (category.angleDeg * Math.PI) / 180;
-            const x1 = Math.cos(rad) * 58;
-            const y1 = Math.sin(rad) * 58;
-            const x2 = Math.cos(rad) * 145;
-            const y2 = Math.sin(rad) * 145;
-            return (
-              <line
-                key={category.id}
-                x1={x1}
-                y1={y1}
-                x2={x2}
-                y2={y2}
-                className="radial-stage__ray-line"
-              />
-            );
-          })}
-        </svg>
+          <span className="jojo-bar__badge">
+            <span className="jojo-bar__star" aria-hidden="true">
+              ★
+            </span>
+            Lignée Joestar · Mode Stand
+          </span>
+          <button
+            type="button"
+            className="jojo-bar__toggle"
+            aria-pressed={activeTheme === 'stand'}
+            onClick={onToggleTheme}
+          >
+            {activeTheme === 'stand' ? 'Thème Solaire' : 'Thème Aura Stand'}
+          </button>
+        </div>
+      ) : null}
+
+      {/* Onomatopées ゴゴゴゴ flottantes très discrètes autour de la sphère */}
+      {isStandActive ? (
+        <div className="menacing-field" aria-hidden="true">
+          <span className="menacing-glyph menacing-glyph--1">ゴ</span>
+          <span className="menacing-glyph menacing-glyph--2">ゴ</span>
+          <span className="menacing-glyph menacing-glyph--3">ゴ</span>
+          <span className="menacing-glyph menacing-glyph--4">ゴ</span>
+        </div>
       ) : null}
 
       <nav
@@ -147,6 +162,11 @@ export function RadialNavMenu({
             >
               <span className="radial-nav__dot" aria-hidden="true" />
               <span className="radial-nav__label">{category.label}</span>
+              {isStandActive ? (
+                <span className="radial-nav__menacing" aria-hidden="true">
+                  ゴ
+                </span>
+              ) : null}
             </button>
           );
         })}
@@ -157,6 +177,8 @@ export function RadialNavMenu({
           category={activeCategory}
           collection={CV_DATA[activeCategory.id]}
           activeSubcategoryId={activeSubcategoryId}
+          isJojoUnlocked={isJojoUnlocked}
+          activeTheme={activeTheme}
           onSelectSubcategory={onSelectSubcategory}
           onCloseSection={() => {
             onSelectCategory(null);

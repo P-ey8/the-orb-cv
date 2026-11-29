@@ -5,11 +5,14 @@ import {
   SOLAR_HALO_HEX,
   SOLAR_PARTICLE_COUNT,
   SOLAR_PARTICLE_HEX,
+  STAND_GOLD_HEX,
+  STAND_VIOLET_HEX,
 } from './constants';
 
 export interface SolarAtmosphereResources {
   group: THREE.Group;
   setActive: (active: boolean, reducedMotion: boolean) => void;
+  setStandMix: (mix: number) => void;
   update: (
     deltaTime: number,
     elapsedTime: number,
@@ -26,6 +29,7 @@ interface SolarMote {
   swayAmp: number;
   swayFreq: number;
   phase: number;
+  isVioletInStand: boolean;
 }
 
 function createSoftGlowTexture(
@@ -63,8 +67,9 @@ function createSoftGlowTexture(
 }
 
 /**
- * Crée l'atmosphère sereine de l'univers lumineux :
- * halo solaire doux derrière la sphère et poussières lumineuses flottant lentement.
+ * Crée l'atmosphère de l'univers déverrouillé :
+ * - Thème Solaire (`standMix = 0`) : halo solaire doux et poussières sable/or flottantes ;
+ * - Thème Aura Stand (`standMix = 1`) : halo violet/magenta et micro-particules dorées & violettes.
  */
 export function createSolarAtmosphere(): SolarAtmosphereResources {
   const group = new THREE.Group();
@@ -73,10 +78,18 @@ export function createSolarAtmosphere(): SolarAtmosphereResources {
 
   const visibility = { value: 0 };
   let isCurrentlyActive = false;
+  let currentStandMix = 0;
 
-  // --- 1. Halo solaire doux centré derrière la sphère ---
+  const solarHaloColor = new THREE.Color(SOLAR_HALO_HEX);
+  const standHaloColor = new THREE.Color(STAND_VIOLET_HEX);
+  const solarMoteColor = new THREE.Color(SOLAR_PARTICLE_HEX);
+  const standGoldColor = new THREE.Color(STAND_GOLD_HEX);
+  const standVioletColor = new THREE.Color(STAND_VIOLET_HEX);
+  const workingColor = new THREE.Color();
+
+  // --- 1. Halo doux centré derrière la sphère ---
   const haloTexture = createSoftGlowTexture(
-    'rgba(255, 243, 204, 0.92)',
+    'rgba(255, 248, 224, 0.92)',
     'rgba(244, 210, 122, 0.36)',
     'rgba(244, 210, 122, 0)',
   );
@@ -92,9 +105,10 @@ export function createSolarAtmosphere(): SolarAtmosphereResources {
   haloSprite.position.set(0, 0, -0.35);
   haloSprite.scale.setScalar(ORB_RADIUS * 4.4);
 
-  // --- 2. Particules solaires flottantes ---
+  // --- 2. Particules flottantes (or / sable ou or impérial + violet Stand) ---
   const motes: SolarMote[] = [];
   const positions = new Float32Array(SOLAR_PARTICLE_COUNT * 3);
+  const colors = new Float32Array(SOLAR_PARTICLE_COUNT * 3);
 
   for (let i = 0; i < SOLAR_PARTICLE_COUNT; i += 1) {
     const mote: SolarMote = {
@@ -105,6 +119,7 @@ export function createSolarAtmosphere(): SolarAtmosphereResources {
       swayAmp: 0.12 + Math.random() * 0.25,
       swayFreq: 0.35 + Math.random() * 0.45,
       phase: Math.random() * Math.PI * 2,
+      isVioletInStand: i % 2 === 1,
     };
     motes.push(mote);
 
@@ -112,21 +127,28 @@ export function createSolarAtmosphere(): SolarAtmosphereResources {
     positions[idx] = mote.x;
     positions[idx + 1] = mote.y;
     positions[idx + 2] = mote.z;
+
+    colors[idx] = solarMoteColor.r;
+    colors[idx + 1] = solarMoteColor.g;
+    colors[idx + 2] = solarMoteColor.b;
   }
 
   const particleGeometry = new THREE.BufferGeometry();
   const positionAttr = new THREE.BufferAttribute(positions, 3);
   positionAttr.setUsage(THREE.DynamicDrawUsage);
+  const colorAttr = new THREE.BufferAttribute(colors, 3);
+  colorAttr.setUsage(THREE.DynamicDrawUsage);
   particleGeometry.setAttribute('position', positionAttr);
+  particleGeometry.setAttribute('color', colorAttr);
 
   const moteTexture = createSoftGlowTexture(
-    'rgba(255, 248, 224, 1)',
-    'rgba(232, 185, 84, 0.6)',
-    'rgba(232, 185, 84, 0)',
+    'rgba(255, 252, 240, 1)',
+    'rgba(255, 244, 214, 0.65)',
+    'rgba(255, 244, 214, 0)',
   );
   const particleMaterial = new THREE.PointsMaterial({
-    color: SOLAR_PARTICLE_HEX,
     map: moteTexture,
+    vertexColors: true,
     size: 0.12,
     transparent: true,
     opacity: 0,
@@ -138,6 +160,33 @@ export function createSolarAtmosphere(): SolarAtmosphereResources {
   particles.name = 'SolarMotes';
 
   group.add(haloSprite, particles);
+
+  const setStandMix = (mix: number): void => {
+    const clamped = Math.min(Math.max(mix, 0), 1);
+    if (Math.abs(clamped - currentStandMix) < 1e-4) {
+      return;
+    }
+    currentStandMix = clamped;
+
+    haloMaterial.color.copy(solarHaloColor).lerp(standHaloColor, clamped);
+
+    for (let i = 0; i < motes.length; i += 1) {
+      const mote = motes[i];
+      if (!mote) {
+        continue;
+      }
+      const targetColor = mote.isVioletInStand
+        ? standVioletColor
+        : standGoldColor;
+      workingColor.copy(solarMoteColor).lerp(targetColor, clamped);
+
+      const idx = i * 3;
+      colors[idx] = workingColor.r;
+      colors[idx + 1] = workingColor.g;
+      colors[idx + 2] = workingColor.b;
+    }
+    colorAttr.needsUpdate = true;
+  };
 
   const setActive = (active: boolean, reducedMotion: boolean): void => {
     if (active === isCurrentlyActive) {
@@ -151,7 +200,7 @@ export function createSolarAtmosphere(): SolarAtmosphereResources {
 
     gsap.to(visibility, {
       value: active ? 1 : 0,
-      duration: reducedMotion ? 0.25 : active ? 1.35 : 0.65,
+      duration: reducedMotion ? 0.25 : active ? 1.15 : 0.55,
       ease: 'power2.out',
       overwrite: 'auto',
       onComplete: () => {
@@ -177,9 +226,11 @@ export function createSolarAtmosphere(): SolarAtmosphereResources {
     const haloPulse = reducedMotion
       ? 1
       : 1 + Math.sin(elapsedTime * 1.1) * 0.035;
-    haloSprite.scale.setScalar(ORB_RADIUS * 4.4 * haloPulse);
-    haloMaterial.opacity = level * 0.78;
-    particleMaterial.opacity = level * 0.72;
+    haloSprite.scale.setScalar(
+      ORB_RADIUS * (4.4 + currentStandMix * 0.4) * haloPulse,
+    );
+    haloMaterial.opacity = level * (0.78 - currentStandMix * 0.14);
+    particleMaterial.opacity = level * (0.72 + currentStandMix * 0.16);
 
     if (reducedMotion) {
       return;
@@ -209,6 +260,7 @@ export function createSolarAtmosphere(): SolarAtmosphereResources {
   return {
     group,
     setActive,
+    setStandMix,
     update,
     dispose: () => {
       gsap.killTweensOf(visibility);

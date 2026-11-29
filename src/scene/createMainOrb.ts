@@ -9,6 +9,7 @@ export interface MainOrbResources {
   pivot: THREE.Group;
   mesh: THREE.Mesh;
   setSolarProgress: (progress: number) => void;
+  setStandMix: (mix: number) => void;
   setHoverEnergy: (energy: number) => void;
   update: (elapsedTime: number, reducedMotion: boolean) => void;
   dispose: () => void;
@@ -18,6 +19,7 @@ const ORB_VERTEX_SHADER = /* glsl */ `
   uniform float uTime;
   uniform float uHoverEnergy;
   uniform float uSolarProgress;
+  uniform float uStandMix;
   uniform float uReducedMotion;
 
   varying vec3 vLocalPos;
@@ -61,8 +63,8 @@ const ORB_VERTEX_SHADER = /* glsl */ `
     float wave = (n1 * 0.65 + n2 * 0.35) - 0.5;
 
     float darkAmp = mix(0.022, 0.042, uHoverEnergy);
-    float solarAmp = 0.01;
-    float amp = mix(darkAmp, solarAmp, uSolarProgress) * motionMask;
+    float unlockedAmp = mix(0.01, 0.024, uStandMix);
+    float amp = mix(darkAmp, unlockedAmp, uSolarProgress) * motionMask;
 
     float disp = wave * amp;
     vDisplacement = wave;
@@ -81,6 +83,7 @@ const ORB_FRAGMENT_SHADER = /* glsl */ `
   uniform float uTime;
   uniform float uHoverEnergy;
   uniform float uSolarProgress;
+  uniform float uStandMix;
 
   varying vec3 vLocalPos;
   varying vec3 vWorldNormal;
@@ -139,9 +142,9 @@ const ORB_FRAGMENT_SHADER = /* glsl */ `
     // --- 1. Matière sombre énergétique & volatile ---
     vec3 voidCore = vec3(0.02, 0.018, 0.032);
     vec3 darkPlasma = vec3(0.11, 0.075, 0.19);
-    vec3 violetHex = vec3(0.486, 0.227, 0.929);   // #7C3AED
-    vec3 mauveHex = vec3(0.753, 0.518, 0.988);    // #C084FC
-    vec3 pinkHex = vec3(0.957, 0.447, 0.714);     // #F472B6
+    vec3 violetHex = vec3(0.486, 0.227, 0.929);
+    vec3 mauveHex = vec3(0.753, 0.518, 0.988);
+    vec3 pinkHex = vec3(0.957, 0.447, 0.714);
 
     float veins = smoothstep(0.46, 0.78, flowB);
     float hotFilaments = smoothstep(0.64, 0.88, flowB) * (0.28 + uHoverEnergy * 0.72);
@@ -150,7 +153,6 @@ const ORB_FRAGMENT_SHADER = /* glsl */ `
     darkSurface += violetHex * veins * (0.14 + uHoverEnergy * 0.28);
     darkSurface += mix(mauveHex, pinkHex, flowA) * hotFilaments * 0.42;
 
-    // Halo Fresnel subtil (violet profond au repos, chargé rose/mauve au survol)
     vec3 rimTone = mix(
       mix(violetHex, mauveHex, 0.35),
       mix(mauveHex, pinkHex, 0.55),
@@ -158,20 +160,30 @@ const ORB_FRAGMENT_SHADER = /* glsl */ `
     );
     darkSurface += rimTone * fresnel * (0.48 + uHoverEnergy * 0.78);
     darkSurface += violetHex * softRim * 0.08;
-
-    // Légère absorption centrale pour conserver un cœur noir profond
     darkSurface *= mix(0.68, 1.08, softRim);
     darkSurface += rimTone * max(vDisplacement, 0.0) * (0.15 + uHoverEnergy * 0.4);
 
-    // --- 2. Matière solaire lumineuse (Univers clair) ---
+    // --- 2. Matière solaire classique (Thème Solaire) ---
     vec3 solarCore = vec3(1.0, 0.96, 0.82);
-    vec3 solarGold = vec3(0.957, 0.824, 0.478);   // #F4D27A
+    vec3 solarGold = vec3(0.957, 0.824, 0.478);
     vec3 solarAmber = vec3(0.918, 0.71, 0.31);
     vec3 solarSurface = mix(solarCore, solarGold, smoothstep(0.25, 0.85, flowB) * 0.55 + softRim * 0.45);
     solarSurface = mix(solarSurface, solarAmber, fresnel * 0.45);
     solarSurface += vec3(1.0, 0.97, 0.88) * (1.0 - softRim) * 0.12;
 
-    vec3 finalColor = mix(darkSurface, solarSurface, uSolarProgress);
+    // --- 3. Matière royale « Aura Stand » (Or impérial #F59E0B/#FBBF24 + Halo violet #A855F7) ---
+    vec3 imperialCore = vec3(1.0, 0.89, 0.56);
+    vec3 imperialGold = vec3(0.984, 0.749, 0.141);    // #FBBF24
+    vec3 deepAmber = vec3(0.961, 0.62, 0.043);        // #F59E0B
+    vec3 standViolet = vec3(0.659, 0.333, 0.969);     // #A855F7
+
+    vec3 standSurface = mix(deepAmber, imperialGold, smoothstep(0.28, 0.78, flowB));
+    standSurface = mix(standSurface, imperialCore, (1.0 - softRim) * 0.42 + smoothstep(0.65, 0.92, flowA) * 0.25);
+    standSurface += standViolet * fresnel * 0.95;
+    standSurface += standViolet * softRim * 0.18;
+
+    vec3 unlockedSurface = mix(solarSurface, standSurface, uStandMix);
+    vec3 finalColor = mix(darkSurface, unlockedSurface, uSolarProgress);
     gl_FragColor = vec4(finalColor, 1.0);
   }
 `;
@@ -194,6 +206,7 @@ const CORONA_FRAGMENT_SHADER = /* glsl */ `
   uniform float uTime;
   uniform float uHoverEnergy;
   uniform float uSolarProgress;
+  uniform float uStandMix;
 
   varying vec3 vWorldNormal;
   varying vec3 vViewDir;
@@ -227,26 +240,33 @@ const CORONA_FRAGMENT_SHADER = /* glsl */ `
   void main() {
     vec3 N = normalize(vWorldNormal);
     vec3 V = normalize(vViewDir);
-    float rim = pow(clamp(1.0 - abs(dot(N, V)), 0.0, 1.0), 2.4);
+    float rim = pow(clamp(1.0 - abs(dot(N, V)), 0.0, 1.0), 2.3);
 
     float t = uTime * 0.45;
     float wisp = noise3(normalize(vLocalPos) * 3.2 + vec3(t, -t * 0.6, t * 0.4));
-    float alpha = rim * smoothstep(0.25, 0.85, wisp) * (0.34 + uHoverEnergy * 0.48);
-    alpha *= max(0.0, 1.0 - uSolarProgress * 1.25);
+
+    float darkAlpha = rim * smoothstep(0.25, 0.85, wisp) * (0.34 + uHoverEnergy * 0.48);
+    float standAlpha = rim * smoothstep(0.2, 0.85, wisp) * 0.72;
+    float unlockedAlpha = mix(0.0, standAlpha, uStandMix);
+    float alpha = mix(darkAlpha, unlockedAlpha, uSolarProgress);
 
     vec3 violet = vec3(0.486, 0.227, 0.929);
     vec3 mauve = vec3(0.753, 0.518, 0.988);
     vec3 pink = vec3(0.957, 0.447, 0.714);
+    vec3 darkColor = mix(violet, mix(mauve, pink, uHoverEnergy * 0.7), wisp);
 
-    vec3 color = mix(violet, mix(mauve, pink, uHoverEnergy * 0.7), wisp);
+    vec3 standViolet = vec3(0.659, 0.333, 0.969);
+    vec3 standGold = vec3(0.984, 0.749, 0.141);
+    vec3 standColor = mix(standViolet, standGold, wisp * 0.45);
+
+    vec3 color = mix(darkColor, standColor, uSolarProgress * uStandMix);
     gl_FragColor = vec4(color, alpha);
   }
 `;
 
 /**
- * Crée la sphère centrale énergétique en shader GLSL (Phase 8.2) :
- * cœur noir profond absorbant la lumière, plasma sombre mouvant, halo Fresnel
- * et couronne volatile réactive au survol, interpolable vers l'astre solaire.
+ * Crée la sphère centrale énergétique en shader GLSL :
+ * supporte 3 états continus (obsidienne sombre, astre solaire doux, et Aura Stand or/violet).
  */
 export function createMainOrb(): MainOrbResources {
   const pivot = new THREE.Group();
@@ -262,6 +282,7 @@ export function createMainOrb(): MainOrbResources {
     uTime: { value: 0 },
     uHoverEnergy: { value: 0 },
     uSolarProgress: { value: 0 },
+    uStandMix: { value: 0 },
     uReducedMotion: { value: 0 },
   };
 
@@ -274,11 +295,12 @@ export function createMainOrb(): MainOrbResources {
   const mesh = new THREE.Mesh(geometry, orbMaterial);
   mesh.name = 'MainOrb';
 
-  const coronaGeometry = new THREE.SphereGeometry(ORB_RADIUS * 1.15, 48, 48);
+  const coronaGeometry = new THREE.SphereGeometry(ORB_RADIUS * 1.18, 48, 48);
   const coronaUniforms = {
     uTime: { value: 0 },
     uHoverEnergy: { value: 0 },
     uSolarProgress: { value: 0 },
+    uStandMix: { value: 0 },
   };
 
   const coronaMaterial = new THREE.ShaderMaterial({
@@ -296,11 +318,25 @@ export function createMainOrb(): MainOrbResources {
 
   pivot.add(mesh, coronaMesh);
 
+  let currentSolarProgress = 0;
+  let currentStandMix = 0;
+
+  const syncCoronaVisibility = (): void => {
+    coronaMesh.visible = currentSolarProgress < 0.88 || currentStandMix > 0.02;
+  };
+
   const setSolarProgress = (progress: number): void => {
-    const t = Math.min(Math.max(progress, 0), 1);
-    orbUniforms.uSolarProgress.value = t;
-    coronaUniforms.uSolarProgress.value = t;
-    coronaMesh.visible = t < 0.88;
+    currentSolarProgress = Math.min(Math.max(progress, 0), 1);
+    orbUniforms.uSolarProgress.value = currentSolarProgress;
+    coronaUniforms.uSolarProgress.value = currentSolarProgress;
+    syncCoronaVisibility();
+  };
+
+  const setStandMix = (mix: number): void => {
+    currentStandMix = Math.min(Math.max(mix, 0), 1);
+    orbUniforms.uStandMix.value = currentStandMix;
+    coronaUniforms.uStandMix.value = currentStandMix;
+    syncCoronaVisibility();
   };
 
   const setHoverEnergy = (energy: number): void => {
@@ -321,6 +357,7 @@ export function createMainOrb(): MainOrbResources {
     pivot,
     mesh,
     setSolarProgress,
+    setStandMix,
     setHoverEnergy,
     update,
     dispose: () => {
