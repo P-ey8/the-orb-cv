@@ -18,6 +18,8 @@ export const ORB_WIDTH_SEGMENTS = 64;
 export const ORB_HEIGHT_SEGMENTS = 64;
 
 export const CAMERA_FOV = 42;
+export const CAMERA_FOV_TABLET = 46;
+export const CAMERA_FOV_MOBILE = 52;
 export const CAMERA_NEAR = 0.1;
 export const CAMERA_FAR = 50;
 export const CAMERA_BASE_DISTANCE = 7.9;
@@ -30,6 +32,7 @@ export const ORB_AMBIENT_ROTATION_Y = 0.065;
 export const ORB_AMBIENT_ROTATION_X = 0.022;
 export const ORB_TILT_MAX_RAD = 0.09;
 export const ORB_DRAG_SENSITIVITY = 0.0065;
+export const TOUCH_DRAG_SENSITIVITY = 0.0085;
 export const ORB_INERTIA_DAMPING = 4.2;
 
 export const ELECTRIC_PARTICLE_COUNT = 140;
@@ -60,5 +63,8 @@ export const BEAM_ACCENT_HEX = 0xf472b6;
 export const BEAM_PREVIEW_HEX = 0xc4b5fd;
 
 export const DOUBLE_TAP_MAX_DELAY_MS = 340;
+export const TOUCH_DOUBLE_TAP_MAX_DELAY_MS = 390;
 export const DOUBLE_TAP_MAX_DISTANCE_PX = 24;
+export const TOUCH_DOUBLE_TAP_MAX_DISTANCE_PX = 46;
 export const DRAG_CLICK_THRESHOLD_PX = 6;
+export const TOUCH_DRAG_CLICK_THRESHOLD_PX = 14;

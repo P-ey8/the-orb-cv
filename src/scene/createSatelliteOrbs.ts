@@ -32,6 +32,11 @@ export interface SatelliteOrbsResources {
   setValidatedUpTo: (maxOrder: number) => void;
   flashErrorOnOrder: (order: SymbolOrder) => void;
   pulseCompletion: () => void;
+  setResponsiveLayout: (
+    orbitScaleX: number,
+    orbitScaleY: number,
+    medallionScale: number,
+  ) => void;
   update: (
     deltaTime: number,
     elapsedTime: number,
@@ -281,6 +286,15 @@ export function createSatelliteOrbs(
   group.name = 'SatelliteOrbs';
 
   const sharedDiscGeometry = new THREE.CircleGeometry(SATELLITE_RADIUS, 48);
+  const sharedHitGeometry = new THREE.CircleGeometry(
+    SATELLITE_RADIUS * 1.32,
+    24,
+  );
+  const sharedHitMaterial = new THREE.MeshBasicMaterial({
+    transparent: true,
+    opacity: 0,
+    depthWrite: false,
+  });
   const sharedRingGeometry = new THREE.RingGeometry(
     SATELLITE_RADIUS * 0.96,
     SATELLITE_RADIUS * 1.05,
@@ -310,6 +324,7 @@ export function createSatelliteOrbs(
   let orbitState: SatelliteOrbitState = 'hidden';
   let activeTimeline: gsap.core.Timeline | null = null;
   let hoveredIndex: number | null = null;
+  let responsiveMedallionScale = 1;
 
   const setOrbitState = (next: SatelliteOrbitState): void => {
     orbitState = next;
@@ -354,8 +369,12 @@ export function createSatelliteOrbs(
       depthWrite: false,
     });
 
-    const hitMesh = new THREE.Mesh(sharedDiscGeometry, discMaterial);
+    const discMesh = new THREE.Mesh(sharedDiscGeometry, discMaterial);
+    discMesh.name = `SatelliteDisc-${definition.id}`;
+
+    const hitMesh = new THREE.Mesh(sharedHitGeometry, sharedHitMaterial);
     hitMesh.name = `SatelliteMesh-${definition.id}`;
+    hitMesh.position.z = 0.008;
 
     const haloMaterial = new THREE.MeshBasicMaterial({
       map: sharedHaloTexture,
@@ -395,7 +414,7 @@ export function createSatelliteOrbs(
     // Coplanaire avec le médaillon (zéro décalage de parallaxe en perspective)
     symbolPlane.position.z = 0.004;
 
-    billboardGroup.add(haloMesh, hitMesh, ringMesh, symbolPlane);
+    billboardGroup.add(haloMesh, discMesh, ringMesh, symbolPlane, hitMesh);
     satGroup.add(billboardGroup);
     group.add(satGroup);
     hitMeshes.push(hitMesh);
@@ -781,6 +800,26 @@ export function createSatelliteOrbs(
     }
   };
 
+  const setResponsiveLayout = (
+    orbitScaleX: number,
+    orbitScaleY: number,
+    medallionScale: number,
+  ): void => {
+    responsiveMedallionScale = medallionScale;
+    for (const sat of satellites) {
+      const angle =
+        Math.PI / 2 - (sat.definition.orbitSlot * Math.PI * 2) / total;
+      sat.targetPosition.set(
+        Math.cos(angle) * SATELLITE_ORBIT_RADIUS * orbitScaleX,
+        Math.sin(angle) * SATELLITE_ORBIT_RADIUS * orbitScaleY,
+        sat.definition.orbitSlot % 2 === 0 ? 0.08 : -0.08,
+      );
+      if (orbitState === 'deployed') {
+        sat.basePosition.copy(sat.targetPosition);
+      }
+    }
+  };
+
   const update = (
     deltaTime: number,
     elapsedTime: number,
@@ -838,7 +877,10 @@ export function createSatelliteOrbs(
         sat.basePosition.z,
       );
 
-      const effectiveScale = Math.max(0.001, reveal) * sat.hoverScale.value;
+      const effectiveScale =
+        Math.max(0.001, reveal) *
+        sat.hoverScale.value *
+        responsiveMedallionScale;
       sat.group.scale.setScalar(effectiveScale);
       sat.billboardGroup.quaternion.copy(cameraQuaternion);
     }
@@ -868,6 +910,7 @@ export function createSatelliteOrbs(
     setValidatedUpTo,
     flashErrorOnOrder,
     pulseCompletion,
+    setResponsiveLayout,
     update,
     dispose: () => {
       activeTimeline?.kill();
@@ -894,6 +937,8 @@ export function createSatelliteOrbs(
         sat.symbolTexture.dispose();
       }
       sharedDiscGeometry.dispose();
+      sharedHitGeometry.dispose();
+      sharedHitMaterial.dispose();
       sharedRingGeometry.dispose();
       sharedHaloGeometry.dispose();
       sharedSymbolGeometry.dispose();

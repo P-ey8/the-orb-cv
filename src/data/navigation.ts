@@ -2,7 +2,8 @@ import type { NavCategoryDefinition } from '../types/orb';
 
 /**
  * Référentiel isolé des 7 catégories principales du CV.
- * Les angles répartissent harmonieusement les entrées autour de la sphère lumineuse.
+ * Les angles forment une symétrie miroir exacte autour de l'axe vertical
+ * (Profil à 12h, puis 3 paires parfaitement symétriques gauche/droite).
  */
 export const NAV_CATEGORIES: readonly NavCategoryDefinition[] = [
   {
@@ -15,36 +16,36 @@ export const NAV_CATEGORIES: readonly NavCategoryDefinition[] = [
     id: 'experiences',
     label: 'Expériences',
     shortDescription: 'Missions, postes occupés et responsabilités.',
-    angleDeg: -38.6,
+    angleDeg: -36,
   },
   {
     id: 'formations',
     label: 'Formations',
     shortDescription: 'Cursus académique et spécialisations.',
-    angleDeg: 12.9,
+    angleDeg: 10,
   },
   {
     id: 'projets',
     label: 'Projets',
     shortDescription: 'Réalisations techniques et expérimentations.',
-    angleDeg: 64.3,
+    angleDeg: 58,
   },
   {
     id: 'competences',
     label: 'Compétences',
     shortDescription: 'Savoir-faire réseaux, systèmes et sécurité.',
-    angleDeg: 115.7,
+    angleDeg: 122,
   },
   {
     id: 'certifications',
     label: 'Certifications',
     shortDescription: 'Accréditations et validations techniques.',
-    angleDeg: 167.1,
+    angleDeg: 170,
   },
   {
     id: 'contact',
     label: 'Contact',
     shortDescription: 'Coordonnées, liens et téléchargement du CV.',
-    angleDeg: 218.6,
+    angleDeg: 216,
   },
 ] as const;

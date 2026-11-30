@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import type { PuzzleProgressSnapshot } from '../types/orb';
 
 export interface PuzzleHudProps {
@@ -6,14 +7,22 @@ export interface PuzzleHudProps {
 }
 
 /**
- * Interface minimaliste de l'univers sombre (Phase 8.4) :
- * - indication typographique discrète en bas au centre (hors de l'orbite des 9 cercles),
+ * Interface minimaliste de l'univers sombre (Phase 8.4 / Phase 9) :
+ * - indication typographique discrète en bas au centre adaptée souris/tactile,
  * - bouton circulaire « sphère lumineuse » sans texte en bas à droite pour l'accès direct.
  */
 export function PuzzleHud({ snapshot, onDirectUnlock }: PuzzleHudProps) {
+  const [isTouchDevice] = useState<boolean>(() =>
+    typeof window !== 'undefined'
+      ? window.matchMedia('(pointer: coarse)').matches
+      : false,
+  );
+
   const captionText =
     snapshot.orbitState === 'hidden' || snapshot.orbitState === 'retracting'
-      ? 'Double-cliquez sur la sphère'
+      ? isTouchDevice
+        ? 'Double-tapez sur la sphère'
+        : 'Double-cliquez sur la sphère'
       : snapshot.hoveredSymbol
         ? `${snapshot.hoveredSymbol.symbolName} · ${snapshot.hoveredSymbol.partTitle}`
         : `${String(snapshot.validatedCount)} / 9`;

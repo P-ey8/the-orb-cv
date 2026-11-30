@@ -13,6 +13,8 @@ import {
   CAMERA_BASE_DISTANCE,
   CAMERA_FAR,
   CAMERA_FOV,
+  CAMERA_FOV_MOBILE,
+  CAMERA_FOV_TABLET,
   CAMERA_NEAR,
   DARK_BACKGROUND_HEX,
   DARK_FOG_DENSITY,
@@ -31,6 +33,10 @@ import {
   ORB_TILT_MAX_RAD,
   STAND_BACKGROUND_HEX,
   STAND_FOG_HEX,
+  TOUCH_DOUBLE_TAP_MAX_DELAY_MS,
+  TOUCH_DOUBLE_TAP_MAX_DISTANCE_PX,
+  TOUCH_DRAG_CLICK_THRESHOLD_PX,
+  TOUCH_DRAG_SENSITIVITY,
 } from './constants';
 import { createDarkAtmosphere } from './createDarkAtmosphere';
 import { createElectricAura } from './createElectricAura';
@@ -87,14 +93,15 @@ export function createOrbStage(
 
   const width = Math.max(container.clientWidth, 1);
   const height = Math.max(container.clientHeight, 1);
+  const initialMetrics = computeViewportMetrics(width, height);
 
   const camera = new THREE.PerspectiveCamera(
-    CAMERA_FOV,
+    initialMetrics.fov,
     width / height,
     CAMERA_NEAR,
     CAMERA_FAR,
   );
-  camera.position.set(0, 0, computeCameraDistance(width / height));
+  camera.position.set(0, 0, initialMetrics.distance);
   camera.lookAt(0, 0, 0);
 
   const renderer = new THREE.WebGLRenderer({
@@ -192,6 +199,11 @@ export function createOrbStage(
       currentOrbitState = nextState;
       emitSnapshot();
     },
+  );
+  satelliteOrbs.setResponsiveLayout(
+    initialMetrics.orbitScaleX,
+    initialMetrics.orbitScaleY,
+    initialMetrics.medallionScale,
   );
 
   scene.add(
@@ -691,8 +703,12 @@ export function createOrbStage(
         maxDragDistance = totalDist;
       }
 
-      const deltaYaw = dx * ORB_DRAG_SENSITIVITY;
-      const deltaPitch = dy * ORB_DRAG_SENSITIVITY;
+      const sensitivity =
+        event.pointerType === 'touch'
+          ? TOUCH_DRAG_SENSITIVITY
+          : ORB_DRAG_SENSITIVITY;
+      const deltaYaw = dx * sensitivity;
+      const deltaPitch = dy * sensitivity;
 
       mainOrb.mesh.rotateOnWorldAxis(WORLD_AXIS_Y, deltaYaw);
       mainOrb.mesh.rotateOnWorldAxis(WORLD_AXIS_X, deltaPitch);
@@ -812,8 +828,12 @@ export function createOrbStage(
       return;
     }
 
+    const isTouch = event.pointerType === 'touch';
+    const tapThreshold = isTouch
+      ? TOUCH_DRAG_CLICK_THRESHOLD_PX
+      : DRAG_CLICK_THRESHOLD_PX;
     const wasCleanTap =
-      event.type === 'pointerup' && maxDragDistance < DRAG_CLICK_THRESHOLD_PX;
+      event.type === 'pointerup' && maxDragDistance < tapThreshold;
 
     isOrbDragging = false;
     activePointerId = null;
@@ -827,11 +847,14 @@ export function createOrbStage(
         event.clientX - lastOrbTapX,
         event.clientY - lastOrbTapY,
       );
+      const maxDelay = isTouch
+        ? TOUCH_DOUBLE_TAP_MAX_DELAY_MS
+        : DOUBLE_TAP_MAX_DELAY_MS;
+      const maxDistance = isTouch
+        ? TOUCH_DOUBLE_TAP_MAX_DISTANCE_PX
+        : DOUBLE_TAP_MAX_DISTANCE_PX;
 
-      if (
-        now - lastOrbTapTime <= DOUBLE_TAP_MAX_DELAY_MS &&
-        tapDistance <= DOUBLE_TAP_MAX_DISTANCE_PX
-      ) {
+      if (now - lastOrbTapTime <= maxDelay && tapDistance <= maxDistance) {
         lastOrbTapTime = 0;
         triggerOrbToggle();
       } else {
@@ -975,13 +998,23 @@ export function createOrbStage(
   };
 
   const applyNavigationFocusLayout = (immediate: boolean): void => {
-    const aspect =
-      Math.max(container.clientWidth, 1) / Math.max(container.clientHeight, 1);
-    const target = !isNavigationFocused
-      ? { x: 0, y: 0, scale: 1 }
-      : aspect >= 1
-        ? { x: -1.85, y: 0.25, scale: 0.72 }
-        : { x: 0, y: 1.45, scale: 0.62 };
+    const viewW = Math.max(container.clientWidth, 1);
+    const viewH = Math.max(container.clientHeight, 1);
+    const aspect = viewW / viewH;
+
+    let target = { x: 0, y: 0, scale: 1 };
+    if (isNavigationFocused) {
+      if (aspect < 1) {
+        target =
+          viewW <= 640
+            ? { x: 0, y: 1.75, scale: 0.54 }
+            : { x: 0, y: 1.48, scale: 0.62 };
+      } else if (viewH <= 520) {
+        target = { x: -2.15, y: 0.1, scale: 0.58 };
+      } else {
+        target = { x: -1.85, y: 0.25, scale: 0.72 };
+      }
+    }
 
     if (immediate) {
       gsap.killTweensOf(pivotOffset);
@@ -1017,11 +1050,18 @@ export function createOrbStage(
     const nextWidth = Math.max(container.clientWidth, 1);
     const nextHeight = Math.max(container.clientHeight, 1);
     const aspect = nextWidth / nextHeight;
+    const metrics = computeViewportMetrics(nextWidth, nextHeight);
 
+    camera.fov = metrics.fov;
     camera.aspect = aspect;
-    camera.position.z = computeCameraDistance(aspect);
+    camera.position.z = metrics.distance;
     camera.updateProjectionMatrix();
     darkAtmosphere.resize(camera);
+    satelliteOrbs.setResponsiveLayout(
+      metrics.orbitScaleX,
+      metrics.orbitScaleY,
+      metrics.medallionScale,
+    );
 
     if (isNavigationFocused) {
       applyNavigationFocusLayout(true);
@@ -1196,13 +1236,83 @@ export function createOrbStage(
   };
 }
 
+interface ViewportMetrics {
+  fov: number;
+  distance: number;
+  orbitScaleX: number;
+  orbitScaleY: number;
+  medallionScale: number;
+}
+
 /**
- * Ajuste légèrement le recul caméra sur les ratios verticaux afin que
- * la sphère centrale et les 9 satellites restent confortablement cadrés.
+ * Calcule le FOV, la distance caméra et l'échelle de l'orbite des 9 médaillons
+ * selon la taille d'écran (desktop, tablette, mobile portrait et paysage)
+ * afin d'éviter tout chevauchement ou débordement.
  */
-function computeCameraDistance(aspect: number): number {
-  if (aspect >= 1) {
-    return CAMERA_BASE_DISTANCE;
+function computeViewportMetrics(
+  width: number,
+  height: number,
+): ViewportMetrics {
+  const aspect = width / Math.max(height, 1);
+  const isMobilePortrait = width <= 640 && aspect < 1;
+  const isMobileLandscape = height <= 520 && aspect >= 1;
+  const isTablet = !isMobilePortrait && !isMobileLandscape && width <= 1024;
+
+  const fov = isMobilePortrait
+    ? CAMERA_FOV_MOBILE
+    : isTablet || isMobileLandscape
+      ? CAMERA_FOV_TABLET
+      : CAMERA_FOV;
+
+  const tanHalfFov = Math.tan(THREE.MathUtils.degToRad(fov * 0.5));
+  const desktopTan = Math.tan(THREE.MathUtils.degToRad(CAMERA_FOV * 0.5));
+  const normalizedBase = CAMERA_BASE_DISTANCE * (desktopTan / tanHalfFov);
+
+  if (isMobilePortrait) {
+    const orbitScaleX = 0.88;
+    const orbitScaleY = 1.06;
+    const requiredHalfWidth = 2.65;
+    const distanceForWidth = requiredHalfWidth / (tanHalfFov * aspect);
+    return {
+      fov,
+      distance: Math.max(normalizedBase, distanceForWidth),
+      orbitScaleX,
+      orbitScaleY,
+      medallionScale: 0.94,
+    };
   }
-  return CAMERA_BASE_DISTANCE / Math.max(aspect, 0.48);
+
+  if (isMobileLandscape) {
+    return {
+      fov,
+      distance: normalizedBase * 1.06,
+      orbitScaleX: 1.06,
+      orbitScaleY: 0.9,
+      medallionScale: 0.88,
+    };
+  }
+
+  if (isTablet) {
+    const distance =
+      aspect >= 1
+        ? normalizedBase
+        : normalizedBase / Math.max(aspect * 1.05, 0.56);
+    return {
+      fov,
+      distance,
+      orbitScaleX: aspect < 1 ? 0.94 : 0.98,
+      orbitScaleY: aspect < 1 ? 1.02 : 0.98,
+      medallionScale: 0.96,
+    };
+  }
+
+  const distance =
+    aspect >= 1 ? normalizedBase : normalizedBase / Math.max(aspect, 0.52);
+  return {
+    fov,
+    distance,
+    orbitScaleX: 1,
+    orbitScaleY: 1,
+    medallionScale: 1,
+  };
 }
