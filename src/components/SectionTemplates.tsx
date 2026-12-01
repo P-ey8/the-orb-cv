@@ -1,15 +1,18 @@
 import { useRef, useState } from 'react';
-import { getPdfDownloadDescriptor, STAND_STATS_DATA } from '../data/cvData';
+import { getCvDocument, getPdfDownloadDescriptor } from '../data/cvData';
+import { UI_COPY } from '../data/i18n';
 import type {
   CvActionLink,
   CvSectionKind,
   CvSubcategoryEntry,
+  Locale,
   UnlockedTheme,
 } from '../types/orb';
 import { LegalNoticeModal } from './LegalNoticeModal';
 import { StandStatsRadar } from './StandStatsRadar';
 
 export interface SectionTemplateProps {
+  locale: Locale;
   sectionKind: CvSectionKind;
   entry: CvSubcategoryEntry;
   isJojoUnlocked: boolean;
@@ -104,9 +107,10 @@ function ActionLinkList({ links }: { links?: readonly CvActionLink[] }) {
   );
 }
 
-function ContactLegalNotice() {
+function ContactLegalNotice({ locale }: { locale: Locale }) {
   const [open, setOpen] = useState(false);
   const triggerRef = useRef<HTMLButtonElement | null>(null);
+  const copy = UI_COPY[locale].section;
 
   const handleClose = (): void => {
     setOpen(false);
@@ -127,9 +131,9 @@ function ContactLegalNotice() {
           setOpen(true);
         }}
       >
-        Consulter les mentions légales
+        {copy.openLegalNotice}
       </button>
-      {open ? <LegalNoticeModal onClose={handleClose} /> : null}
+      {open ? <LegalNoticeModal locale={locale} onClose={handleClose} /> : null}
     </div>
   );
 }
@@ -139,20 +143,24 @@ function ContactLegalNotice() {
  * tout en conservant une présentation sobre et contrastée sur fond clair.
  */
 export function SectionTemplate({
+  locale,
   sectionKind,
   entry,
   isJojoUnlocked,
   activeTheme,
 }: SectionTemplateProps) {
+  const copy = UI_COPY[locale].section;
+  const standStats = getCvDocument(locale).standStats;
   const pdfDescriptor = getPdfDownloadDescriptor(
     isJojoUnlocked && activeTheme === 'stand' ? 'jojo' : 'classic',
+    locale,
   );
 
   const pdfActionLink: CvActionLink = {
     label:
       pdfDescriptor.variant === 'jojo'
-        ? 'Télécharger le CV (PDF · Édition Stand)'
-        : 'Télécharger le CV (PDF)',
+        ? copy.downloadPdfStand
+        : copy.downloadPdfClassic,
     href: pdfDescriptor.href,
     isDownload: true,
   };
@@ -163,7 +171,10 @@ export function SectionTemplate({
         <div className="tpl-layout tpl-layout--profile">
           <TemplateHeader entry={entry} />
           <p className="subcategory-panel__summary">{entry.summary}</p>
-          <HighlightList title="Points clés" highlights={entry.highlights} />
+          <HighlightList
+            title={copy.highlightsProfile}
+            highlights={entry.highlights}
+          />
           <TagList tags={entry.tags} />
           <ActionLinkList links={[pdfActionLink]} />
         </div>
@@ -175,7 +186,7 @@ export function SectionTemplate({
           <TemplateHeader entry={entry} />
           <p className="subcategory-panel__summary">{entry.summary}</p>
           <HighlightList
-            title="Missions & réalisations"
+            title={copy.highlightsExperience}
             highlights={entry.highlights}
           />
           <TagList tags={entry.tags} />
@@ -188,7 +199,7 @@ export function SectionTemplate({
           <TemplateHeader entry={entry} />
           <p className="subcategory-panel__summary">{entry.summary}</p>
           <HighlightList
-            title="Axes de formation"
+            title={copy.highlightsEducation}
             highlights={entry.highlights}
           />
           <TagList tags={entry.tags} />
@@ -200,7 +211,10 @@ export function SectionTemplate({
         <div className="tpl-layout tpl-layout--project">
           <TemplateHeader entry={entry} />
           <p className="subcategory-panel__summary">{entry.summary}</p>
-          <HighlightList title="Livrables" highlights={entry.highlights} />
+          <HighlightList
+            title={copy.highlightsProject}
+            highlights={entry.highlights}
+          />
           <TagList tags={entry.tags} />
           <ActionLinkList links={entry.links} />
         </div>
@@ -221,7 +235,9 @@ export function SectionTemplate({
               ))}
             </div>
           ) : null}
-          {isJojoUnlocked ? <StandStatsRadar axes={STAND_STATS_DATA} /> : null}
+          {isJojoUnlocked ? (
+            <StandStatsRadar axes={standStats} locale={locale} />
+          ) : null}
           <TagList tags={entry.tags} />
         </div>
       );
@@ -250,7 +266,7 @@ export function SectionTemplate({
                 : [pdfActionLink]
             }
           />
-          <ContactLegalNotice />
+          <ContactLegalNotice locale={locale} />
         </div>
       );
   }

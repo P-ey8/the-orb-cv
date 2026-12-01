@@ -25,11 +25,23 @@ const MIME_TYPES = {
 const PDF_TARGETS = [
   {
     variant: 'classic',
-    filename: 'CV_Pierre_EYSSERIC.pdf',
+    lang: 'fr',
+    filename: 'CV_Pierre_EYSSERIC_FR.pdf',
   },
   {
     variant: 'jojo',
-    filename: 'CV_Pierre_EYSSERIC_JOJO.pdf',
+    lang: 'fr',
+    filename: 'CV_Pierre_EYSSERIC_JOJO_FR.pdf',
+  },
+  {
+    variant: 'classic',
+    lang: 'en',
+    filename: 'CV_Pierre_EYSSERIC_EN.pdf',
+  },
+  {
+    variant: 'jojo',
+    lang: 'en',
+    filename: 'CV_Pierre_EYSSERIC_JOJO_EN.pdf',
   },
 ];
 
@@ -114,7 +126,7 @@ async function generatePdfs() {
     }
 
     for (const target of PDF_TARGETS) {
-      const targetUrl = `${origin}${basePrefix}?print=cv&variant=${target.variant}`;
+      const targetUrl = `${origin}${basePrefix}?print=cv&variant=${target.variant}&lang=${target.lang}`;
       await page.goto(targetUrl, { waitUntil: 'networkidle' });
       await page.waitForSelector('.print-cv-page', { state: 'visible' });
 

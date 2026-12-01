@@ -4,15 +4,18 @@ import {
   useRef,
   type KeyboardEvent as ReactKeyboardEvent,
 } from 'react';
+import { UI_COPY } from '../data/i18n';
 import type {
   CvSectionCollection,
   CvSubcategoryEntry,
+  Locale,
   NavCategoryDefinition,
   UnlockedTheme,
 } from '../types/orb';
 import { SectionTemplate } from './SectionTemplates';
 
 export interface SubcategoryMenuProps {
+  locale: Locale;
   category: NavCategoryDefinition;
   collection: CvSectionCollection;
   activeSubcategoryId: string | null;
@@ -27,6 +30,7 @@ export interface SubcategoryMenuProps {
  * à partir de `CV_DATA[category.id]`, avec transitions GSAP et navigation Précédent / Suivant.
  */
 export function SubcategoryMenu({
+  locale,
   category,
   collection,
   activeSubcategoryId,
@@ -39,6 +43,7 @@ export function SubcategoryMenu({
   const bodyRef = useRef<HTMLDivElement | null>(null);
   const panelRef = useRef<HTMLElement | null>(null);
   const items = collection.items;
+  const copy = UI_COPY[locale].section;
 
   const selectedIndex = items.findIndex(
     (item) => item.id === activeSubcategoryId,
@@ -111,8 +116,8 @@ export function SubcategoryMenu({
 
   const countLabel =
     items.length <= 1
-      ? `${String(items.length)} entrée`
-      : `${String(items.length)} entrées`;
+      ? `${String(items.length)} ${copy.entrySingular}`
+      : `${String(items.length)} ${copy.entryPlural}`;
 
   const prevItem =
     items.length > 1
@@ -183,13 +188,13 @@ export function SubcategoryMenu({
       id="cv-section-content"
       tabIndex={-1}
       className="radial-preview-card"
-      aria-label={`Section ${category.label}`}
+      aria-label={`${copy.regionPrefix} ${category.label}`}
       onKeyDown={handleCardKeyDown}
     >
       <header className="radial-preview-card__header">
         <div className="radial-preview-card__title-row">
           <div>
-            <p className="radial-preview-card__eyebrow">Section active</p>
+            <p className="radial-preview-card__eyebrow">{copy.eyebrow}</p>
             <h2 className="radial-preview-card__title">{category.label}</h2>
           </div>
           <span className="subcategory-count" aria-live="polite">
@@ -204,14 +209,14 @@ export function SubcategoryMenu({
         className="radial-preview-card__body"
         tabIndex={0}
         role="region"
-        aria-label={`Contenu défilable de la section ${category.label}`}
+        aria-label={`${copy.scrollablePrefix} ${category.label}`}
       >
         {items.length > 0 ? (
           <>
             <div
               className="subcategory-tabs"
               role="tablist"
-              aria-label={`Sous-catégories de ${category.label}`}
+              aria-label={`${copy.tabsPrefix} ${category.label}`}
             >
               {items.map((item, index) => {
                 const isSelected = selectedItem?.id === item.id;
@@ -250,6 +255,7 @@ export function SubcategoryMenu({
                 aria-labelledby={activeTabId}
               >
                 <SectionTemplate
+                  locale={locale}
                   sectionKind={collection.sectionKind}
                   entry={selectedItem}
                   isJojoUnlocked={isJojoUnlocked}
@@ -260,8 +266,8 @@ export function SubcategoryMenu({
           </>
         ) : (
           <p className="subcategory-empty">
-            Aucune sous-catégorie définie dans <code>src/data/cvData.ts</code>{' '}
-            pour cette section.
+            {copy.emptyPrefix} <code>src/data/cvData.json</code>{' '}
+            {copy.emptySuffix}
           </p>
         )}
       </div>
@@ -272,7 +278,7 @@ export function SubcategoryMenu({
             type="button"
             className="tbc-btn"
             onClick={onCloseSection}
-            aria-label="To Be Continued — Recentrer la sphère"
+            aria-label={copy.tbcAriaLabel}
           >
             <span className="tbc-btn__label">To Be Continued</span>
             <span className="tbc-btn__arrow" aria-hidden="true">
@@ -285,7 +291,7 @@ export function SubcategoryMenu({
             className="radial-preview-card__back"
             onClick={onCloseSection}
           >
-            Recentrer la sphère
+            {copy.recenterOrb}
           </button>
         )}
 
@@ -297,9 +303,9 @@ export function SubcategoryMenu({
               onClick={() => {
                 onSelectSubcategory(prevItem.id);
               }}
-              aria-label={`Sous-catégorie précédente : ${prevItem.title}`}
+              aria-label={`${copy.prevAriaPrefix} ${prevItem.title}`}
             >
-              ← Précédent
+              {copy.prevLabel}
             </button>
             <button
               type="button"
@@ -307,9 +313,9 @@ export function SubcategoryMenu({
               onClick={() => {
                 onSelectSubcategory(nextItem.id);
               }}
-              aria-label={`Sous-catégorie suivante : ${nextItem.title}`}
+              aria-label={`${copy.nextAriaPrefix} ${nextItem.title}`}
             >
-              Suivant →
+              {copy.nextLabel}
             </button>
           </div>
         ) : null}

@@ -1,11 +1,13 @@
 import { useEffect } from 'react';
-import { CV_DATA, CV_IDENTITY, STAND_STATS_DATA } from '../data/cvData';
-import type { CvSubcategoryEntry, PdfVariant } from '../types/orb';
+import { getCvDocument } from '../data/cvData';
+import { UI_COPY } from '../data/i18n';
+import type { CvSubcategoryEntry, Locale, PdfVariant } from '../types/orb';
 import '../styles/print-cv.css';
 import { StandStatsRadar } from './StandStatsRadar';
 
 export interface PrintableCvProps {
   variant: PdfVariant;
+  locale: Locale;
 }
 
 function filterForPdf(
@@ -15,30 +17,32 @@ function filterForPdf(
 }
 
 /**
- * Gabarit HTML/CSS A4 modulaire (ATS-friendly) utilisé par Playwright pour
- * générer automatiquement les CV PDF à partir de `src/data/cvData.json`.
- * Conçu avec un paramètre `variant` ('classic' | 'jojo') prêt pour deux
- * designs sur-mesure distincts.
+ * Gabarit HTML/CSS A4 bilingue et modulaire (ATS-friendly) utilisé par Playwright
+ * pour générer automatiquement les 4 CV PDF (`FR`/`EN` × `classic`/`jojo`).
  */
-export function PrintableCv({ variant }: PrintableCvProps) {
+export function PrintableCv({ variant, locale }: PrintableCvProps) {
+  const doc = getCvDocument(locale);
+  const copy = UI_COPY[locale].printCv;
+
   useEffect(() => {
+    document.documentElement.lang = locale;
     document.documentElement.classList.add('is-print-cv');
     document.title =
       variant === 'jojo'
-        ? `${CV_IDENTITY.fullName} — CV (Édition Stand)`
-        : `${CV_IDENTITY.fullName} — CV`;
+        ? `${doc.identity.fullName} — ${copy.titleSuffixStand}`
+        : `${doc.identity.fullName} — ${copy.titleSuffixClassic}`;
 
     return () => {
       document.documentElement.classList.remove('is-print-cv');
     };
-  }, [variant]);
+  }, [variant, locale, doc.identity.fullName, copy]);
 
-  const profileItems = filterForPdf(CV_DATA.profil.items);
-  const experienceItems = filterForPdf(CV_DATA.experiences.items);
-  const educationItems = filterForPdf(CV_DATA.formations.items);
-  const projectItems = filterForPdf(CV_DATA.projets.items);
-  const skillItems = filterForPdf(CV_DATA.competences.items);
-  const certItems = filterForPdf(CV_DATA.certifications.items);
+  const profileItems = filterForPdf(doc.sections.profil.items);
+  const experienceItems = filterForPdf(doc.sections.experiences.items);
+  const educationItems = filterForPdf(doc.sections.formations.items);
+  const projectItems = filterForPdf(doc.sections.projets.items);
+  const skillItems = filterForPdf(doc.sections.competences.items);
+  const certItems = filterForPdf(doc.sections.certifications.items);
 
   return (
     <div className="print-cv-shell" data-pdf-variant={variant}>
@@ -46,20 +50,18 @@ export function PrintableCv({ variant }: PrintableCvProps) {
         <header className="print-cv-header">
           <div className="print-cv-header__main">
             {variant === 'jojo' ? (
-              <p className="print-cv-header__kicker">
-                ★ Lignée Joestar · Édition Stand
-              </p>
+              <p className="print-cv-header__kicker">{copy.standKicker}</p>
             ) : null}
-            <h1 className="print-cv-header__name">{CV_IDENTITY.fullName}</h1>
-            <p className="print-cv-header__headline">{CV_IDENTITY.headline}</p>
+            <h1 className="print-cv-header__name">{doc.identity.fullName}</h1>
+            <p className="print-cv-header__headline">{doc.identity.headline}</p>
           </div>
           <div className="print-cv-header__meta">
-            <span>{CV_IDENTITY.availability}</span>
-            <span>{CV_IDENTITY.location}</span>
-            <span>{CV_IDENTITY.email}</span>
-            {CV_IDENTITY.links.length > 0 ? (
+            <span>{doc.identity.availability}</span>
+            <span>{doc.identity.location}</span>
+            <span>{doc.identity.email}</span>
+            {doc.identity.links.length > 0 ? (
               <span className="print-cv-header__links">
-                {CV_IDENTITY.links.map((link) => link.label).join(' · ')}
+                {doc.identity.links.map((link) => link.label).join(' · ')}
               </span>
             ) : null}
           </div>
@@ -67,7 +69,7 @@ export function PrintableCv({ variant }: PrintableCvProps) {
 
         {profileItems.length > 0 ? (
           <section className="print-cv-section">
-            <h2 className="print-cv-section__title">Profil</h2>
+            <h2 className="print-cv-section__title">{copy.headings.profile}</h2>
             <div className="print-cv-stack">
               {profileItems.map((item) => (
                 <div key={item.id} className="print-cv-entry">
@@ -90,7 +92,7 @@ export function PrintableCv({ variant }: PrintableCvProps) {
             {experienceItems.length > 0 ? (
               <section className="print-cv-section">
                 <h2 className="print-cv-section__title">
-                  Expériences professionnelles
+                  {copy.headings.experiences}
                 </h2>
                 <div className="print-cv-stack">
                   {experienceItems.map((item) => (
@@ -126,7 +128,9 @@ export function PrintableCv({ variant }: PrintableCvProps) {
 
             {educationItems.length > 0 ? (
               <section className="print-cv-section">
-                <h2 className="print-cv-section__title">Formations</h2>
+                <h2 className="print-cv-section__title">
+                  {copy.headings.education}
+                </h2>
                 <div className="print-cv-stack">
                   {educationItems.map((item) => (
                     <div key={item.id} className="print-cv-entry">
@@ -154,7 +158,9 @@ export function PrintableCv({ variant }: PrintableCvProps) {
 
             {projectItems.length > 0 ? (
               <section className="print-cv-section">
-                <h2 className="print-cv-section__title">Projets techniques</h2>
+                <h2 className="print-cv-section__title">
+                  {copy.headings.projects}
+                </h2>
                 <div className="print-cv-stack">
                   {projectItems.map((item) => (
                     <div key={item.id} className="print-cv-entry">
@@ -180,7 +186,9 @@ export function PrintableCv({ variant }: PrintableCvProps) {
           <aside className="print-cv-col-side">
             {skillItems.length > 0 ? (
               <section className="print-cv-section">
-                <h2 className="print-cv-section__title">Compétences</h2>
+                <h2 className="print-cv-section__title">
+                  {copy.headings.skills}
+                </h2>
                 <div className="print-cv-stack">
                   {skillItems.map((item) => (
                     <div key={item.id} className="print-cv-skill-group">
@@ -203,7 +211,9 @@ export function PrintableCv({ variant }: PrintableCvProps) {
 
             {certItems.length > 0 ? (
               <section className="print-cv-section">
-                <h2 className="print-cv-section__title">Certifications</h2>
+                <h2 className="print-cv-section__title">
+                  {copy.headings.certifications}
+                </h2>
                 <div className="print-cv-stack">
                   {certItems.map((item) => (
                     <div key={item.id} className="print-cv-entry">
@@ -223,7 +233,7 @@ export function PrintableCv({ variant }: PrintableCvProps) {
 
             {variant === 'jojo' ? (
               <section className="print-cv-section print-cv-radar-wrap">
-                <StandStatsRadar axes={STAND_STATS_DATA} />
+                <StandStatsRadar axes={doc.standStats} locale={locale} />
               </section>
             ) : null}
           </aside>

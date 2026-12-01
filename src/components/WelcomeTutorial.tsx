@@ -1,7 +1,10 @@
 import gsap from 'gsap';
 import { useEffect, useRef, useState } from 'react';
+import { UI_COPY } from '../data/i18n';
+import type { Locale } from '../types/orb';
 
 export interface WelcomeTutorialProps {
+  locale: Locale;
   onClose: () => void;
   onStepChange?: (stepIndex: number) => void;
 }
@@ -15,6 +18,7 @@ const TOTAL_STEPS = 3;
  * - invitation mystérieuse vers l'énigme des 9 symboles (sans dévoiler la référence).
  */
 export function WelcomeTutorial({
+  locale,
   onClose,
   onStepChange,
 }: WelcomeTutorialProps) {
@@ -26,6 +30,7 @@ export function WelcomeTutorial({
   );
   const cardRef = useRef<HTMLDivElement | null>(null);
   const primaryBtnRef = useRef<HTMLButtonElement | null>(null);
+  const copy = UI_COPY[locale].tutorial;
 
   useEffect(() => {
     onStepChange?.(step);
@@ -95,7 +100,7 @@ export function WelcomeTutorial({
     setStep((prev) => Math.max(prev - 1, 0));
   };
 
-  const triggerVerb = isTouchDevice ? 'Un double-tap' : 'Un double-clic';
+  const triggerVerb = isTouchDevice ? copy.step2VerbTouch : copy.step2VerbMouse;
 
   return (
     <div
@@ -108,7 +113,7 @@ export function WelcomeTutorial({
         <div className="welcome-tutorial__top">
           <div
             className="welcome-tutorial__dots"
-            aria-label={`Étape ${String(step + 1)} sur ${String(TOTAL_STEPS)}`}
+            aria-label={copy.stepAria(step + 1, TOTAL_STEPS)}
           >
             {[0, 1, 2].map((index) => (
               <span
@@ -126,56 +131,53 @@ export function WelcomeTutorial({
             className="welcome-tutorial__skip"
             onClick={onClose}
           >
-            Passer
+            {copy.skip}
           </button>
         </div>
 
         <div className="welcome-tutorial__content">
           {step === 0 ? (
             <>
-              <p className="welcome-tutorial__eyebrow">Bienvenue · THE ORB</p>
+              <p className="welcome-tutorial__eyebrow">{copy.step0Eyebrow}</p>
               <h1
                 id="welcome-tutorial-title"
                 className="welcome-tutorial__title"
               >
-                Bonjour, je m&apos;appelle Pierre Eysseric, et bienvenue sur mon
-                CV.
+                {copy.step0Title}
               </h1>
-              <p className="welcome-tutorial__text">
-                Deux chemins s&apos;offrent à vous pour découvrir mon parcours :
-                un accès immédiat, ou un passage plus mystérieux.
-              </p>
+              <p className="welcome-tutorial__text">{copy.step0Text}</p>
             </>
           ) : step === 1 ? (
             <>
-              <p className="welcome-tutorial__eyebrow">01 · Le chemin direct</p>
+              <p className="welcome-tutorial__eyebrow">{copy.step1Eyebrow}</p>
               <h1
                 id="welcome-tutorial-title"
                 className="welcome-tutorial__title"
               >
-                Accéder rapidement au CV
+                {copy.step1Title}
               </h1>
               <p className="welcome-tutorial__text">
-                À tout moment, cliquez sur la{' '}
-                <strong>sphère lumineuse en bas à droite</strong> — ou appuyez
-                sur <kbd>Tab</kbd> puis <kbd>Entrée</kbd> au clavier — pour
-                ouvrir directement l&apos;ensemble du CV.
+                {copy.step1TextBeforeHighlight}
+                <strong>{copy.step1Highlight}</strong>
+                {copy.step1TextMiddle}
+                <kbd>Tab</kbd> + <kbd>{copy.step1KeyEnter}</kbd>
+                {copy.step1TextAfter}
               </p>
             </>
           ) : (
             <>
-              <p className="welcome-tutorial__eyebrow">02 · Le chemin caché</p>
+              <p className="welcome-tutorial__eyebrow">{copy.step2Eyebrow}</p>
               <h1
                 id="welcome-tutorial-title"
                 className="welcome-tutorial__title"
               >
-                Une énigme pour les connaisseurs
+                {copy.step2Title}
               </h1>
               <p className="welcome-tutorial__text">
-                {triggerVerb} sur la sphère centrale révèle{' '}
-                <strong>9 symboles gravés</strong>. Si vous reconnaissez leur
-                origine, reliez-les dans le bon ordre pour éveiller un accès
-                secret…
+                {triggerVerb}
+                {copy.step2TextBeforeHighlight}
+                <strong>{copy.step2Highlight}</strong>
+                {copy.step2TextAfter}
               </p>
             </>
           )}
@@ -188,7 +190,7 @@ export function WelcomeTutorial({
               className="welcome-tutorial__secondary"
               onClick={handlePrev}
             >
-              ← Retour
+              {copy.back}
             </button>
           ) : (
             <span />
@@ -202,10 +204,10 @@ export function WelcomeTutorial({
               onClick={handleNext}
             >
               {step === 0
-                ? 'Découvrir →'
+                ? copy.step0Cta
                 : step === 1
-                  ? 'Suivant →'
-                  : 'Explorer la sphère'}
+                  ? copy.step1Cta
+                  : copy.step2Cta}
             </button>
           </div>
         </div>

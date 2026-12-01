@@ -6,12 +6,14 @@ import {
   type CSSProperties,
   type KeyboardEvent as ReactKeyboardEvent,
 } from 'react';
-import { CV_DATA } from '../data/cvData';
+import { getCvDocument } from '../data/cvData';
+import { UI_COPY } from '../data/i18n';
 import { NAV_CATEGORIES } from '../data/navigation';
-import type { NavCategoryId, UnlockedTheme } from '../types/orb';
+import type { Locale, NavCategoryId, UnlockedTheme } from '../types/orb';
 import { SubcategoryMenu } from './SubcategoryMenu';
 
 export interface RadialNavMenuProps {
+  locale: Locale;
   activeCategoryId: NavCategoryId | null;
   activeSubcategoryId: string | null;
   isJojoUnlocked: boolean;
@@ -33,6 +35,7 @@ interface RadialCssVars extends CSSProperties {
  * du mode « Aura Stand » (badge honorifique, sélecteur de thème et onomatopées ゴゴゴゴ).
  */
 export function RadialNavMenu({
+  locale,
   activeCategoryId,
   activeSubcategoryId,
   isJojoUnlocked,
@@ -44,6 +47,8 @@ export function RadialNavMenu({
 }: RadialNavMenuProps) {
   const navRef = useRef<HTMLElement | null>(null);
   const itemRefs = useRef<Array<HTMLButtonElement | null>>([]);
+  const navCopy = UI_COPY[locale].nav;
+  const cvDocument = getCvDocument(locale);
 
   useEffect(() => {
     const items = itemRefs.current.filter(
@@ -147,13 +152,13 @@ export function RadialNavMenu({
         <div
           className="jojo-bar"
           role="region"
-          aria-label="Mode Stand débloqué et sélecteur de thème"
+          aria-label={navCopy.standRegionLabel}
         >
           <span className="jojo-bar__badge">
             <span className="jojo-bar__star" aria-hidden="true">
               ★
             </span>
-            Lignée Joestar · Mode Stand
+            {navCopy.standBadge}
           </span>
           <button
             type="button"
@@ -161,7 +166,9 @@ export function RadialNavMenu({
             aria-pressed={activeTheme === 'stand'}
             onClick={onToggleTheme}
           >
-            {activeTheme === 'stand' ? 'Thème Solaire' : 'Thème Aura Stand'}
+            {activeTheme === 'stand'
+              ? navCopy.switchToSolar
+              : navCopy.switchToStand}
           </button>
         </div>
       ) : null}
@@ -180,7 +187,7 @@ export function RadialNavMenu({
         id="cv-main-nav"
         ref={navRef}
         className={`radial-nav${isDocked ? ' radial-nav--docked' : ''}`}
-        aria-label="Navigation principale du CV"
+        aria-label={navCopy.mainAriaLabel}
       >
         {NAV_CATEGORIES.map((category, index) => {
           const rad = (category.angleDeg * Math.PI) / 180;
@@ -189,6 +196,7 @@ export function RadialNavMenu({
             '--ny': Math.sin(rad).toFixed(4),
           };
           const isActive = category.id === activeCategoryId;
+          const label = navCopy.categories[category.id];
 
           return (
             <button
@@ -208,7 +216,7 @@ export function RadialNavMenu({
               }}
             >
               <span className="radial-nav__dot" aria-hidden="true" />
-              <span className="radial-nav__label">{category.label}</span>
+              <span className="radial-nav__label">{label}</span>
               {isStandActive ? (
                 <span className="radial-nav__menacing" aria-hidden="true">
                   ゴ
@@ -221,8 +229,12 @@ export function RadialNavMenu({
 
       {activeCategory ? (
         <SubcategoryMenu
-          category={activeCategory}
-          collection={CV_DATA[activeCategory.id]}
+          locale={locale}
+          category={{
+            ...activeCategory,
+            label: navCopy.categories[activeCategory.id],
+          }}
+          collection={cvDocument.sections[activeCategory.id]}
           activeSubcategoryId={activeSubcategoryId}
           isJojoUnlocked={isJojoUnlocked}
           activeTheme={activeTheme}
@@ -234,12 +246,12 @@ export function RadialNavMenu({
       <button
         type="button"
         className="dark-shortcut-btn"
-        aria-label="Revenir à l'écran sombre"
-        title="Revenir à l'écran sombre"
+        aria-label={navCopy.returnDarkLabel}
+        title={navCopy.returnDarkLabel}
         onClick={onReturnToDark}
       >
         <span className="dark-shortcut-btn__tooltip" aria-hidden="true">
-          Revenir à l&apos;écran sombre
+          {navCopy.returnDarkLabel}
         </span>
         <span className="dark-shortcut-btn__halo" aria-hidden="true" />
         <span className="dark-shortcut-btn__core" aria-hidden="true" />

@@ -2193,3 +2193,121 @@ body,
     max-height: 86dvh;
   }
 }
+
+/* ==========================================================================
+   Phase 11.2 — Sélecteur de langue FR / EN (haut droit, 3 ambiances)
+   ========================================================================== */
+
+.lang-switcher {
+  position: fixed;
+  top: calc(1.35rem + env(safe-area-inset-top, 0px));
+  right: calc(1.5rem + env(safe-area-inset-right, 0px));
+  z-index: 30;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.15rem;
+  padding: 0.24rem 0.45rem;
+  border-radius: 999px;
+  backdrop-filter: blur(10px);
+  background-color: rgba(16, 16, 24, 0.72);
+  border: 1px solid rgba(243, 241, 235, 0.18);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.lang-switcher__btn {
+  appearance: none;
+  padding: 0.22rem 0.48rem;
+  border: 0;
+  border-radius: 999px;
+  background-color: transparent;
+  color: rgba(243, 241, 235, 0.62);
+  font-family: inherit;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition:
+    color 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.lang-switcher__btn:hover,
+.lang-switcher__btn:focus-visible {
+  color: #fef3c7;
+  outline: 2px solid #fde68a;
+  outline-offset: 2px;
+}
+
+.lang-switcher__btn.is-active {
+  background-color: rgba(244, 210, 122, 0.2);
+  color: #fde68a;
+}
+
+.lang-switcher__sep {
+  font-size: 0.68rem;
+  color: rgba(243, 241, 235, 0.28);
+  user-select: none;
+}
+
+/* Ambiance Solaire (univers lumineux classique) */
+.orb-app[data-universe='light'][data-theme='solar'] .lang-switcher {
+  background-color: rgba(255, 252, 245, 0.84);
+  border-color: rgba(200, 141, 30, 0.32);
+  box-shadow: 0 8px 24px rgba(42, 34, 18, 0.08);
+}
+
+.orb-app[data-universe='light'][data-theme='solar'] .lang-switcher__btn {
+  color: rgba(28, 27, 24, 0.56);
+}
+
+.orb-app[data-universe='light'][data-theme='solar'] .lang-switcher__btn:hover,
+.orb-app[data-universe='light'][data-theme='solar']
+  .lang-switcher__btn:focus-visible {
+  color: #1c1b18;
+  outline-color: #b4780d;
+}
+
+.orb-app[data-universe='light'][data-theme='solar']
+  .lang-switcher__btn.is-active {
+  background-color: rgba(244, 210, 122, 0.42);
+  color: #1c1b18;
+}
+
+.orb-app[data-universe='light'][data-theme='solar'] .lang-switcher__sep {
+  color: rgba(28, 27, 24, 0.25);
+}
+
+/* Ambiance Aura Stand (indigo, or impérial & violet) */
+.orb-app[data-universe='light'][data-theme='stand'] .lang-switcher {
+  background-color: rgba(18, 22, 52, 0.82);
+  border-color: rgba(251, 191, 36, 0.42);
+  box-shadow: 0 8px 26px rgba(168, 85, 247, 0.24);
+}
+
+.orb-app[data-universe='light'][data-theme='stand']
+  .lang-switcher__btn.is-active {
+  background-color: rgba(251, 191, 36, 0.22);
+  color: #fde68a;
+}
+
+.orb-app[data-universe='light'][data-theme='stand']
+  .lang-switcher__btn:focus-visible {
+  outline-color: #fbbf24;
+}
+
+@media (max-width: 640px) {
+  .lang-switcher {
+    top: calc(0.85rem + env(safe-area-inset-top, 0px));
+    right: calc(0.85rem + env(safe-area-inset-right, 0px));
+    padding: 0.2rem 0.36rem;
+  }
+
+  .lang-switcher__btn {
+    padding: 0.22rem 0.42rem;
+    font-size: 0.68rem;
+  }
+}

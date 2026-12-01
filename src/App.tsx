@@ -1,12 +1,15 @@
-import { useCallback, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { LanguageSwitcher } from './components/LanguageSwitcher';
 import { OrbCanvas } from './components/OrbCanvas';
 import { PrintableCv } from './components/PrintableCv';
 import { PuzzleHud } from './components/PuzzleHud';
 import { RadialNavMenu } from './components/RadialNavMenu';
 import { WelcomeTutorial } from './components/WelcomeTutorial';
-import { CV_DATA } from './data/cvData';
+import { getCvDocument } from './data/cvData';
+import { detectInitialLocale, persistLocale, UI_COPY } from './data/i18n';
 import type { OrbStageController } from './scene/OrbStageController';
 import type {
+  Locale,
   NavCategoryId,
   PdfVariant,
   PuzzleProgressSnapshot,
@@ -15,7 +18,12 @@ import type {
   UnlockedTheme,
 } from './types/orb';
 
-function resolvePrintMode(): PdfVariant | null {
+interface PrintModeParams {
+  variant: PdfVariant;
+  locale: Locale;
+}
+
+function resolvePrintMode(): PrintModeParams | null {
   if (typeof window === 'undefined') {
     return null;
   }
@@ -23,7 +31,10 @@ function resolvePrintMode(): PdfVariant | null {
   if (params.get('print') !== 'cv') {
     return null;
   }
-  return params.get('variant') === 'jojo' ? 'jojo' : 'classic';
+  const variant: PdfVariant =
+    params.get('variant') === 'jojo' ? 'jojo' : 'classic';
+  const locale: Locale = params.get('lang') === 'en' ? 'en' : 'fr';
+  return { variant, locale };
 }
 
 const ONBOARDING_STORAGE_KEY = 'the-orb-onboarding-seen';
@@ -59,10 +70,14 @@ const INITIAL_SNAPSHOT: PuzzleProgressSnapshot = {
 };
 
 export function App() {
-  const [printVariant] = useState<PdfVariant | null>(() => resolvePrintMode());
+  const [printMode] = useState<PrintModeParams | null>(() =>
+    resolvePrintMode(),
+  );
 
-  if (printVariant !== null) {
-    return <PrintableCv variant={printVariant} />;
+  if (printMode !== null) {
+    return (
+      <PrintableCv variant={printMode.variant} locale={printMode.locale} />
+    );
   }
 
   return <InteractiveOrbApp />;
@@ -70,6 +85,7 @@ export function App() {
 
 function InteractiveOrbApp() {
   const stageControllerRef = useRef<OrbStageController | null>(null);
+  const [locale, setLocale] = useState<Locale>(() => detectInitialLocale());
   const [universe, setUniverse] = useState<UniverseState>('dark');
   const [isJojoUnlocked, setIsJojoUnlocked] = useState(false);
   const [activeTheme, setActiveTheme] = useState<UnlockedTheme>('solar');
@@ -85,6 +101,18 @@ function InteractiveOrbApp() {
     () => !hasSeenOnboarding(),
   );
   const [tutorialStep, setTutorialStep] = useState<number>(0);
+
+  const localeRef = useRef<Locale>(locale);
+  useEffect(() => {
+    localeRef.current = locale;
+    document.documentElement.lang = locale;
+  }, [locale]);
+
+  const handleChangeLocale = useCallback((nextLocale: Locale) => {
+    setLocale(nextLocale);
+    persistLocale(nextLocale);
+    setLiveAnnouncement(UI_COPY[nextLocale].announcements.localeSwitched);
+  }, []);
 
   const handleCloseTutorial = useCallback(() => {
     markOnboardingSeen();
@@ -108,18 +136,15 @@ function InteractiveOrbApp() {
     markOnboardingSeen();
     setShowTutorial(false);
     setTutorialStep(0);
+    const announcements = UI_COPY[localeRef.current].announcements;
     if (mode === 'puzzle') {
       setIsJojoUnlocked(true);
       setActiveTheme('stand');
-      setLiveAnnouncement(
-        'Énigme résolue. Mode Stand débloqué. Navigation principale du CV disponible.',
-      );
+      setLiveAnnouncement(announcements.puzzleSolved);
     } else {
       setIsJojoUnlocked(false);
       setActiveTheme('solar');
-      setLiveAnnouncement(
-        'Univers lumineux ouvert. Navigation principale du CV disponible.',
-      );
+      setLiveAnnouncement(announcements.directUnlocked);
     }
   }, []);
 
@@ -134,8 +159,11 @@ function InteractiveOrbApp() {
     setActiveTheme((prev) => {
       const next: UnlockedTheme = prev === 'stand' ? 'solar' : 'stand';
       stageControllerRef.current?.setUnlockedTheme(next);
+      const announcements = UI_COPY[localeRef.current].announcements;
       setLiveAnnouncement(
-        next === 'stand' ? 'Thème Aura Stand activé.' : 'Thème Solaire activé.',
+        next === 'stand'
+          ? announcements.standEnabled
+          : announcements.solarEnabled,
       );
       return next;
     });
@@ -144,8 +172,9 @@ function InteractiveOrbApp() {
   const handleSelectCategory = useCallback(
     (categoryId: NavCategoryId | null) => {
       setActiveCategoryId(categoryId);
+      const sections = getCvDocument(localeRef.current).sections;
       setActiveSubcategoryId(
-        categoryId ? (CV_DATA[categoryId].items[0]?.id ?? null) : null,
+        categoryId ? (sections[categoryId].items[0]?.id ?? null) : null,
       );
       stageControllerRef.current?.setNavigationFocus(categoryId !== null);
     },
@@ -159,9 +188,11 @@ function InteractiveOrbApp() {
   const handleReturnToDark = useCallback(() => {
     setActiveCategoryId(null);
     setActiveSubcategoryId(null);
-    setLiveAnnouncement("Retour à l'univers sombre.");
+    setLiveAnnouncement(UI_COPY[localeRef.current].announcements.returnedDark);
     stageControllerRef.current?.returnToDarkUniverse();
   }, []);
+
+  const copy = UI_COPY[locale];
 
   return (
     <main className="orb-app" data-universe={universe} data-theme={activeTheme}>
@@ -170,9 +201,7 @@ function InteractiveOrbApp() {
           className="skip-link"
           href={activeCategoryId ? '#cv-section-content' : '#cv-main-nav'}
         >
-          {activeCategoryId
-            ? 'Aller au contenu de la section active'
-            : 'Aller à la navigation principale du CV'}
+          {activeCategoryId ? copy.skipLinks.toSection : copy.skipLinks.toNav}
         </a>
       ) : null}
 
@@ -195,6 +224,7 @@ function InteractiveOrbApp() {
       {universe === 'dark' ? (
         <>
           <PuzzleHud
+            locale={locale}
             snapshot={snapshot}
             highlightSolarShortcut={showTutorial && tutorialStep === 1}
             onDirectUnlock={handleDirectUnlock}
@@ -202,6 +232,7 @@ function InteractiveOrbApp() {
           />
           {showTutorial ? (
             <WelcomeTutorial
+              locale={locale}
               onClose={handleCloseTutorial}
               onStepChange={setTutorialStep}
             />
@@ -211,6 +242,7 @@ function InteractiveOrbApp() {
 
       {universe === 'light' ? (
         <RadialNavMenu
+          locale={locale}
           activeCategoryId={activeCategoryId}
           activeSubcategoryId={activeSubcategoryId}
           isJojoUnlocked={isJojoUnlocked}
@@ -221,6 +253,8 @@ function InteractiveOrbApp() {
           onReturnToDark={handleReturnToDark}
         />
       ) : null}
+
+      <LanguageSwitcher locale={locale} onChange={handleChangeLocale} />
     </main>
   );
 }

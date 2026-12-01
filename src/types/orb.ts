@@ -84,6 +84,11 @@ export interface CvActionLink {
 }
 
 /**
+ * Langues supportées par l'interface, les données CV et l'export PDF.
+ */
+export type Locale = 'fr' | 'en';
+
+/**
  * Variante visuelle du CV PDF généré au format A4.
  */
 export type PdfVariant = 'classic' | 'jojo';
@@ -130,13 +135,18 @@ export interface CvSectionCollection {
 }
 
 /**
- * Structure racine du fichier `src/data/cvData.json`.
+ * Structure d'un document CV pour une langue donnée.
  */
 export interface CvDataDocument {
   identity: CvIdentityMetadata;
   standStats: readonly StandStatAxis[];
   sections: Record<NavCategoryId, CvSectionCollection>;
 }
+
+/**
+ * Structure racine bilingue du fichier `src/data/cvData.json`.
+ */
+export type LocalizedCvDataDocument = Record<Locale, CvDataDocument>;
 
 /**
  * Identifiants ordonnés des 9 symboles (Parties 1 à 9 de JoJo's Bizarre Adventure).

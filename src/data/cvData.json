@@ -1,299 +1,600 @@
 {
-  "identity": {
-    "fullName": "Pierre EYSSERIC",
-    "headline": "[Titre professionnel placeholder]",
-    "availability": "[Disponibilité placeholder]",
-    "location": "[Ville, France — placeholder]",
-    "email": "[contact@placeholder.example]",
-    "links": [
-      { "label": "LinkedIn", "href": "#contact-linkedin" },
-      { "label": "GitHub", "href": "#contact-github" }
-    ]
-  },
-  "standStats": [
-    {
-      "id": "network-defense",
-      "label": "[Défense Réseau]",
-      "rank": "A",
-      "value": 0.94
+  "fr": {
+    "identity": {
+      "fullName": "Pierre EYSSERIC",
+      "headline": "[Titre professionnel placeholder]",
+      "availability": "[Disponibilité placeholder]",
+      "location": "[Ville, France — placeholder]",
+      "email": "[contact@placeholder.example]",
+      "links": [
+        { "label": "LinkedIn", "href": "#contact-linkedin" },
+        { "label": "GitHub", "href": "#contact-github" }
+      ]
     },
-    {
-      "id": "soc-detection",
-      "label": "[Détection SOC]",
-      "rank": "B",
-      "value": 0.8
-    },
-    {
-      "id": "administration",
-      "label": "[Administration]",
-      "rank": "A",
-      "value": 0.9
-    },
-    {
-      "id": "automation",
-      "label": "[Automatisation]",
-      "rank": "B",
-      "value": 0.76
-    },
-    {
-      "id": "analysis",
-      "label": "[Analyse]",
-      "rank": "A",
-      "value": 0.92
-    },
-    {
-      "id": "resilience",
-      "label": "[Résilience]",
-      "rank": "B",
-      "value": 0.82
+    "standStats": [
+      {
+        "id": "network-defense",
+        "label": "[Défense Réseau]",
+        "rank": "A",
+        "value": 0.94
+      },
+      {
+        "id": "soc-detection",
+        "label": "[Détection SOC]",
+        "rank": "B",
+        "value": 0.8
+      },
+      {
+        "id": "administration",
+        "label": "[Administration]",
+        "rank": "A",
+        "value": 0.9
+      },
+      {
+        "id": "automation",
+        "label": "[Automatisation]",
+        "rank": "B",
+        "value": 0.76
+      },
+      {
+        "id": "analysis",
+        "label": "[Analyse]",
+        "rank": "A",
+        "value": 0.92
+      },
+      {
+        "id": "resilience",
+        "label": "[Résilience]",
+        "rank": "B",
+        "value": 0.82
+      }
+    ],
+    "sections": {
+      "profil": {
+        "categoryId": "profil",
+        "sectionKind": "profile",
+        "intro": "[Introduction placeholder de la section Profil]",
+        "items": [
+          {
+            "id": "profil-synthese",
+            "title": "[Synthèse du profil]",
+            "subtitle": "[Titre professionnel placeholder]",
+            "badge": "[Disponibilité placeholder]",
+            "summary": "[Texte de présentation placeholder décrivant le positionnement technique, la rigueur méthodologique et le sens du détail.]",
+            "highlights": [
+              "[Axe fort placeholder 1]",
+              "[Axe fort placeholder 2]"
+            ],
+            "tags": ["[Mot-clé 1]", "[Mot-clé 2]", "[Mot-clé 3]"],
+            "showInPdf": true
+          },
+          {
+            "id": "profil-objectifs",
+            "title": "[Objectifs & perspectives]",
+            "subtitle": "[Cap professionnel placeholder]",
+            "badge": "[Horizon placeholder]",
+            "summary": "[Texte placeholder précisant les objectifs d'évolution et les domaines techniques visés.]",
+            "highlights": [
+              "[Point clé placeholder A]",
+              "[Point clé placeholder B]"
+            ],
+            "showInPdf": true
+          }
+        ]
+      },
+      "experiences": {
+        "categoryId": "experiences",
+        "sectionKind": "experience",
+        "intro": "[Introduction placeholder des expériences professionnelles]",
+        "items": [
+          {
+            "id": "exp-poste-1",
+            "title": "[Poste 1 — Intitulé placeholder]",
+            "subtitle": "[Organisation A]",
+            "badge": "[Type de contrat]",
+            "period": "[MM/AAAA — MM/AAAA]",
+            "location": "[Ville]",
+            "summary": "[Description placeholder des responsabilités principales et de l’environnement technique.]",
+            "highlights": [
+              "[Mission réalisée placeholder 1]",
+              "[Mission réalisée placeholder 2]",
+              "[Impact mesurable placeholder 3]"
+            ],
+            "tags": ["[Techno A]", "[Techno B]", "[Méthode C]"],
+            "showInPdf": true
+          },
+          {
+            "id": "exp-poste-2",
+            "title": "[Poste 2 — Intitulé placeholder]",
+            "subtitle": "[Organisation B]",
+            "badge": "[Type de contrat]",
+            "period": "[MM/AAAA — MM/AAAA]",
+            "location": "[Ville]",
+            "summary": "[Description placeholder d’une seconde expérience structurée dans les données.]",
+            "highlights": [
+              "[Réalisation clé placeholder 1]",
+              "[Réalisation clé placeholder 2]"
+            ],
+            "tags": ["[Techno C]", "[Techno D]"],
+            "showInPdf": true
+          }
+        ]
+      },
+      "formations": {
+        "categoryId": "formations",
+        "sectionKind": "education",
+        "intro": "[Introduction placeholder du parcours de formation]",
+        "items": [
+          {
+            "id": "form-diplome-1",
+            "title": "[Formation 1 — Diplôme placeholder]",
+            "subtitle": "[Établissement placeholder]",
+            "badge": "[Niveau Bac+X]",
+            "period": "[AAAA — AAAA]",
+            "location": "[Ville]",
+            "summary": "[Résumé placeholder des enseignements fondamentaux et spécialisations.]",
+            "highlights": [
+              "[Module principal placeholder A]",
+              "[Projet tuteuré placeholder B]"
+            ],
+            "tags": ["[Matière 1]", "[Matière 2]"],
+            "showInPdf": true
+          },
+          {
+            "id": "form-diplome-2",
+            "title": "[Formation 2 — Poursuite d’études]",
+            "subtitle": "[Orientation placeholder]",
+            "badge": "[Objectif Bac+5]",
+            "period": "[À venir]",
+            "summary": "[Description placeholder du projet de spécialisation académique.]",
+            "tags": ["[Spécialité placeholder]"],
+            "showInPdf": true
+          }
+        ]
+      },
+      "projets": {
+        "categoryId": "projets",
+        "sectionKind": "project",
+        "intro": "[Introduction placeholder des projets techniques]",
+        "items": [
+          {
+            "id": "projet-a",
+            "title": "[Projet A — Nom placeholder]",
+            "subtitle": "[Catégorie technique A]",
+            "badge": "[Statut placeholder]",
+            "period": "[AAAA]",
+            "summary": "[Présentation placeholder du contexte, de l’architecture et des résultats obtenus.]",
+            "highlights": [
+              "[Livrable placeholder A1]",
+              "[Livrable placeholder A2]"
+            ],
+            "tags": ["[Stack 1]", "[Stack 2]"],
+            "links": [
+              { "label": "[Voir la fiche / dépôt]", "href": "#projet-a" }
+            ],
+            "showInPdf": true
+          },
+          {
+            "id": "projet-b",
+            "title": "[Projet B — Nom placeholder]",
+            "subtitle": "[Catégorie technique B]",
+            "badge": "[Statut placeholder]",
+            "period": "[AAAA]",
+            "summary": "[Présentation placeholder d’un deuxième projet technique ou laboratoire.]",
+            "tags": ["[Stack 3]", "[Stack 4]"],
+            "showInPdf": true
+          },
+          {
+            "id": "projet-c",
+            "title": "[Projet C — Nom placeholder]",
+            "subtitle": "[Catégorie technique C]",
+            "badge": "[Statut placeholder]",
+            "period": "[AAAA]",
+            "summary": "[Présentation placeholder d’un troisième projet démontrant le filtrage optionnel sur la version papier.]",
+            "showInPdf": false
+          }
+        ]
+      },
+      "competences": {
+        "categoryId": "competences",
+        "sectionKind": "skill",
+        "intro": "[Introduction placeholder des domaines de compétences]",
+        "items": [
+          {
+            "id": "comp-domaine-1",
+            "title": "[Domaine 1 — Intitulé placeholder]",
+            "subtitle": "[Pôle technique A]",
+            "summary": "[Synthèse placeholder des compétences opérationnelles du premier pôle.]",
+            "skills": [
+              { "name": "[Compétence A1]", "level": "[Maîtrise]" },
+              { "name": "[Compétence A2]", "level": "[Avancé]" },
+              { "name": "[Compétence A3]", "level": "[Intermédiaire]" },
+              { "name": "[Compétence A4]", "level": "[Pratique]" }
+            ],
+            "showInPdf": true
+          },
+          {
+            "id": "comp-domaine-2",
+            "title": "[Domaine 2 — Intitulé placeholder]",
+            "subtitle": "[Pôle technique B]",
+            "summary": "[Synthèse placeholder des compétences opérationnelles du second pôle.]",
+            "skills": [
+              { "name": "[Compétence B1]", "level": "[Avancé]" },
+              { "name": "[Compétence B2]", "level": "[Pratique]" },
+              { "name": "[Compétence B3]", "level": "[Intermédiaire]" }
+            ],
+            "showInPdf": true
+          },
+          {
+            "id": "comp-domaine-3",
+            "title": "[Domaine 3 — Intitulé placeholder]",
+            "subtitle": "[Pôle technique C]",
+            "summary": "[Synthèse placeholder des outils, méthodes et environnements maîtrisés.]",
+            "skills": [
+              { "name": "[Outil C1]", "level": "[Quotidien]" },
+              { "name": "[Outil C2]", "level": "[Pratique]" }
+            ],
+            "showInPdf": true
+          }
+        ]
+      },
+      "certifications": {
+        "categoryId": "certifications",
+        "sectionKind": "certification",
+        "intro": "[Introduction placeholder des certifications]",
+        "items": [
+          {
+            "id": "cert-1",
+            "title": "[Certification 1 — Libellé placeholder]",
+            "subtitle": "[Organisme émetteur A]",
+            "badge": "[Statut : Obtenue / En cours]",
+            "period": "[AAAA]",
+            "summary": "[Description placeholder du périmètre technique validé par la certification.]",
+            "tags": ["[Domaine certifié A]", "[Domaine certifié B]"],
+            "showInPdf": true
+          },
+          {
+            "id": "cert-2",
+            "title": "[Certification 2 — Libellé placeholder]",
+            "subtitle": "[Organisme émetteur B]",
+            "badge": "[Statut : Placeholder]",
+            "period": "[AAAA]",
+            "summary": "[Description placeholder d’une seconde certification ou accréditation.]",
+            "showInPdf": true
+          }
+        ]
+      },
+      "contact": {
+        "categoryId": "contact",
+        "sectionKind": "contact",
+        "intro": "[Introduction placeholder des moyens de contact]",
+        "items": [
+          {
+            "id": "contact-liens",
+            "title": "[Coordonnées & Liens]",
+            "subtitle": "[Canaux directs placeholder]",
+            "summary": "[Emplacement placeholder pour l’adresse e-mail professionnelle et les profils externes.]",
+            "links": [
+              { "label": "[E-mail placeholder]", "href": "#contact-email" },
+              {
+                "label": "[Profil LinkedIn placeholder]",
+                "href": "#contact-linkedin"
+              },
+              {
+                "label": "[Profil GitHub placeholder]",
+                "href": "#contact-github"
+              }
+            ],
+            "showInPdf": true
+          },
+          {
+            "id": "contact-cv-pdf",
+            "title": "[Document CV & Mentions]",
+            "subtitle": "[Format PDF · Informations légales]",
+            "summary": "[Téléchargez la version papier A4 du CV générée automatiquement à partir des données du site, et consultez les mentions légales.]",
+            "showInPdf": false
+          }
+        ]
+      }
     }
-  ],
-  "sections": {
-    "profil": {
-      "categoryId": "profil",
-      "sectionKind": "profile",
-      "intro": "[Introduction placeholder de la section Profil]",
-      "items": [
-        {
-          "id": "profil-synthese",
-          "title": "[Synthèse du profil]",
-          "subtitle": "[Titre professionnel placeholder]",
-          "badge": "[Disponibilité placeholder]",
-          "summary": "[Texte de présentation placeholder décrivant le positionnement technique, la rigueur méthodologique et le sens du détail.]",
-          "highlights": [
-            "[Axe fort placeholder 1]",
-            "[Axe fort placeholder 2]"
-          ],
-          "tags": ["[Mot-clé 1]", "[Mot-clé 2]", "[Mot-clé 3]"],
-          "showInPdf": true
-        },
-        {
-          "id": "profil-objectifs",
-          "title": "[Objectifs & perspectives]",
-          "subtitle": "[Cap professionnel placeholder]",
-          "badge": "[Horizon placeholder]",
-          "summary": "[Texte placeholder précisant les objectifs d'évolution et les domaines techniques visés.]",
-          "highlights": [
-            "[Point clé placeholder A]",
-            "[Point clé placeholder B]"
-          ],
-          "showInPdf": true
-        }
+  },
+  "en": {
+    "identity": {
+      "fullName": "Pierre EYSSERIC",
+      "headline": "[Professional headline placeholder]",
+      "availability": "[Availability placeholder]",
+      "location": "[City, France — placeholder]",
+      "email": "[contact@placeholder.example]",
+      "links": [
+        { "label": "LinkedIn", "href": "#contact-linkedin" },
+        { "label": "GitHub", "href": "#contact-github" }
       ]
     },
-    "experiences": {
-      "categoryId": "experiences",
-      "sectionKind": "experience",
-      "intro": "[Introduction placeholder des expériences professionnelles]",
-      "items": [
-        {
-          "id": "exp-poste-1",
-          "title": "[Poste 1 — Intitulé placeholder]",
-          "subtitle": "[Organisation A]",
-          "badge": "[Type de contrat]",
-          "period": "[MM/AAAA — MM/AAAA]",
-          "location": "[Ville]",
-          "summary": "[Description placeholder des responsabilités principales et de l’environnement technique.]",
-          "highlights": [
-            "[Mission réalisée placeholder 1]",
-            "[Mission réalisée placeholder 2]",
-            "[Impact mesurable placeholder 3]"
-          ],
-          "tags": ["[Techno A]", "[Techno B]", "[Méthode C]"],
-          "showInPdf": true
-        },
-        {
-          "id": "exp-poste-2",
-          "title": "[Poste 2 — Intitulé placeholder]",
-          "subtitle": "[Organisation B]",
-          "badge": "[Type de contrat]",
-          "period": "[MM/AAAA — MM/AAAA]",
-          "location": "[Ville]",
-          "summary": "[Description placeholder d’une seconde expérience structurée dans les données.]",
-          "highlights": [
-            "[Réalisation clé placeholder 1]",
-            "[Réalisation clé placeholder 2]"
-          ],
-          "tags": ["[Techno C]", "[Techno D]"],
-          "showInPdf": true
-        }
-      ]
-    },
-    "formations": {
-      "categoryId": "formations",
-      "sectionKind": "education",
-      "intro": "[Introduction placeholder du parcours de formation]",
-      "items": [
-        {
-          "id": "form-diplome-1",
-          "title": "[Formation 1 — Diplôme placeholder]",
-          "subtitle": "[Établissement placeholder]",
-          "badge": "[Niveau Bac+X]",
-          "period": "[AAAA — AAAA]",
-          "location": "[Ville]",
-          "summary": "[Résumé placeholder des enseignements fondamentaux et spécialisations.]",
-          "highlights": [
-            "[Module principal placeholder A]",
-            "[Projet tuteuré placeholder B]"
-          ],
-          "tags": ["[Matière 1]", "[Matière 2]"],
-          "showInPdf": true
-        },
-        {
-          "id": "form-diplome-2",
-          "title": "[Formation 2 — Poursuite d’études]",
-          "subtitle": "[Orientation placeholder]",
-          "badge": "[Objectif Bac+5]",
-          "period": "[À venir]",
-          "summary": "[Description placeholder du projet de spécialisation académique.]",
-          "tags": ["[Spécialité placeholder]"],
-          "showInPdf": true
-        }
-      ]
-    },
-    "projets": {
-      "categoryId": "projets",
-      "sectionKind": "project",
-      "intro": "[Introduction placeholder des projets techniques]",
-      "items": [
-        {
-          "id": "projet-a",
-          "title": "[Projet A — Nom placeholder]",
-          "subtitle": "[Catégorie technique A]",
-          "badge": "[Statut placeholder]",
-          "period": "[AAAA]",
-          "summary": "[Présentation placeholder du contexte, de l’architecture et des résultats obtenus.]",
-          "highlights": [
-            "[Livrable placeholder A1]",
-            "[Livrable placeholder A2]"
-          ],
-          "tags": ["[Stack 1]", "[Stack 2]"],
-          "links": [
-            { "label": "[Voir la fiche / dépôt]", "href": "#projet-a" }
-          ],
-          "showInPdf": true
-        },
-        {
-          "id": "projet-b",
-          "title": "[Projet B — Nom placeholder]",
-          "subtitle": "[Catégorie technique B]",
-          "badge": "[Statut placeholder]",
-          "period": "[AAAA]",
-          "summary": "[Présentation placeholder d’un deuxième projet technique ou laboratoire.]",
-          "tags": ["[Stack 3]", "[Stack 4]"],
-          "showInPdf": true
-        },
-        {
-          "id": "projet-c",
-          "title": "[Projet C — Nom placeholder]",
-          "subtitle": "[Catégorie technique C]",
-          "badge": "[Statut placeholder]",
-          "period": "[AAAA]",
-          "summary": "[Présentation placeholder d’un troisième projet démontrant le filtrage optionnel sur la version papier.]",
-          "showInPdf": false
-        }
-      ]
-    },
-    "competences": {
-      "categoryId": "competences",
-      "sectionKind": "skill",
-      "intro": "[Introduction placeholder des domaines de compétences]",
-      "items": [
-        {
-          "id": "comp-domaine-1",
-          "title": "[Domaine 1 — Intitulé placeholder]",
-          "subtitle": "[Pôle technique A]",
-          "summary": "[Synthèse placeholder des compétences opérationnelles du premier pôle.]",
-          "skills": [
-            { "name": "[Compétence A1]", "level": "[Maîtrise]" },
-            { "name": "[Compétence A2]", "level": "[Avancé]" },
-            { "name": "[Compétence A3]", "level": "[Intermédiaire]" },
-            { "name": "[Compétence A4]", "level": "[Pratique]" }
-          ],
-          "showInPdf": true
-        },
-        {
-          "id": "comp-domaine-2",
-          "title": "[Domaine 2 — Intitulé placeholder]",
-          "subtitle": "[Pôle technique B]",
-          "summary": "[Synthèse placeholder des compétences opérationnelles du second pôle.]",
-          "skills": [
-            { "name": "[Compétence B1]", "level": "[Avancé]" },
-            { "name": "[Compétence B2]", "level": "[Pratique]" },
-            { "name": "[Compétence B3]", "level": "[Intermédiaire]" }
-          ],
-          "showInPdf": true
-        },
-        {
-          "id": "comp-domaine-3",
-          "title": "[Domaine 3 — Intitulé placeholder]",
-          "subtitle": "[Pôle technique C]",
-          "summary": "[Synthèse placeholder des outils, méthodes et environnements maîtrisés.]",
-          "skills": [
-            { "name": "[Outil C1]", "level": "[Quotidien]" },
-            { "name": "[Outil C2]", "level": "[Pratique]" }
-          ],
-          "showInPdf": true
-        }
-      ]
-    },
-    "certifications": {
-      "categoryId": "certifications",
-      "sectionKind": "certification",
-      "intro": "[Introduction placeholder des certifications]",
-      "items": [
-        {
-          "id": "cert-1",
-          "title": "[Certification 1 — Libellé placeholder]",
-          "subtitle": "[Organisme émetteur A]",
-          "badge": "[Statut : Obtenue / En cours]",
-          "period": "[AAAA]",
-          "summary": "[Description placeholder du périmètre technique validé par la certification.]",
-          "tags": ["[Domaine certifié A]", "[Domaine certifié B]"],
-          "showInPdf": true
-        },
-        {
-          "id": "cert-2",
-          "title": "[Certification 2 — Libellé placeholder]",
-          "subtitle": "[Organisme émetteur B]",
-          "badge": "[Statut : Placeholder]",
-          "period": "[AAAA]",
-          "summary": "[Description placeholder d’une seconde certification ou accréditation.]",
-          "showInPdf": true
-        }
-      ]
-    },
-    "contact": {
-      "categoryId": "contact",
-      "sectionKind": "contact",
-      "intro": "[Introduction placeholder des moyens de contact]",
-      "items": [
-        {
-          "id": "contact-liens",
-          "title": "[Coordonnées & Liens]",
-          "subtitle": "[Canaux directs placeholder]",
-          "summary": "[Emplacement placeholder pour l’adresse e-mail professionnelle et les profils externes.]",
-          "links": [
-            { "label": "[E-mail placeholder]", "href": "#contact-email" },
-            {
-              "label": "[Profil LinkedIn placeholder]",
-              "href": "#contact-linkedin"
-            },
-            {
-              "label": "[Profil GitHub placeholder]",
-              "href": "#contact-github"
-            }
-          ],
-          "showInPdf": true
-        },
-        {
-          "id": "contact-cv-pdf",
-          "title": "[Document CV & Mentions]",
-          "subtitle": "[Format PDF · Informations légales]",
-          "summary": "[Téléchargez la version papier A4 du CV générée automatiquement à partir des données du site, et consultez les mentions légales.]",
-          "showInPdf": false
-        }
-      ]
+    "standStats": [
+      {
+        "id": "network-defense",
+        "label": "[Network Defense]",
+        "rank": "A",
+        "value": 0.94
+      },
+      {
+        "id": "soc-detection",
+        "label": "[SOC Detection]",
+        "rank": "B",
+        "value": 0.8
+      },
+      {
+        "id": "administration",
+        "label": "[Systems Admin]",
+        "rank": "A",
+        "value": 0.9
+      },
+      {
+        "id": "automation",
+        "label": "[Automation]",
+        "rank": "B",
+        "value": 0.76
+      },
+      {
+        "id": "analysis",
+        "label": "[Analysis]",
+        "rank": "A",
+        "value": 0.92
+      },
+      {
+        "id": "resilience",
+        "label": "[Resilience]",
+        "rank": "B",
+        "value": 0.82
+      }
+    ],
+    "sections": {
+      "profil": {
+        "categoryId": "profil",
+        "sectionKind": "profile",
+        "intro": "[Placeholder introduction for the Profile section]",
+        "items": [
+          {
+            "id": "profil-synthese",
+            "title": "[Profile summary]",
+            "subtitle": "[Professional title placeholder]",
+            "badge": "[Availability placeholder]",
+            "summary": "[Placeholder overview describing technical positioning, methodological rigor, and attention to detail.]",
+            "highlights": [
+              "[Placeholder core strength 1]",
+              "[Placeholder core strength 2]"
+            ],
+            "tags": ["[Keyword 1]", "[Keyword 2]", "[Keyword 3]"],
+            "showInPdf": true
+          },
+          {
+            "id": "profil-objectifs",
+            "title": "[Goals & outlook]",
+            "subtitle": "[Career direction placeholder]",
+            "badge": "[Horizon placeholder]",
+            "summary": "[Placeholder text outlining career objectives and target technical domains.]",
+            "highlights": [
+              "[Placeholder key point A]",
+              "[Placeholder key point B]"
+            ],
+            "showInPdf": true
+          }
+        ]
+      },
+      "experiences": {
+        "categoryId": "experiences",
+        "sectionKind": "experience",
+        "intro": "[Placeholder introduction for work experience]",
+        "items": [
+          {
+            "id": "exp-poste-1",
+            "title": "[Role 1 — Placeholder title]",
+            "subtitle": "[Organization A]",
+            "badge": "[Contract type]",
+            "period": "[MM/YYYY — MM/YYYY]",
+            "location": "[City]",
+            "summary": "[Placeholder description of primary responsibilities and technical environment.]",
+            "highlights": [
+              "[Placeholder mission completed 1]",
+              "[Placeholder mission completed 2]",
+              "[Placeholder measurable impact 3]"
+            ],
+            "tags": ["[Tech A]", "[Tech B]", "[Method C]"],
+            "showInPdf": true
+          },
+          {
+            "id": "exp-poste-2",
+            "title": "[Role 2 — Placeholder title]",
+            "subtitle": "[Organization B]",
+            "badge": "[Contract type]",
+            "period": "[MM/YYYY — MM/YYYY]",
+            "location": "[City]",
+            "summary": "[Placeholder description of a second structured experience entry.]",
+            "highlights": [
+              "[Placeholder key achievement 1]",
+              "[Placeholder key achievement 2]"
+            ],
+            "tags": ["[Tech C]", "[Tech D]"],
+            "showInPdf": true
+          }
+        ]
+      },
+      "formations": {
+        "categoryId": "formations",
+        "sectionKind": "education",
+        "intro": "[Placeholder introduction for education background]",
+        "items": [
+          {
+            "id": "form-diplome-1",
+            "title": "[Degree 1 — Placeholder diploma]",
+            "subtitle": "[Institution placeholder]",
+            "badge": "[Degree level]",
+            "period": "[YYYY — YYYY]",
+            "location": "[City]",
+            "summary": "[Placeholder summary of core coursework and specializations.]",
+            "highlights": [
+              "[Placeholder main module A]",
+              "[Placeholder capstone project B]"
+            ],
+            "tags": ["[Subject 1]", "[Subject 2]"],
+            "showInPdf": true
+          },
+          {
+            "id": "form-diplome-2",
+            "title": "[Degree 2 — Further studies]",
+            "subtitle": "[Track placeholder]",
+            "badge": "[Master's target]",
+            "period": "[Upcoming]",
+            "summary": "[Placeholder description of academic specialization plan.]",
+            "tags": ["[Specialty placeholder]"],
+            "showInPdf": true
+          }
+        ]
+      },
+      "projets": {
+        "categoryId": "projets",
+        "sectionKind": "project",
+        "intro": "[Placeholder introduction for technical projects]",
+        "items": [
+          {
+            "id": "projet-a",
+            "title": "[Project A — Placeholder name]",
+            "subtitle": "[Technical category A]",
+            "badge": "[Status placeholder]",
+            "period": "[YYYY]",
+            "summary": "[Placeholder overview of context, architecture, and outcomes.]",
+            "highlights": [
+              "[Placeholder deliverable A1]",
+              "[Placeholder deliverable A2]"
+            ],
+            "tags": ["[Stack 1]", "[Stack 2]"],
+            "links": [
+              { "label": "[View details / repository]", "href": "#projet-a" }
+            ],
+            "showInPdf": true
+          },
+          {
+            "id": "projet-b",
+            "title": "[Project B — Placeholder name]",
+            "subtitle": "[Technical category B]",
+            "badge": "[Status placeholder]",
+            "period": "[YYYY]",
+            "summary": "[Placeholder overview of a second technical project or lab.]",
+            "tags": ["[Stack 3]", "[Stack 4]"],
+            "showInPdf": true
+          },
+          {
+            "id": "projet-c",
+            "title": "[Project C — Placeholder name]",
+            "subtitle": "[Technical category C]",
+            "badge": "[Status placeholder]",
+            "period": "[YYYY]",
+            "summary": "[Placeholder overview of a third project demonstrating optional print filtering.]",
+            "showInPdf": false
+          }
+        ]
+      },
+      "competences": {
+        "categoryId": "competences",
+        "sectionKind": "skill",
+        "intro": "[Placeholder introduction for skill domains]",
+        "items": [
+          {
+            "id": "comp-domaine-1",
+            "title": "[Domain 1 — Placeholder title]",
+            "subtitle": "[Technical pillar A]",
+            "summary": "[Placeholder summary of operational skills in the first pillar.]",
+            "skills": [
+              { "name": "[Skill A1]", "level": "[Proficient]" },
+              { "name": "[Skill A2]", "level": "[Advanced]" },
+              { "name": "[Skill A3]", "level": "[Intermediate]" },
+              { "name": "[Skill A4]", "level": "[Hands-on]" }
+            ],
+            "showInPdf": true
+          },
+          {
+            "id": "comp-domaine-2",
+            "title": "[Domain 2 — Placeholder title]",
+            "subtitle": "[Technical pillar B]",
+            "summary": "[Placeholder summary of operational skills in the second pillar.]",
+            "skills": [
+              { "name": "[Skill B1]", "level": "[Advanced]" },
+              { "name": "[Skill B2]", "level": "[Hands-on]" },
+              { "name": "[Skill B3]", "level": "[Intermediate]" }
+            ],
+            "showInPdf": true
+          },
+          {
+            "id": "comp-domaine-3",
+            "title": "[Domain 3 — Placeholder title]",
+            "subtitle": "[Technical pillar C]",
+            "summary": "[Placeholder summary of mastered tools, workflows, and environments.]",
+            "skills": [
+              { "name": "[Tool C1]", "level": "[Daily]" },
+              { "name": "[Tool C2]", "level": "[Hands-on]" }
+            ],
+            "showInPdf": true
+          }
+        ]
+      },
+      "certifications": {
+        "categoryId": "certifications",
+        "sectionKind": "certification",
+        "intro": "[Placeholder introduction for certifications]",
+        "items": [
+          {
+            "id": "cert-1",
+            "title": "[Certification 1 — Placeholder label]",
+            "subtitle": "[Issuing body A]",
+            "badge": "[Status: Earned / In progress]",
+            "period": "[YYYY]",
+            "summary": "[Placeholder description of the technical scope validated by this certification.]",
+            "tags": ["[Certified domain A]", "[Certified domain B]"],
+            "showInPdf": true
+          },
+          {
+            "id": "cert-2",
+            "title": "[Certification 2 — Placeholder label]",
+            "subtitle": "[Issuing body B]",
+            "badge": "[Status: Placeholder]",
+            "period": "[YYYY]",
+            "summary": "[Placeholder description of a second certification or accreditation.]",
+            "showInPdf": true
+          }
+        ]
+      },
+      "contact": {
+        "categoryId": "contact",
+        "sectionKind": "contact",
+        "intro": "[Placeholder introduction for contact channels]",
+        "items": [
+          {
+            "id": "contact-liens",
+            "title": "[Contact & Links]",
+            "subtitle": "[Placeholder direct channels]",
+            "summary": "[Placeholder slot for professional email address and external profiles.]",
+            "links": [
+              { "label": "[Placeholder email]", "href": "#contact-email" },
+              {
+                "label": "[Placeholder LinkedIn profile]",
+                "href": "#contact-linkedin"
+              },
+              {
+                "label": "[Placeholder GitHub profile]",
+                "href": "#contact-github"
+              }
+            ],
+            "showInPdf": true
+          },
+          {
+            "id": "contact-cv-pdf",
+            "title": "[PDF Resume & Legal]",
+            "subtitle": "[PDF format · Legal notice]",
+            "summary": "[Download the A4 paper resume automatically generated from site data, and view the legal notice.]",
+            "showInPdf": false
+          }
+        ]
+      }
     }
   }
 }

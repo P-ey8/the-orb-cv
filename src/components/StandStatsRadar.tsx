@@ -1,9 +1,11 @@
 import gsap from 'gsap';
 import { useEffect, useRef } from 'react';
-import type { StandStatAxis, StandStatRank } from '../types/orb';
+import { UI_COPY } from '../data/i18n';
+import type { Locale, StandStatAxis, StandStatRank } from '../types/orb';
 
 export interface StandStatsRadarProps {
   axes: readonly StandStatAxis[];
+  locale?: Locale;
 }
 
 const RANKS: readonly StandStatRank[] = ['E', 'D', 'C', 'B', 'A'];
@@ -32,9 +34,10 @@ function buildPolygonPoints(values: readonly number[]): string {
  * Diagramme radar hexagonal animé inspiré des fiches « Stand Stats » (rangs E → A),
  * débloqué dans la section Compétences après résolution de l'énigme JoJo.
  */
-export function StandStatsRadar({ axes }: StandStatsRadarProps) {
+export function StandStatsRadar({ axes, locale = 'fr' }: StandStatsRadarProps) {
   const polygonRef = useRef<SVGPolygonElement | null>(null);
   const dotsRef = useRef<SVGGElement | null>(null);
+  const copy = UI_COPY[locale].standRadar;
 
   useEffect(() => {
     const polygon = polygonRef.current;
@@ -85,17 +88,17 @@ export function StandStatsRadar({ axes }: StandStatsRadarProps) {
   const statPoints = buildPolygonPoints(axes.map((axis) => axis.value));
 
   return (
-    <div className="stand-radar" aria-label="Diagramme Stand Stats">
+    <div className="stand-radar" aria-label={copy.ariaLabel}>
       <div className="stand-radar__header">
-        <span className="stand-radar__eyebrow">Stand Parameters</span>
-        <span className="stand-radar__badge">Rangs E → A</span>
+        <span className="stand-radar__eyebrow">{copy.eyebrow}</span>
+        <span className="stand-radar__badge">{copy.badge}</span>
       </div>
 
       <svg
         className="stand-radar__svg"
         viewBox="0 0 320 264"
         role="img"
-        aria-label="Diagramme hexagonal des paramètres de compétences de E à A"
+        aria-label={copy.ariaLabel}
       >
         {/* Cercles concentriques de rangs E à A */}
         {RANKS.map((rank, ringIndex) => {
