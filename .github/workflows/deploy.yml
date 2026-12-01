@@ -42,6 +42,14 @@ jobs:
           VITE_BASE_PATH: /${{ github.event.repository.name }}/
         run: npm run build
 
+      - name: Install Playwright Chromium for PDF generation
+        run: npx playwright install --with-deps chromium
+
+      - name: Generate A4 CV PDFs
+        env:
+          VITE_BASE_PATH: /${{ github.event.repository.name }}/
+        run: npm run generate:pdf
+
       - name: Setup GitHub Pages
         uses: actions/configure-pages@v5
 

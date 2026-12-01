@@ -1,5 +1,6 @@
 import { useCallback, useRef, useState } from 'react';
 import { OrbCanvas } from './components/OrbCanvas';
+import { PrintableCv } from './components/PrintableCv';
 import { PuzzleHud } from './components/PuzzleHud';
 import { RadialNavMenu } from './components/RadialNavMenu';
 import { WelcomeTutorial } from './components/WelcomeTutorial';
@@ -7,11 +8,23 @@ import { CV_DATA } from './data/cvData';
 import type { OrbStageController } from './scene/OrbStageController';
 import type {
   NavCategoryId,
+  PdfVariant,
   PuzzleProgressSnapshot,
   UniverseState,
   UnlockMode,
   UnlockedTheme,
 } from './types/orb';
+
+function resolvePrintMode(): PdfVariant | null {
+  if (typeof window === 'undefined') {
+    return null;
+  }
+  const params = new URLSearchParams(window.location.search);
+  if (params.get('print') !== 'cv') {
+    return null;
+  }
+  return params.get('variant') === 'jojo' ? 'jojo' : 'classic';
+}
 
 const ONBOARDING_STORAGE_KEY = 'the-orb-onboarding-seen';
 
@@ -46,6 +59,16 @@ const INITIAL_SNAPSHOT: PuzzleProgressSnapshot = {
 };
 
 export function App() {
+  const [printVariant] = useState<PdfVariant | null>(() => resolvePrintMode());
+
+  if (printVariant !== null) {
+    return <PrintableCv variant={printVariant} />;
+  }
+
+  return <InteractiveOrbApp />;
+}
+
+function InteractiveOrbApp() {
   const stageControllerRef = useRef<OrbStageController | null>(null);
   const [universe, setUniverse] = useState<UniverseState>('dark');
   const [isJojoUnlocked, setIsJojoUnlocked] = useState(false);

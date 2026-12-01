@@ -9,6 +9,7 @@
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
+    "generate:pdf": "node scripts/generate-pdf.mjs",
     "preview": "vite preview"
   },
   "dependencies": {
@@ -30,6 +31,7 @@
     "eslint-plugin-react-refresh": "^0.5.8",
     "globals": "^17.14.0",
     "oxlint": "^1.94.0",
+    "playwright": "^1.65.1",
     "prettier": "^3.10.1",
     "typescript": ">=5.8.0 <6.1.0",
     "typescript-eslint": "^8.74.0",

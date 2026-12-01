@@ -1,9 +1,10 @@
 import { useRef, useState } from 'react';
-import { STAND_STATS_DATA } from '../data/cvData';
+import { getPdfDownloadDescriptor, STAND_STATS_DATA } from '../data/cvData';
 import type {
   CvActionLink,
   CvSectionKind,
   CvSubcategoryEntry,
+  UnlockedTheme,
 } from '../types/orb';
 import { LegalNoticeModal } from './LegalNoticeModal';
 import { StandStatsRadar } from './StandStatsRadar';
@@ -12,6 +13,7 @@ export interface SectionTemplateProps {
   sectionKind: CvSectionKind;
   entry: CvSubcategoryEntry;
   isJojoUnlocked: boolean;
+  activeTheme: UnlockedTheme;
 }
 
 function TemplateHeader({ entry }: { entry: CvSubcategoryEntry }) {
@@ -140,7 +142,21 @@ export function SectionTemplate({
   sectionKind,
   entry,
   isJojoUnlocked,
+  activeTheme,
 }: SectionTemplateProps) {
+  const pdfDescriptor = getPdfDownloadDescriptor(
+    isJojoUnlocked && activeTheme === 'stand' ? 'jojo' : 'classic',
+  );
+
+  const pdfActionLink: CvActionLink = {
+    label:
+      pdfDescriptor.variant === 'jojo'
+        ? 'Télécharger le CV (PDF · Édition Stand)'
+        : 'Télécharger le CV (PDF)',
+    href: pdfDescriptor.href,
+    isDownload: true,
+  };
+
   switch (sectionKind) {
     case 'profile':
       return (
@@ -149,6 +165,7 @@ export function SectionTemplate({
           <p className="subcategory-panel__summary">{entry.summary}</p>
           <HighlightList title="Points clés" highlights={entry.highlights} />
           <TagList tags={entry.tags} />
+          <ActionLinkList links={[pdfActionLink]} />
         </div>
       );
 
@@ -226,7 +243,13 @@ export function SectionTemplate({
         <div className="tpl-layout tpl-layout--contact">
           <TemplateHeader entry={entry} />
           <p className="subcategory-panel__summary">{entry.summary}</p>
-          <ActionLinkList links={entry.links} />
+          <ActionLinkList
+            links={
+              entry.links && entry.links.length > 0
+                ? entry.links
+                : [pdfActionLink]
+            }
+          />
           <ContactLegalNotice />
         </div>
       );

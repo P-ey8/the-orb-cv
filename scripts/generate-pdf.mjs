@@ -1,0 +1,148 @@
+import { copyFile, mkdir, readFile, stat } from 'node:fs/promises';
+import http from 'node:http';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { chromium } from 'playwright';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+const ROOT_DIR = path.resolve(__dirname, '..');
+const DIST_DIR = path.join(ROOT_DIR, 'dist');
+const PUBLIC_DIR = path.join(ROOT_DIR, 'public');
+
+const MIME_TYPES = {
+  '.html': 'text/html; charset=utf-8',
+  '.js': 'application/javascript; charset=utf-8',
+  '.css': 'text/css; charset=utf-8',
+  '.svg': 'image/svg+xml',
+  '.png': 'image/png',
+  '.jpg': 'image/jpeg',
+  '.json': 'application/json; charset=utf-8',
+  '.woff2': 'font/woff2',
+  '.pdf': 'application/pdf',
+};
+
+const PDF_TARGETS = [
+  {
+    variant: 'classic',
+    filename: 'CV_Pierre_EYSSERIC.pdf',
+  },
+  {
+    variant: 'jojo',
+    filename: 'CV_Pierre_EYSSERIC_JOJO.pdf',
+  },
+];
+
+function normalizeBasePrefix(rawBase) {
+  if (!rawBase || rawBase === './' || rawBase === '/') {
+    return '/';
+  }
+  const withLeading = rawBase.startsWith('/') ? rawBase : `/${rawBase}`;
+  return withLeading.endsWith('/') ? withLeading : `${withLeading}/`;
+}
+
+function createStaticDistServer(distDir, basePrefix) {
+  return http.createServer(async (req, res) => {
+    try {
+      const requestUrl = new URL(req.url ?? '/', 'http://127.0.0.1');
+      let pathname = decodeURIComponent(requestUrl.pathname);
+
+      if (basePrefix !== '/' && pathname.startsWith(basePrefix)) {
+        pathname = pathname.slice(basePrefix.length - 1);
+      }
+
+      if (pathname === '/' || pathname === '') {
+        pathname = '/index.html';
+      }
+
+      const resolvedPath = path.resolve(distDir, `.${pathname}`);
+      if (!resolvedPath.startsWith(distDir)) {
+        res.writeHead(403);
+        res.end('Forbidden');
+        return;
+      }
+
+      const fileStat = await stat(resolvedPath);
+      if (!fileStat.isFile()) {
+        res.writeHead(404);
+        res.end('Not found');
+        return;
+      }
+
+      const ext = path.extname(resolvedPath).toLowerCase();
+      const contentType = MIME_TYPES[ext] ?? 'application/octet-stream';
+      const content = await readFile(resolvedPath);
+
+      res.writeHead(200, { 'Content-Type': contentType });
+      res.end(content);
+    } catch {
+      res.writeHead(404);
+      res.end('Not found');
+    }
+  });
+}
+
+async function generatePdfs() {
+  const shouldCopyPublic = process.argv.includes('--copy-public');
+  const basePrefix = normalizeBasePrefix(process.env.VITE_BASE_PATH);
+
+  const server = createStaticDistServer(DIST_DIR, basePrefix);
+  await new Promise((resolve) => {
+    server.listen(0, '127.0.0.1', resolve);
+  });
+
+  const address = server.address();
+  if (!address || typeof address === 'string') {
+    server.close();
+    throw new Error(
+      'Impossible de démarrer le serveur local pour la génération PDF.',
+    );
+  }
+
+  const origin = `http://127.0.0.1:${String(address.port)}`;
+  const browser = await chromium.launch({ headless: true });
+
+  try {
+    const context = await browser.newContext({
+      viewport: { width: 1240, height: 1754 },
+      deviceScaleFactor: 2,
+    });
+    const page = await context.newPage();
+
+    if (shouldCopyPublic) {
+      await mkdir(PUBLIC_DIR, { recursive: true });
+    }
+
+    for (const target of PDF_TARGETS) {
+      const targetUrl = `${origin}${basePrefix}?print=cv&variant=${target.variant}`;
+      await page.goto(targetUrl, { waitUntil: 'networkidle' });
+      await page.waitForSelector('.print-cv-page', { state: 'visible' });
+
+      const distPdfPath = path.join(DIST_DIR, target.filename);
+      await page.pdf({
+        path: distPdfPath,
+        format: 'A4',
+        printBackground: true,
+        preferCSSPageSize: true,
+      });
+
+      if (shouldCopyPublic) {
+        await copyFile(distPdfPath, path.join(PUBLIC_DIR, target.filename));
+      }
+
+      console.log(`✓ PDF généré : ${target.filename}`);
+    }
+
+    await context.close();
+  } finally {
+    await browser.close();
+    await new Promise((resolve) => {
+      server.close(resolve);
+    });
+  }
+}
+
+generatePdfs().catch((error) => {
+  console.error('Erreur lors de la génération des CV PDF :', error);
+  process.exitCode = 1;
+});

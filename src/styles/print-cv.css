@@ -1,0 +1,213 @@
+@page {
+  size: A4 portrait;
+  margin: 10mm;
+}
+
+html.is-print-cv,
+html.is-print-cv body,
+html.is-print-cv #root {
+  width: auto;
+  height: auto;
+  overflow: visible;
+  background-color: #ffffff;
+  color: #1c1b18;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.print-cv-shell {
+  min-height: 100vh;
+  background-color: #ffffff;
+  color: #1c1b18;
+  font-family:
+    'Inter',
+    -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    Roboto,
+    sans-serif;
+}
+
+.print-cv-page {
+  width: 190mm;
+  margin: 0 auto;
+  padding: 4mm 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5mm;
+}
+
+.print-cv-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8mm;
+  padding-bottom: 4mm;
+  border-bottom: 1.5px solid #c88d1e;
+}
+
+.print-cv-header__kicker {
+  margin: 0 0 1.5mm;
+  font-size: 7.5pt;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #a855f7;
+}
+
+.print-cv-header__name {
+  margin: 0;
+  font-size: 20pt;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: #1c1b18;
+}
+
+.print-cv-header__headline {
+  margin: 1.5mm 0 0;
+  font-size: 10.5pt;
+  font-weight: 500;
+  color: #5a4e36;
+}
+
+.print-cv-header__meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 1mm;
+  font-size: 8.5pt;
+  color: #4a463f;
+  text-align: right;
+}
+
+.print-cv-header__links {
+  font-weight: 500;
+  color: #8c600b;
+}
+
+.print-cv-columns {
+  display: grid;
+  grid-template-columns: 1.55fr 1fr;
+  gap: 7mm;
+  align-items: start;
+}
+
+.print-cv-col-main,
+.print-cv-col-side {
+  display: flex;
+  flex-direction: column;
+  gap: 4.5mm;
+}
+
+.print-cv-section {
+  break-inside: avoid;
+}
+
+.print-cv-section__title {
+  margin: 0 0 2.5mm;
+  padding-bottom: 1mm;
+  border-bottom: 1px solid rgba(28, 27, 24, 0.14);
+  font-size: 9.5pt;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #8c600b;
+}
+
+.print-cv-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 3mm;
+}
+
+.print-cv-entry h3,
+.print-cv-skill-group h3 {
+  margin: 0;
+  font-size: 9.5pt;
+  font-weight: 600;
+  color: #1c1b18;
+}
+
+.print-cv-entry__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 3mm;
+}
+
+.print-cv-entry__period {
+  font-size: 8pt;
+  font-weight: 500;
+  color: #6b6356;
+  white-space: nowrap;
+}
+
+.print-cv-entry__sub {
+  margin: 0.6mm 0 1mm;
+  font-size: 8.3pt;
+  font-weight: 500;
+  color: #6b6356;
+}
+
+.print-cv-entry__summary {
+  margin: 0.8mm 0 0;
+  font-size: 8.5pt;
+  line-height: 1.45;
+  color: #2f2c27;
+}
+
+.print-cv-list {
+  margin: 1.2mm 0 0;
+  padding-left: 4mm;
+  font-size: 8.3pt;
+  line-height: 1.4;
+  color: #2f2c27;
+}
+
+.print-cv-list li + li {
+  margin-top: 0.7mm;
+}
+
+.print-cv-tags {
+  margin: 1mm 0 0;
+  font-size: 7.8pt;
+  color: #7c5c19;
+}
+
+.print-cv-skill-list {
+  list-style: none;
+  margin: 1.2mm 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1mm;
+}
+
+.print-cv-skill-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 2mm;
+  font-size: 8.2pt;
+  color: #2f2c27;
+}
+
+.print-cv-skill-list em {
+  font-style: normal;
+  color: #6b6356;
+}
+
+/* Socle modulaire pour la variante JoJo (prêt pour un design sur-mesure ultérieur) */
+.print-cv-shell[data-pdf-variant='jojo'] .print-cv-header {
+  border-bottom-color: #a855f7;
+}
+
+.print-cv-shell[data-pdf-variant='jojo'] .print-cv-section__title {
+  color: #6b21a8;
+  border-bottom-color: rgba(168, 85, 247, 0.25);
+}
+
+.print-cv-radar-wrap .stand-radar {
+  margin-top: 0;
+  padding: 2.5mm;
+  border-color: rgba(168, 85, 247, 0.35);
+}

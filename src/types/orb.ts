@@ -84,6 +84,23 @@ export interface CvActionLink {
 }
 
 /**
+ * Variante visuelle du CV PDF généré au format A4.
+ */
+export type PdfVariant = 'classic' | 'jojo';
+
+/**
+ * Coordonnées d'en-tête utilisées pour le gabarit papier A4 du CV.
+ */
+export interface CvIdentityMetadata {
+  fullName: string;
+  headline: string;
+  availability: string;
+  location: string;
+  email: string;
+  links: readonly CvActionLink[];
+}
+
+/**
  * Entrée individuelle d'une sous-catégorie du CV (données structurées).
  */
 export interface CvSubcategoryEntry {
@@ -98,16 +115,27 @@ export interface CvSubcategoryEntry {
   tags?: readonly string[];
   skills?: readonly CvSkillItem[];
   links?: readonly CvActionLink[];
+  /** Permet d'exclure une entrée longue de la version papier A4 (true par défaut). */
+  showInPdf?: boolean;
 }
 
 /**
- * Collection complète associée à une catégorie principale dans `cvData.ts`.
+ * Collection complète associée à une catégorie principale dans `cvData.json`.
  */
 export interface CvSectionCollection {
   categoryId: NavCategoryId;
   sectionKind: CvSectionKind;
   intro: string;
   items: readonly CvSubcategoryEntry[];
+}
+
+/**
+ * Structure racine du fichier `src/data/cvData.json`.
+ */
+export interface CvDataDocument {
+  identity: CvIdentityMetadata;
+  standStats: readonly StandStatAxis[];
+  sections: Record<NavCategoryId, CvSectionCollection>;
 }
 
 /**

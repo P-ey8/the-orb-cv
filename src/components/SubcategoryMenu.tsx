@@ -253,6 +253,7 @@ export function SubcategoryMenu({
                   sectionKind={collection.sectionKind}
                   entry={selectedItem}
                   isJojoUnlocked={isJojoUnlocked}
+                  activeTheme={activeTheme}
                 />
               </article>
             ) : null}
