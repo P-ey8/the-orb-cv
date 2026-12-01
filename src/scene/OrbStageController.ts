@@ -23,7 +23,6 @@ import {
   DOUBLE_TAP_MAX_DISTANCE_PX,
   DRAG_CLICK_THRESHOLD_PX,
   LIGHT_BACKGROUND_HEX,
-  MAX_PIXEL_RATIO,
   ORB_AMBIENT_ROTATION_X,
   ORB_AMBIENT_ROTATION_Y,
   ORB_DRAG_SENSITIVITY,
@@ -45,6 +44,7 @@ import { createPuzzleBeams } from './createPuzzleBeams';
 import { createSatelliteOrbs } from './createSatelliteOrbs';
 import { createSceneLighting } from './createSceneLighting';
 import { createSolarAtmosphere } from './createSolarAtmosphere';
+import { detectScenePerformanceBudget } from './detectPerformanceTier';
 
 export interface OrbStageCallbacks {
   onSnapshotChange?: (snapshot: PuzzleProgressSnapshot) => void;
@@ -104,15 +104,20 @@ export function createOrbStage(
   camera.position.set(0, 0, initialMetrics.distance);
   camera.lookAt(0, 0, 0);
 
+  const perfBudget = detectScenePerformanceBudget();
+
   const renderer = new THREE.WebGLRenderer({
-    antialias: true,
+    antialias: perfBudget.antialias,
     alpha: false,
-    powerPreference: 'high-performance',
+    powerPreference:
+      perfBudget.tier === 'low' ? 'low-power' : 'high-performance',
   });
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.05;
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, MAX_PIXEL_RATIO));
+  renderer.setPixelRatio(
+    Math.min(window.devicePixelRatio, perfBudget.maxPixelRatio),
+  );
   renderer.setSize(width, height, false);
 
   const canvas = renderer.domElement;
@@ -121,8 +126,15 @@ export function createOrbStage(
   container.appendChild(canvas);
 
   const lighting = createSceneLighting();
-  const mainOrb = createMainOrb();
-  const electricAura = createElectricAura();
+  const mainOrb = createMainOrb({
+    widthSegments: perfBudget.orbWidthSegments,
+    heightSegments: perfBudget.orbHeightSegments,
+    coronaSegments: perfBudget.coronaSegments,
+  });
+  const electricAura = createElectricAura({
+    particleCount: perfBudget.electricParticleCount,
+    arcCount: perfBudget.electricArcCount,
+  });
   mainOrb.pivot.add(electricAura.group);
 
   const hoverLight = new THREE.PointLight(0xc084fc, 0, 8, 2);
@@ -130,9 +142,14 @@ export function createOrbStage(
   mainOrb.pivot.add(hoverLight);
 
   const puzzleBeams = createPuzzleBeams();
-  const darkAtmosphere = createDarkAtmosphere();
+  const darkAtmosphere = createDarkAtmosphere({
+    dustCount: perfBudget.darkDustCount,
+    enableMidMist: perfBudget.enableMidMist,
+  });
   darkAtmosphere.resize(camera);
-  const solarAtmosphere = createSolarAtmosphere();
+  const solarAtmosphere = createSolarAtmosphere({
+    particleCount: perfBudget.solarParticleCount,
+  });
 
   let isDisposed = false;
   let validatedCount = 0;
@@ -952,7 +969,7 @@ export function createOrbStage(
       }
     }
 
-    electricAura.update(deltaTime, elapsedTime);
+    electricAura.update(deltaTime, elapsedTime, reducedMotion);
     mainOrb.setHoverEnergy(electricAura.getEnergyLevel());
     mainOrb.update(elapsedTime, reducedMotion);
     darkAtmosphere.update(deltaTime, elapsedTime, reducedMotion);
@@ -992,7 +1009,9 @@ export function createOrbStage(
   const handleVisibilityChange = (): void => {
     if (document.hidden) {
       stopLoop();
+      transitionTimeline?.pause();
     } else {
+      transitionTimeline?.resume();
       startLoop();
     }
   };
@@ -1067,7 +1086,9 @@ export function createOrbStage(
       applyNavigationFocusLayout(true);
     }
 
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, MAX_PIXEL_RATIO));
+    renderer.setPixelRatio(
+      Math.min(window.devicePixelRatio, perfBudget.maxPixelRatio),
+    );
     renderer.setSize(nextWidth, nextHeight, false);
     render();
   };

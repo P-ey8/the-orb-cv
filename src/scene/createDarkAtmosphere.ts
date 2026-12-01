@@ -186,13 +186,23 @@ function fitPlaneToFrustum(
   mesh.scale.set(width, height, 1);
 }
 
+export interface DarkAtmosphereOptions {
+  dustCount?: number;
+  enableMidMist?: boolean;
+}
+
 /**
  * Crée l'arrière-plan atmosphérique sombre, brumeux et vivant (Phase 8.1) :
  * - plan de fond GLSL à dégradé radial abyssal et brume fBm organique,
  * - voile brumeux intermédiaire donnant une profondeur en parallaxe,
  * - nuage de fines poussières lumineuses réagissant subtilement à la souris.
  */
-export function createDarkAtmosphere(): DarkAtmosphereResources {
+export function createDarkAtmosphere(
+  options: DarkAtmosphereOptions = {},
+): DarkAtmosphereResources {
+  const dustCount = options.dustCount ?? DARK_DUST_COUNT;
+  const enableMidMist = options.enableMidMist ?? true;
+
   const group = new THREE.Group();
   group.name = 'DarkAtmosphere';
 
@@ -236,15 +246,16 @@ export function createDarkAtmosphere(): DarkAtmosphereResources {
   midMistMesh.name = 'DarkMidMist';
   midMistMesh.position.z = MID_MIST_Z;
   midMistMesh.renderOrder = -10;
+  midMistMesh.visible = enableMidMist;
 
   // --- Fines poussières lumineuses en profondeur ---
   const dustGroup = new THREE.Group();
   dustGroup.name = 'DarkDepthDust';
 
   const motes: DustMote[] = [];
-  const positions = new Float32Array(DARK_DUST_COUNT * 3);
+  const positions = new Float32Array(dustCount * 3);
 
-  for (let i = 0; i < DARK_DUST_COUNT; i += 1) {
+  for (let i = 0; i < dustCount; i += 1) {
     const mote: DustMote = {
       x: (Math.random() - 0.5) * 16,
       y: (Math.random() - 0.5) * 10,

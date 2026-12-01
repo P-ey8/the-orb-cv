@@ -66,12 +66,20 @@ function createSoftGlowTexture(
   return texture;
 }
 
+export interface SolarAtmosphereOptions {
+  particleCount?: number;
+}
+
 /**
  * Crée l'atmosphère de l'univers déverrouillé :
  * - Thème Solaire (`standMix = 0`) : halo solaire doux et poussières sable/or flottantes ;
  * - Thème Aura Stand (`standMix = 1`) : halo violet/magenta et micro-particules dorées & violettes.
  */
-export function createSolarAtmosphere(): SolarAtmosphereResources {
+export function createSolarAtmosphere(
+  options: SolarAtmosphereOptions = {},
+): SolarAtmosphereResources {
+  const particleCount = options.particleCount ?? SOLAR_PARTICLE_COUNT;
+
   const group = new THREE.Group();
   group.name = 'SolarAtmosphere';
   group.visible = false;
@@ -107,10 +115,10 @@ export function createSolarAtmosphere(): SolarAtmosphereResources {
 
   // --- 2. Particules flottantes (or / sable ou or impérial + violet Stand) ---
   const motes: SolarMote[] = [];
-  const positions = new Float32Array(SOLAR_PARTICLE_COUNT * 3);
-  const colors = new Float32Array(SOLAR_PARTICLE_COUNT * 3);
+  const positions = new Float32Array(particleCount * 3);
+  const colors = new Float32Array(particleCount * 3);
 
-  for (let i = 0; i < SOLAR_PARTICLE_COUNT; i += 1) {
+  for (let i = 0; i < particleCount; i += 1) {
     const mote: SolarMote = {
       x: (Math.random() - 0.5) * 9.5,
       y: (Math.random() - 0.5) * 6.5,

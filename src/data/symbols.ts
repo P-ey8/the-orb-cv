@@ -28,7 +28,7 @@ export const JOJO_SYMBOLS: readonly JojoSymbolDefinition[] = [
     id: 'red-aja',
     order: 2,
     orbitSlot: 7,
-    symbolName: "Pierre rouge d'Aja",
+    symbolName: 'Pierre rouge',
     partTitle: 'Battle Tendency',
     svgMarkup: redAjaSvg,
   },

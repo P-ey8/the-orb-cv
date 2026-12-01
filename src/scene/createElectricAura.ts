@@ -11,12 +11,21 @@ import {
   ORB_RADIUS,
 } from './constants';
 
+export interface ElectricAuraOptions {
+  particleCount?: number;
+  arcCount?: number;
+}
+
 export interface ElectricAuraResources {
   group: THREE.Group;
   setActive: (active: boolean) => void;
   setOvercharge: (multiplier: number) => void;
   getEnergyLevel: () => number;
-  update: (deltaTime: number, elapsedTime: number) => void;
+  update: (
+    deltaTime: number,
+    elapsedTime: number,
+    reducedMotion?: boolean,
+  ) => void;
   dispose: () => void;
 }
 
@@ -131,7 +140,12 @@ function resetArcSeed(seed: FractalArcSeed, helper: THREE.Vector3): void {
  * - micro-étincelles en dégradé rose (#F472B6) → mauve (#C084FC) → violet (#7C3AED)
  *   qui se dissipent autour de la surface en AdditiveBlending.
  */
-export function createElectricAura(): ElectricAuraResources {
+export function createElectricAura(
+  options: ElectricAuraOptions = {},
+): ElectricAuraResources {
+  const particleCount = options.particleCount ?? ELECTRIC_PARTICLE_COUNT;
+  const arcCount = options.arcCount ?? ELECTRIC_ARC_COUNT;
+
   const group = new THREE.Group();
   group.name = 'ElectricAura';
   group.visible = false;
@@ -148,10 +162,10 @@ export function createElectricAura(): ElectricAuraResources {
 
   // --- 1. Micro-étincelles rose / mauve / violet ---
   const sparks: ElectricSpark[] = [];
-  const sparkPositions = new Float32Array(ELECTRIC_PARTICLE_COUNT * 3);
-  const sparkColors = new Float32Array(ELECTRIC_PARTICLE_COUNT * 3);
+  const sparkPositions = new Float32Array(particleCount * 3);
+  const sparkColors = new Float32Array(particleCount * 3);
 
-  for (let i = 0; i < ELECTRIC_PARTICLE_COUNT; i += 1) {
+  for (let i = 0; i < particleCount; i += 1) {
     const spark: ElectricSpark = {
       radius: ORB_RADIUS + 0.08,
       baseRadius: ORB_RADIUS + 0.08,
@@ -166,7 +180,7 @@ export function createElectricAura(): ElectricAuraResources {
     resetSpark(spark, true);
     sparks.push(spark);
 
-    const t = i / ELECTRIC_PARTICLE_COUNT;
+    const t = i / particleCount;
     if (t < 0.35) {
       tempColor.copy(colorPink).lerp(colorMauve, t / 0.35);
     } else {
@@ -205,7 +219,7 @@ export function createElectricAura(): ElectricAuraResources {
 
   // --- 2. Arcs fractals dynamiques (Midpoint Displacement) ---
   const verticesPerArc = ELECTRIC_ARC_SEGMENTS * 2;
-  const totalVertices = ELECTRIC_ARC_COUNT * verticesPerArc;
+  const totalVertices = arcCount * verticesPerArc;
   const arcPositions = new Float32Array(totalVertices * 3);
   const arcColors = new Float32Array(totalVertices * 3);
 
@@ -240,7 +254,7 @@ export function createElectricAura(): ElectricAuraResources {
   const tangentVec = new THREE.Vector3();
 
   const arcSeeds: FractalArcSeed[] = [];
-  for (let i = 0; i < ELECTRIC_ARC_COUNT; i += 1) {
+  for (let i = 0; i < arcCount; i += 1) {
     const seed: FractalArcSeed = {
       startDir: new THREE.Vector3(0, 1, 0),
       endDir: new THREE.Vector3(1, 0, 0),
@@ -365,7 +379,11 @@ export function createElectricAura(): ElectricAuraResources {
     });
   };
 
-  const update = (deltaTime: number, elapsedTime: number): void => {
+  const update = (
+    deltaTime: number,
+    elapsedTime: number,
+    reducedMotion = false,
+  ): void => {
     const baseLevel = energy.value;
     if (baseLevel <= 0.005) {
       return;
@@ -373,6 +391,12 @@ export function createElectricAura(): ElectricAuraResources {
 
     const level = baseLevel * overcharge.value;
     group.visible = true;
+
+    if (reducedMotion) {
+      sparkMaterial.opacity = level * 0.45;
+      arcMaterial.opacity = 0;
+      return;
+    }
 
     // --- 1. Mise à jour des étincelles qui se dissipent ---
     for (let i = 0; i < sparks.length; i += 1) {

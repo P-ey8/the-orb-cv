@@ -1566,3 +1566,481 @@ body,
     left: 0.75rem;
   }
 }
+
+/* ==========================================================================
+   Phase 10 — Accessibilité, Navigation Clavier, Contrastes & Reduced Motion
+   ========================================================================== */
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: fixed;
+  top: 1rem;
+  left: 50%;
+  z-index: 40;
+  transform: translate(-50%, -220%);
+  appearance: none;
+  padding: 0.65rem 1.25rem;
+  border-radius: 999px;
+  border: 2px solid #f4d27a;
+  background-color: #12121a;
+  color: #faf7f0;
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+  transition: transform 0.18s ease;
+}
+
+.skip-link:focus-visible {
+  transform: translate(-50%, 0);
+  outline: 2px solid #ffffff;
+  outline-offset: 3px;
+}
+
+.orb-app[data-universe='light'][data-theme='solar'] .skip-link {
+  background-color: #1c1b18;
+  color: #fffcf5;
+  border-color: #c88d1e;
+}
+
+.orb-app[data-universe='light'][data-theme='stand'] .skip-link {
+  background-color: #0e1024;
+  color: #fde68a;
+  border-color: #fbbf24;
+}
+
+/* Renforcement du contraste de l'indication basse sur fond sombre (WCAG AA) */
+.puzzle-hud__caption {
+  color: rgba(240, 238, 248, 0.84);
+}
+
+/* Info-bulle clavier sur les sphères raccourcis (visible uniquement au focus-visible) */
+.solar-shortcut-btn__tooltip,
+.dark-shortcut-btn__tooltip {
+  position: absolute;
+  right: calc(100% + 0.75rem);
+  top: 50%;
+  transform: translateY(-50%) translateX(6px);
+  padding: 0.45rem 0.85rem;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease;
+}
+
+.solar-shortcut-btn__tooltip {
+  background-color: rgba(16, 16, 24, 0.92);
+  border: 1px solid rgba(253, 230, 138, 0.55);
+  color: #fef3c7;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+
+.dark-shortcut-btn__tooltip {
+  background-color: rgba(28, 27, 24, 0.92);
+  border: 1px solid rgba(200, 141, 30, 0.48);
+  color: #fffcf5;
+  box-shadow: 0 8px 24px rgba(28, 27, 24, 0.22);
+}
+
+.orb-app[data-theme='stand'] .dark-shortcut-btn__tooltip {
+  background-color: rgba(14, 16, 36, 0.94);
+  border-color: rgba(251, 191, 36, 0.55);
+  color: #fde68a;
+  box-shadow: 0 8px 24px rgba(4, 6, 18, 0.5);
+}
+
+.solar-shortcut-btn:focus-visible .solar-shortcut-btn__tooltip,
+.dark-shortcut-btn:focus-visible .dark-shortcut-btn__tooltip {
+  opacity: 1;
+  transform: translateY(-50%) translateX(0);
+}
+
+/* Anneaux de focus clavier à haut contraste */
+.solar-shortcut-btn:focus-visible,
+.dark-shortcut-btn:focus-visible,
+.radial-nav__item:focus-visible,
+.subcategory-tab:focus-visible,
+.tpl-arrow-btn:focus-visible,
+.tpl-link:focus-visible,
+.tpl-legal__toggle:focus-visible,
+.radial-preview-card__back:focus-visible,
+.radial-preview-card__body:focus-visible,
+.tbc-btn:focus-visible,
+.jojo-bar__toggle:focus-visible {
+  outline: 2px solid #b4780d;
+  outline-offset: 3px;
+}
+
+.orb-app[data-universe='dark'] .solar-shortcut-btn:focus-visible {
+  outline: 2px solid #fde68a;
+  outline-offset: 4px;
+}
+
+.orb-app[data-theme='stand'] .dark-shortcut-btn:focus-visible,
+.orb-app[data-theme='stand'] .radial-nav__item:focus-visible,
+.orb-app[data-theme='stand'] .subcategory-tab:focus-visible,
+.orb-app[data-theme='stand'] .tpl-arrow-btn:focus-visible,
+.orb-app[data-theme='stand'] .tpl-link:focus-visible,
+.orb-app[data-theme='stand'] .tpl-legal__toggle:focus-visible,
+.orb-app[data-theme='stand'] .radial-preview-card__back:focus-visible,
+.orb-app[data-theme='stand'] .radial-preview-card__body:focus-visible,
+.orb-app[data-theme='stand'] .tbc-btn:focus-visible,
+.orb-app[data-theme='stand'] .jojo-bar__toggle:focus-visible {
+  outline: 2px solid #fbbf24;
+  outline-offset: 3px;
+}
+
+.radial-preview-card:focus-visible {
+  outline: 2px solid #b4780d;
+  outline-offset: 4px;
+}
+
+.orb-app[data-theme='stand'] .radial-preview-card:focus-visible {
+  outline-color: #fbbf24;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orb-app,
+  .skip-link,
+  .radial-nav__item,
+  .radial-nav__dot,
+  .subcategory-tab,
+  .tpl-arrow-btn,
+  .tpl-link,
+  .radial-preview-card__back,
+  .tbc-btn,
+  .jojo-bar__toggle,
+  .solar-shortcut-btn,
+  .dark-shortcut-btn {
+    transition-duration: 0.01ms !important;
+  }
+
+  .solar-shortcut-btn__halo,
+  .dark-shortcut-btn__halo,
+  .menacing-glyph {
+    animation: none !important;
+  }
+}
+
+/* ==========================================================================
+   Accueil & Mini-tutoriel de bienvenue (écran sombre)
+   ========================================================================== */
+
+.welcome-tutorial {
+  position: fixed;
+  inset: 0;
+  z-index: 25;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  background-color: rgba(8, 8, 14, 0.54);
+  backdrop-filter: blur(8px);
+}
+
+.welcome-tutorial__card {
+  width: min(32rem, 100%);
+  padding: 1.65rem 1.85rem 1.5rem;
+  border-radius: 1.25rem;
+  background: linear-gradient(
+    180deg,
+    rgba(20, 20, 32, 0.92) 0%,
+    rgba(12, 12, 20, 0.94) 100%
+  );
+  border: 1px solid rgba(208, 186, 255, 0.24);
+  box-shadow:
+    0 24px 64px rgba(0, 0, 0, 0.58),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  color: #f3f1eb;
+}
+
+.welcome-tutorial__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.25rem;
+}
+
+.welcome-tutorial__dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.welcome-tutorial__dot {
+  width: 0.44rem;
+  height: 0.44rem;
+  border-radius: 1.5px;
+  transform: rotate(45deg);
+  background-color: rgba(243, 241, 235, 0.22);
+  transition:
+    background-color 0.22s ease,
+    transform 0.22s ease,
+    box-shadow 0.22s ease;
+}
+
+.welcome-tutorial__dot.is-done {
+  background-color: rgba(244, 210, 122, 0.65);
+}
+
+.welcome-tutorial__dot.is-active {
+  background-color: #f4d27a;
+  transform: rotate(45deg) scale(1.25);
+  box-shadow: 0 0 10px rgba(244, 210, 122, 0.65);
+}
+
+.welcome-tutorial__skip {
+  appearance: none;
+  padding: 0.3rem 0.72rem;
+  border-radius: 999px;
+  border: 1px solid rgba(243, 241, 235, 0.16);
+  background-color: transparent;
+  color: rgba(243, 241, 235, 0.72);
+  font-family: inherit;
+  font-size: 0.76rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  transition:
+    color 0.2s ease,
+    border-color 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.welcome-tutorial__skip:hover,
+.welcome-tutorial__skip:focus-visible {
+  color: #fffcf5;
+  border-color: rgba(244, 210, 122, 0.55);
+  background-color: rgba(244, 210, 122, 0.1);
+  outline: 2px solid #fde68a;
+  outline-offset: 2px;
+}
+
+.welcome-tutorial__content {
+  min-height: 8.6rem;
+}
+
+.welcome-tutorial__eyebrow {
+  margin: 0 0 0.5rem;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(244, 210, 122, 0.86);
+}
+
+.welcome-tutorial__title {
+  margin: 0 0 0.75rem;
+  font-size: clamp(1.18rem, 2.6vw, 1.42rem);
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  color: #faf8f3;
+}
+
+.welcome-tutorial__text {
+  margin: 0;
+  font-size: 0.93rem;
+  line-height: 1.62;
+  color: rgba(243, 241, 235, 0.8);
+}
+
+.welcome-tutorial__text strong {
+  color: #fef3c7;
+  font-weight: 500;
+}
+
+.welcome-tutorial__text kbd {
+  display: inline-block;
+  padding: 0.08rem 0.42rem;
+  border-radius: 0.32rem;
+  border: 1px solid rgba(244, 210, 122, 0.35);
+  background-color: rgba(255, 255, 255, 0.07);
+  color: #fde68a;
+  font-family: inherit;
+  font-size: 0.8rem;
+  line-height: 1.35;
+}
+
+.welcome-tutorial__actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 1.45rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid rgba(243, 241, 235, 0.1);
+}
+
+.welcome-tutorial__primary-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.welcome-tutorial__primary,
+.welcome-tutorial__secondary {
+  appearance: none;
+  padding: 0.55rem 1.05rem;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.welcome-tutorial__primary {
+  background: linear-gradient(180deg, #fae29c 0%, #e5b74e 100%);
+  border: 1px solid rgba(255, 244, 204, 0.7);
+  color: #181611;
+  box-shadow: 0 6px 20px rgba(244, 210, 122, 0.25);
+}
+
+.welcome-tutorial__primary:hover,
+.welcome-tutorial__primary:focus-visible {
+  background: linear-gradient(180deg, #fff0be 0%, #f0c45e 100%);
+  box-shadow: 0 8px 24px rgba(244, 210, 122, 0.42);
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
+
+.welcome-tutorial__secondary {
+  background-color: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(243, 241, 235, 0.2);
+  color: rgba(243, 241, 235, 0.88);
+}
+
+.welcome-tutorial__secondary:hover,
+.welcome-tutorial__secondary:focus-visible {
+  background-color: rgba(244, 210, 122, 0.14);
+  border-color: rgba(244, 210, 122, 0.55);
+  color: #fffcf5;
+  outline: 2px solid #fde68a;
+  outline-offset: 2px;
+}
+
+/* Mise en valeur de la sphère solaire pendant l'étape 2 du tutoriel */
+.solar-shortcut-btn.is-highlighted {
+  z-index: 30;
+  transform: scale(1.14);
+}
+
+.solar-shortcut-btn.is-highlighted .solar-shortcut-btn__halo {
+  box-shadow:
+    0 0 26px 8px rgba(253, 230, 138, 0.75),
+    0 0 48px 14px rgba(244, 210, 122, 0.45);
+}
+
+.solar-shortcut-btn.is-highlighted .solar-shortcut-btn__tooltip {
+  opacity: 1;
+  transform: translateY(-50%) translateX(0);
+}
+
+/* Bouton discret « ? » en bas à gauche pour relancer le guide */
+.tutorial-replay-btn {
+  pointer-events: auto;
+  position: absolute;
+  left: calc(1.5rem + env(safe-area-inset-left, 0px));
+  bottom: calc(1.5rem + env(safe-area-inset-bottom, 0px));
+  width: 2.35rem;
+  height: 2.35rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border-radius: 999px;
+  border: 1px solid rgba(243, 241, 235, 0.22);
+  background-color: rgba(16, 16, 24, 0.62);
+  backdrop-filter: blur(8px);
+  color: rgba(243, 241, 235, 0.78);
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    color 0.2s ease,
+    border-color 0.2s ease,
+    background-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.tutorial-replay-btn:hover,
+.tutorial-replay-btn:focus-visible {
+  color: #fef3c7;
+  border-color: rgba(253, 230, 138, 0.65);
+  background-color: rgba(24, 22, 36, 0.88);
+  transform: scale(1.06);
+  outline: 2px solid #fde68a;
+  outline-offset: 3px;
+}
+
+.tutorial-replay-btn__tooltip {
+  position: absolute;
+  left: calc(100% + 0.7rem);
+  top: 50%;
+  transform: translateY(-50%) translateX(-6px);
+  padding: 0.42rem 0.8rem;
+  border-radius: 999px;
+  background-color: rgba(16, 16, 24, 0.92);
+  border: 1px solid rgba(253, 230, 138, 0.48);
+  color: #fef3c7;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease;
+}
+
+.tutorial-replay-btn:hover .tutorial-replay-btn__tooltip,
+.tutorial-replay-btn:focus-visible .tutorial-replay-btn__tooltip {
+  opacity: 1;
+  transform: translateY(-50%) translateX(0);
+}
+
+@media (max-width: 640px) {
+  .welcome-tutorial__card {
+    padding: 1.35rem 1.3rem 1.25rem;
+  }
+
+  .welcome-tutorial__actions {
+    flex-wrap: wrap;
+  }
+
+  .tutorial-replay-btn {
+    left: calc(1rem + env(safe-area-inset-left, 0px));
+    bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+}

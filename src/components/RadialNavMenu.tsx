@@ -1,5 +1,11 @@
 import gsap from 'gsap';
-import { useEffect, useRef, type CSSProperties } from 'react';
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  type CSSProperties,
+  type KeyboardEvent as ReactKeyboardEvent,
+} from 'react';
 import { CV_DATA } from '../data/cvData';
 import { NAV_CATEGORIES } from '../data/navigation';
 import type { NavCategoryId, UnlockedTheme } from '../types/orb';
@@ -72,6 +78,18 @@ export function RadialNavMenu({
     };
   }, []);
 
+  const closeSectionAndRestoreFocus = useCallback(() => {
+    const activeIndex = NAV_CATEGORIES.findIndex(
+      (cat) => cat.id === activeCategoryId,
+    );
+    onSelectCategory(null);
+    if (activeIndex >= 0) {
+      window.requestAnimationFrame(() => {
+        itemRefs.current[activeIndex]?.focus();
+      });
+    }
+  }, [activeCategoryId, onSelectCategory]);
+
   useEffect(() => {
     if (!activeCategoryId) {
       return;
@@ -79,7 +97,7 @@ export function RadialNavMenu({
 
     const handleKeyDown = (event: KeyboardEvent): void => {
       if (event.key === 'Escape') {
-        onSelectCategory(null);
+        closeSectionAndRestoreFocus();
       }
     };
 
@@ -87,7 +105,32 @@ export function RadialNavMenu({
     return () => {
       window.removeEventListener('keydown', handleKeyDown);
     };
-  }, [activeCategoryId, onSelectCategory]);
+  }, [activeCategoryId, closeSectionAndRestoreFocus]);
+
+  const handleNavItemKeyDown = (
+    event: ReactKeyboardEvent<HTMLButtonElement>,
+    index: number,
+  ): void => {
+    const count = NAV_CATEGORIES.length;
+    let targetIndex: number | null = null;
+
+    if (event.key === 'ArrowDown' || event.key === 'ArrowRight') {
+      targetIndex = (index + 1) % count;
+    } else if (event.key === 'ArrowUp' || event.key === 'ArrowLeft') {
+      targetIndex = (index - 1 + count) % count;
+    } else if (event.key === 'Home') {
+      targetIndex = 0;
+    } else if (event.key === 'End') {
+      targetIndex = count - 1;
+    }
+
+    if (targetIndex !== null) {
+      event.preventDefault();
+      const targetBtn = itemRefs.current[targetIndex];
+      targetBtn?.focus();
+      targetBtn?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    }
+  };
 
   const activeCategory =
     NAV_CATEGORIES.find((cat) => cat.id === activeCategoryId) ?? null;
@@ -134,6 +177,7 @@ export function RadialNavMenu({
       ) : null}
 
       <nav
+        id="cv-main-nav"
         ref={navRef}
         className={`radial-nav${isDocked ? ' radial-nav--docked' : ''}`}
         aria-label="Navigation principale du CV"
@@ -156,6 +200,9 @@ export function RadialNavMenu({
               style={style}
               className={`radial-nav__item${isActive ? ' is-active' : ''}`}
               aria-current={isActive ? 'page' : undefined}
+              onKeyDown={(event) => {
+                handleNavItemKeyDown(event, index);
+              }}
               onClick={() => {
                 onSelectCategory(isActive ? null : category.id);
               }}
@@ -180,9 +227,7 @@ export function RadialNavMenu({
           isJojoUnlocked={isJojoUnlocked}
           activeTheme={activeTheme}
           onSelectSubcategory={onSelectSubcategory}
-          onCloseSection={() => {
-            onSelectCategory(null);
-          }}
+          onCloseSection={closeSectionAndRestoreFocus}
         />
       ) : null}
 
@@ -193,6 +238,9 @@ export function RadialNavMenu({
         title="Revenir à l'écran sombre"
         onClick={onReturnToDark}
       >
+        <span className="dark-shortcut-btn__tooltip" aria-hidden="true">
+          Revenir à l&apos;écran sombre
+        </span>
         <span className="dark-shortcut-btn__halo" aria-hidden="true" />
         <span className="dark-shortcut-btn__core" aria-hidden="true" />
       </button>

@@ -264,18 +264,28 @@ const CORONA_FRAGMENT_SHADER = /* glsl */ `
   }
 `;
 
+export interface MainOrbOptions {
+  widthSegments?: number;
+  heightSegments?: number;
+  coronaSegments?: number;
+}
+
 /**
  * Crée la sphère centrale énergétique en shader GLSL :
  * supporte 3 états continus (obsidienne sombre, astre solaire doux, et Aura Stand or/violet).
  */
-export function createMainOrb(): MainOrbResources {
+export function createMainOrb(options: MainOrbOptions = {}): MainOrbResources {
+  const widthSegments = options.widthSegments ?? ORB_WIDTH_SEGMENTS;
+  const heightSegments = options.heightSegments ?? ORB_HEIGHT_SEGMENTS;
+  const coronaSegments = options.coronaSegments ?? 48;
+
   const pivot = new THREE.Group();
   pivot.name = 'MainOrbPivot';
 
   const geometry = new THREE.SphereGeometry(
     ORB_RADIUS,
-    ORB_WIDTH_SEGMENTS,
-    ORB_HEIGHT_SEGMENTS,
+    widthSegments,
+    heightSegments,
   );
 
   const orbUniforms = {
@@ -295,7 +305,11 @@ export function createMainOrb(): MainOrbResources {
   const mesh = new THREE.Mesh(geometry, orbMaterial);
   mesh.name = 'MainOrb';
 
-  const coronaGeometry = new THREE.SphereGeometry(ORB_RADIUS * 1.18, 48, 48);
+  const coronaGeometry = new THREE.SphereGeometry(
+    ORB_RADIUS * 1.18,
+    coronaSegments,
+    coronaSegments,
+  );
   const coronaUniforms = {
     uTime: { value: 0 },
     uHoverEnergy: { value: 0 },

@@ -1,5 +1,9 @@
 import gsap from 'gsap';
-import { useEffect, useRef } from 'react';
+import {
+  useEffect,
+  useRef,
+  type KeyboardEvent as ReactKeyboardEvent,
+} from 'react';
 import type {
   CvSectionCollection,
   CvSubcategoryEntry,
@@ -32,6 +36,7 @@ export function SubcategoryMenu({
   onCloseSection,
 }: SubcategoryMenuProps) {
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
+  const bodyRef = useRef<HTMLDivElement | null>(null);
   const panelRef = useRef<HTMLElement | null>(null);
   const items = collection.items;
 
@@ -116,10 +121,70 @@ export function SubcategoryMenu({
   const nextItem =
     items.length > 1 ? items[(resolvedIndex + 1) % items.length] : undefined;
 
+  const panelId = `panel-${category.id}`;
+  const activeTabId = selectedItem
+    ? `tab-${category.id}-${selectedItem.id}`
+    : undefined;
+
+  const handleCardKeyDown = (event: ReactKeyboardEvent<HTMLElement>): void => {
+    const body = bodyRef.current;
+    if (!body) {
+      return;
+    }
+
+    if (event.key === 'ArrowDown') {
+      event.preventDefault();
+      body.scrollBy({ top: 72, behavior: 'smooth' });
+    } else if (event.key === 'ArrowUp') {
+      event.preventDefault();
+      body.scrollBy({ top: -72, behavior: 'smooth' });
+    } else if (event.key === 'PageDown') {
+      event.preventDefault();
+      body.scrollBy({ top: body.clientHeight * 0.85, behavior: 'smooth' });
+    } else if (event.key === 'PageUp') {
+      event.preventDefault();
+      body.scrollBy({ top: -body.clientHeight * 0.85, behavior: 'smooth' });
+    }
+  };
+
+  const handleTabKeyDown = (
+    event: ReactKeyboardEvent<HTMLButtonElement>,
+    index: number,
+  ): void => {
+    const count = items.length;
+    if (count <= 1) {
+      return;
+    }
+
+    let nextIndex: number | null = null;
+    if (event.key === 'ArrowRight') {
+      nextIndex = (index + 1) % count;
+    } else if (event.key === 'ArrowLeft') {
+      nextIndex = (index - 1 + count) % count;
+    } else if (event.key === 'Home') {
+      nextIndex = 0;
+    } else if (event.key === 'End') {
+      nextIndex = count - 1;
+    }
+
+    if (nextIndex !== null) {
+      const targetItem = items[nextIndex];
+      if (!targetItem) {
+        return;
+      }
+      event.preventDefault();
+      onSelectSubcategory(targetItem.id);
+      tabRefs.current[nextIndex]?.focus();
+    }
+  };
+
   return (
     <section
+      id="cv-section-content"
+      tabIndex={-1}
       className="radial-preview-card"
       aria-label={`Section ${category.label}`}
+      onKeyDown={handleCardKeyDown}
     >
       <header className="radial-preview-card__header">
         <div className="radial-preview-card__title-row">
@@ -134,7 +199,13 @@ export function SubcategoryMenu({
         <p className="radial-preview-card__intro">{collection.intro}</p>
       </header>
 
-      <div className="radial-preview-card__body">
+      <div
+        ref={bodyRef}
+        className="radial-preview-card__body"
+        tabIndex={0}
+        role="region"
+        aria-label={`Contenu défilable de la section ${category.label}`}
+      >
         {items.length > 0 ? (
           <>
             <div
@@ -147,13 +218,19 @@ export function SubcategoryMenu({
                 return (
                   <button
                     key={item.id}
+                    id={`tab-${category.id}-${item.id}`}
                     ref={(el) => {
                       tabRefs.current[index] = el;
                     }}
                     type="button"
                     role="tab"
+                    tabIndex={isSelected ? 0 : -1}
                     aria-selected={isSelected}
+                    aria-controls={panelId}
                     className={`subcategory-tab${isSelected ? ' is-selected' : ''}`}
+                    onKeyDown={(event) => {
+                      handleTabKeyDown(event, index);
+                    }}
                     onClick={() => {
                       onSelectSubcategory(item.id);
                     }}
@@ -166,9 +243,11 @@ export function SubcategoryMenu({
 
             {selectedItem ? (
               <article
+                id={panelId}
                 ref={panelRef}
                 className="subcategory-panel"
                 role="tabpanel"
+                aria-labelledby={activeTabId}
               >
                 <SectionTemplate
                   sectionKind={collection.sectionKind}
