@@ -1,10 +1,11 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { STAND_STATS_DATA } from '../data/cvData';
 import type {
   CvActionLink,
   CvSectionKind,
   CvSubcategoryEntry,
 } from '../types/orb';
+import { LegalNoticeModal } from './LegalNoticeModal';
 import { StandStatsRadar } from './StandStatsRadar';
 
 export interface SectionTemplateProps {
@@ -103,26 +104,30 @@ function ActionLinkList({ links }: { links?: readonly CvActionLink[] }) {
 
 function ContactLegalNotice() {
   const [open, setOpen] = useState(false);
+  const triggerRef = useRef<HTMLButtonElement | null>(null);
+
+  const handleClose = (): void => {
+    setOpen(false);
+    window.requestAnimationFrame(() => {
+      triggerRef.current?.focus();
+    });
+  };
 
   return (
     <div className="tpl-legal">
       <button
+        ref={triggerRef}
         type="button"
         className="tpl-legal__toggle"
+        aria-haspopup="dialog"
         aria-expanded={open}
         onClick={() => {
-          setOpen((prev) => !prev);
+          setOpen(true);
         }}
       >
-        {open ? 'Masquer les mentions légales' : 'Mentions légales (aperçu)'}
+        Consulter les mentions légales
       </button>
-      {open ? (
-        <p className="tpl-legal__body">
-          [Emplacement placeholder des mentions légales : éditeur du site
-          statique, hébergement GitHub Pages, absence de traceurs et politique
-          de confidentialité — finalisé en Phase 11.]
-        </p>
-      ) : null}
+      {open ? <LegalNoticeModal onClose={handleClose} /> : null}
     </div>
   );
 }
