@@ -185,15 +185,26 @@ html.is-print-cv #root {
 
 .print-cv-skill-list li {
   display: flex;
-  justify-content: space-between;
-  gap: 2mm;
+  flex-direction: column;
+  gap: 0.4mm;
   font-size: 8.2pt;
   color: #2f2c27;
+}
+
+.print-cv-skill-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 2mm;
 }
 
 .print-cv-skill-list em {
   font-style: normal;
   color: #6b6356;
+}
+
+.print-cv-skill-sources {
+  font-size: 6.9pt;
+  color: #7a7163;
 }
 
 /* Socle modulaire pour la variante JoJo (prêt pour un design sur-mesure ultérieur) */

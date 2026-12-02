@@ -231,6 +231,15 @@ export function SectionTemplate({
                 <div key={skill.name} className="tpl-skill-card">
                   <span className="tpl-skill-card__name">{skill.name}</span>
                   <span className="tpl-skill-card__level">{skill.level}</span>
+                  {skill.sources && skill.sources.length > 0 ? (
+                    <div className="tpl-skill-card__sources">
+                      {skill.sources.map((src) => (
+                        <span key={src} className="tpl-skill-card__source">
+                          {src}
+                        </span>
+                      ))}
+                    </div>
+                  ) : null}
                 </div>
               ))}
             </div>

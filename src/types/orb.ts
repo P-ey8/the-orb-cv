@@ -67,11 +67,12 @@ export type CvSectionKind =
   | 'contact';
 
 /**
- * Élément de compétence pour la grille dédiée.
+ * Élément de compétence pour la grille dédiée (avec provenance optionnelle).
  */
 export interface CvSkillItem {
   name: string;
   level: string;
+  sources?: readonly string[];
 }
 
 /**

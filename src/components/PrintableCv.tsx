@@ -197,8 +197,15 @@ export function PrintableCv({ variant, locale }: PrintableCvProps) {
                         <ul className="print-cv-skill-list">
                           {item.skills.map((skill) => (
                             <li key={skill.name}>
-                              <span>{skill.name}</span>
-                              <em>{skill.level}</em>
+                              <div className="print-cv-skill-row">
+                                <span>{skill.name}</span>
+                                <em>{skill.level}</em>
+                              </div>
+                              {skill.sources && skill.sources.length > 0 ? (
+                                <span className="print-cv-skill-sources">
+                                  {skill.sources.join(' · ')}
+                                </span>
+                              ) : null}
                             </li>
                           ))}
                         </ul>
