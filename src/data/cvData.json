@@ -561,14 +561,24 @@
           {
             "id": "comp-systemes",
             "title": "Systèmes, Cloud & Support IT",
-            "subtitle": "Environnements hybrides, virtualisation & gestion de parc",
-            "summary": "Administration quotidienne de systèmes Windows/Linux hybrides, virtualisation, déploiement de postes et support utilisateurs.",
+            "subtitle": "Environnements hybrides, postes de travail & virtualisation",
+            "summary": "Administration quotidienne de systèmes Windows/Linux hybrides, gestion complète du cycle de vie des postes de travail, virtualisation et support utilisateurs.",
             "skills": [
               {
                 "name": "Systèmes, Annuaires & M365 (Windows Server 2012–2025, Linux/Bash, Active Directory, GPO, WSUS, PAW, Microsoft 365 : Teams, SharePoint, OneDrive, Outlook, Loop)",
                 "level": "Opérationnel",
                 "sources": [
                   "OpenClassrooms",
+                  "BUT R&T",
+                  "Alternance CTI",
+                  "CDI Smef Azur"
+                ]
+              },
+              {
+                "name": "Postes de travail & Déploiement (installation/migration Windows 11, réinitialisation, intégration AD, configuration réseau/imprimantes/VPN nomade, BitLocker, FOG, télédistribution Pulse)",
+                "level": "Avancé",
+                "sources": [
+                  "Stage Mairie",
                   "BUT R&T",
                   "Alternance CTI",
                   "CDI Smef Azur"
@@ -584,10 +594,9 @@
                 ]
               },
               {
-                "name": "Déploiement, Parc (ITAM) & Support (MDT, FOG, Pulse, gestion de stocks/licences, ticketing Zammad & Clearquest, support N1/N2/N3)",
+                "name": "Parc (ITAM) & Support utilisateurs (gestion de stocks/licences, ticketing Zammad & Clearquest, habilitations Passeport/Aloha, support N1/N2/N3 sur site et télétravail)",
                 "level": "Avancé",
                 "sources": [
-                  "Stage Mairie",
                   "Alternance CTI",
                   "CDI Smef Azur"
                 ]
@@ -1385,17 +1394,27 @@
           {
             "id": "comp-systemes",
             "title": "Systems, Cloud & IT Support",
-            "subtitle": "Hybrid environments, virtualization & fleet management",
-            "summary": "Daily administration of hybrid Windows/Linux systems, virtualization, workstation deployment, and user support.",
+            "subtitle": "Hybrid environments, workstations & virtualization",
+            "summary": "Daily administration of hybrid Windows/Linux environments, end-to-end workstation lifecycle management, virtualization, and user support.",
             "skills": [
               {
-                "name": "Systems, Directories & M365 (Windows Server 2012–2025, Linux/Bash, Active Directory, GPO, WSUS, PAW, Microsoft 365: Teams, SharePoint, OneDrive, Outlook, Loop)",
+                "name": "OS, Directories & M365 (Windows Server 2012–2025, Linux/Bash, Active Directory, GPO, WSUS, PAW, Microsoft 365: Teams, SharePoint, OneDrive, Outlook, Loop)",
                 "level": "Operational",
                 "sources": [
                   "OpenClassrooms",
                   "BUT R&T",
                   "CTI Apprenticeship",
-                  "Smef Azur CDI"
+                  "Smef Azur"
+                ]
+              },
+              {
+                "name": "Workstations & Deployment (Windows 11 install/migration, OS reset, AD domain join, network/printer/remote VPN setup, BitLocker, FOG, Pulse software deployment)",
+                "level": "Advanced",
+                "sources": [
+                  "Town Hall Internship",
+                  "BUT R&T",
+                  "CTI Apprenticeship",
+                  "Smef Azur"
                 ]
               },
               {
@@ -1404,16 +1423,15 @@
                 "sources": [
                   "BUT R&T",
                   "CTI Apprenticeship",
-                  "Smef Azur CDI"
+                  "Smef Azur"
                 ]
               },
               {
-                "name": "Deployment, Fleet (ITAM) & Support (MDT, FOG, Pulse, inventory/license management, Zammad & ClearQuest ticketing, Tier 1–3 support)",
+                "name": "ITAM & User Support (inventory/licensing, Zammad & Clearquest ticketing, Passeport/Aloha access management, L1/L2/L3 on-site and remote support)",
                 "level": "Advanced",
                 "sources": [
-                  "Town Hall Internship",
                   "CTI Apprenticeship",
-                  "Smef Azur CDI"
+                  "Smef Azur"
                 ]
               }
             ],
