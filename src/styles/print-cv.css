@@ -1,6 +1,6 @@
 @page {
   size: A4 portrait;
-  margin: 10mm 0 12mm 0;
+  margin: 10mm 0 11mm 0;
 }
 
 @page :first {
@@ -27,7 +27,9 @@ html.is-print-cv #root {
       90deg,
       #f3efe8 0,
       #f3efe8 66mm,
-      #faf8f5 66mm,
+      #e6dfd3 66mm,
+      #e6dfd3 calc(66mm + 1px),
+      #faf8f5 calc(66mm + 1px),
       #faf8f5 100%
     );
   }
@@ -485,17 +487,17 @@ html.is-print-cv #root {
 .classic-sidebar {
   background-color: var(--classic-bg-sidebar);
   border-right: 1px solid var(--classic-border-subtle);
-  padding: 9mm 8mm 10mm 14mm;
+  padding: 8mm 8mm 8mm 14mm;
   display: flex;
   flex-direction: column;
-  gap: 7.5mm;
+  gap: 5.5mm;
 }
 
 .classic-main {
-  padding: 9mm 14mm 10mm 10mm;
+  padding: 8mm 14mm 8mm 10mm;
   display: flex;
   flex-direction: column;
-  gap: 7.5mm;
+  gap: 6.5mm;
 }
 
 .classic-section-title {
@@ -513,8 +515,8 @@ html.is-print-cv #root {
   display: flex;
   align-items: center;
   gap: 8px;
-  margin: 0 0 4.5mm;
-  padding-bottom: 2mm;
+  margin: 0 0 3.6mm;
+  padding-bottom: 1.8mm;
   border-bottom: 1px solid var(--classic-border-subtle);
   break-after: avoid;
 }
@@ -531,7 +533,7 @@ html.is-print-cv #root {
 
 /* Compétences (Sidebar) */
 .classic-skill-group {
-  margin-bottom: 4mm;
+  margin-bottom: 3.2mm;
   break-inside: avoid;
 }
 
@@ -540,27 +542,27 @@ html.is-print-cv #root {
 }
 
 .classic-skill-group-title {
-  font-size: 8.3pt;
+  font-size: 8.2pt;
   font-weight: 700;
   color: var(--classic-text-primary);
-  margin-bottom: 1.8mm;
+  margin-bottom: 1.4mm;
 }
 
 .classic-skill-tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 3.5px;
+  gap: 3px;
 }
 
 .classic-tag {
-  font-size: 7.1pt;
+  font-size: 7pt;
   font-weight: 500;
   background-color: var(--classic-bg-card);
   color: var(--classic-text-secondary);
   border: 1px solid var(--classic-border-subtle);
-  padding: 1.8px 6px;
+  padding: 1.5px 5.5px;
   border-radius: 5px;
-  line-height: 1.28;
+  line-height: 1.25;
 }
 
 .classic-tag--highlight {
@@ -576,8 +578,8 @@ html.is-print-cv #root {
   border: 1px solid var(--classic-border-subtle);
   border-left: 2.5px solid var(--classic-accent-solar);
   border-radius: 6px;
-  padding: 2.5mm 3.2mm;
-  margin-bottom: 2.8mm;
+  padding: 2mm 3mm;
+  margin-bottom: 2.2mm;
   break-inside: avoid;
 }
 

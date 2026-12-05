@@ -45,6 +45,29 @@ const PDF_TARGETS = [
   },
 ];
 
+function buildClassicHeaderTemplate() {
+  return `
+    <style>
+      #header, #footer { padding: 0 !important; margin: 0 !important; }
+    </style>
+    <div style="
+      width: 100%;
+      height: 10mm;
+      background: linear-gradient(
+        90deg,
+        #f3efe8 0,
+        #f3efe8 66mm,
+        #e6dfd3 66mm,
+        #e6dfd3 calc(66mm + 1px),
+        #faf8f5 calc(66mm + 1px),
+        #faf8f5 100%
+      );
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    "></div>
+  `;
+}
+
 function buildClassicFooterTemplate(lang) {
   const leftText =
     lang === 'en'
@@ -54,10 +77,14 @@ function buildClassicFooterTemplate(lang) {
     lang === 'en' ? 'Interactive portfolio:' : 'Portfolio interactif :';
 
   return `
+    <style>
+      #header, #footer { padding: 0 !important; margin: 0 !important; }
+    </style>
     <div style="
       width: 100%;
+      height: 11mm;
       box-sizing: border-box;
-      padding: 2.8mm 14mm 3.2mm 14mm;
+      padding: 0 14mm;
       border-top: 1px solid #e6dfd3;
       background-color: #f3efe8;
       display: flex;
@@ -172,7 +199,9 @@ async function generatePdfs() {
         printBackground: true,
         preferCSSPageSize: true,
         displayHeaderFooter: isClassic,
-        headerTemplate: '<div></div>',
+        headerTemplate: isClassic
+          ? buildClassicHeaderTemplate()
+          : '<div></div>',
         footerTemplate: isClassic
           ? buildClassicFooterTemplate(target.lang)
           : '',
