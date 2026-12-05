@@ -83,6 +83,52 @@ function buildClassicFooterTemplate(lang) {
   `;
 }
 
+function buildJojoFooterTemplate(lang) {
+  const leftText =
+    lang === 'en'
+      ? '★ Stand Edition unlocked from <strong style="color:#ffe08a;">THE ORB</strong> — Pierre EYSSERIC'
+      : '★ Édition Stand débloquée depuis <strong style="color:#ffe08a;">THE ORB</strong> — Pierre EYSSERIC';
+
+  return `
+    <style>
+      #header, #footer { padding: 0 !important; margin: 0 !important; }
+    </style>
+    <div style="
+      width: 100%;
+      height: 11mm;
+      box-sizing: border-box;
+      padding: 0 14mm;
+      border-top: 1px solid rgba(245, 184, 65, 0.45);
+      background: linear-gradient(90deg, #131029 0%, #1b153d 100%);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: 'Inter', 'Segoe UI', -apple-system, sans-serif;
+      font-size: 7.2pt;
+      color: #988fb3;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    ">
+      <span>${leftText}</span>
+      <span style="display: inline-flex; align-items: center; gap: 8px;">
+        <span><span class="pageNumber"></span> / <span class="totalPages"></span></span>
+        <span style="
+          display: inline-flex;
+          align-items: center;
+          background: linear-gradient(90deg, #f5b841, #e09f24);
+          color: #120e26;
+          font-family: Georgia, serif;
+          font-weight: 800;
+          font-size: 7.2pt;
+          letter-spacing: 0.06em;
+          padding: 2px 10px 2px 8px;
+          clip-path: polygon(0% 0%, 92% 0%, 100% 50%, 92% 100%, 0% 100%, 4% 50%);
+        ">TO BE CONTINUED ➔</span>
+      </span>
+    </div>
+  `;
+}
+
 function normalizeBasePrefix(rawBase) {
   if (!rawBase || rawBase === './' || rawBase === '/') {
     return '/';
@@ -179,11 +225,11 @@ async function generatePdfs() {
         format: 'A4',
         printBackground: true,
         preferCSSPageSize: true,
-        displayHeaderFooter: isClassic,
+        displayHeaderFooter: true,
         headerTemplate: '<div></div>',
         footerTemplate: isClassic
           ? buildClassicFooterTemplate(target.lang)
-          : '',
+          : buildJojoFooterTemplate(target.lang),
       });
 
       if (shouldCopyPublic) {

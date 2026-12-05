@@ -105,6 +105,8 @@ export interface UiCopy {
   };
   printCv: {
     standKicker: string;
+    standTypeBadge: string;
+    standArsenalHeading: string;
     titleSuffixClassic: string;
     titleSuffixStand: string;
     footerGenerated: string;
@@ -276,7 +278,9 @@ export const UI_COPY: Record<Locale, UiCopy> = {
       ],
     },
     printCv: {
-      standKicker: '★ Lignée Joestar · Édition Stand',
+      standKicker: 'Lignée Joestar · Édition Stand',
+      standTypeBadge: 'Cyber · Infra',
+      standArsenalHeading: 'Arsenal Technique',
       titleSuffixClassic: 'CV',
       titleSuffixStand: 'CV (Édition Stand)',
       footerGenerated: 'CV généré automatiquement depuis',
@@ -445,7 +449,9 @@ export const UI_COPY: Record<Locale, UiCopy> = {
       ],
     },
     printCv: {
-      standKicker: '★ Joestar Lineage · Stand Edition',
+      standKicker: 'Joestar Lineage · Stand Edition',
+      standTypeBadge: 'Cyber · Infra',
+      standArsenalHeading: 'Technical Arsenal',
       titleSuffixClassic: 'Resume',
       titleSuffixStand: 'Resume (Stand Edition)',
       footerGenerated: 'Resume automatically generated from',
