@@ -287,212 +287,247 @@ export function PrintableCvClassic({ locale }: PrintableCvClassicProps) {
           </section>
         ) : null}
 
-        {/* 3. CORPS ASYMÉTRIQUE 2 COLONNES (SIDEBAR SABLE + COLONNE PRINCIPALE) */}
-        <div className="classic-body">
-          {/* COLONNE GAUCHE : COMPÉTENCES, CERTIFICATIONS, INTÉRÊTS */}
-          <aside className="classic-sidebar">
-            {skillItems.length > 0 ? (
-              <section className="classic-sidebar-section">
-                <h2 className="classic-section-title">
-                  {copy.headings.skills}
-                </h2>
-                {skillItems.map((group) => {
-                  const tags = group.skills
-                    ? extractSkillTags(group.skills)
-                    : [];
-                  return (
-                    <div key={group.id} className="classic-skill-group">
-                      <div className="classic-skill-group-title">
-                        {group.title}
-                      </div>
-                      <div className="classic-skill-tags">
-                        {tags.map((tag) => (
-                          <span
-                            key={`${group.id}-${tag.label}`}
-                            className={`classic-tag${
-                              tag.highlight ? ' classic-tag--highlight' : ''
-                            }`}
-                          >
-                            {tag.label}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-                  );
-                })}
-              </section>
-            ) : null}
+        {/* 3. CORPS ASYMÉTRIQUE 2 COLONNES (thead répété sur pages 2+ pour marge haute stylisée + trait vertical continu) */}
+        <table className="classic-body-table">
+          <thead aria-hidden="true">
+            <tr className="classic-page-spacer-row">
+              <th className="classic-page-spacer-left" />
+              <th className="classic-page-spacer-right" />
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td colSpan={2} className="classic-body-cell">
+                <div className="classic-body">
+                  {/* COLONNE GAUCHE : COMPÉTENCES, CERTIFICATIONS, INTÉRÊTS */}
+                  <aside className="classic-sidebar">
+                    {skillItems.length > 0 ? (
+                      <section className="classic-sidebar-section">
+                        <h2 className="classic-section-title">
+                          {copy.headings.skills}
+                        </h2>
+                        {skillItems.map((group) => {
+                          const tags = group.skills
+                            ? extractSkillTags(group.skills)
+                            : [];
+                          return (
+                            <div key={group.id} className="classic-skill-group">
+                              <div className="classic-skill-group-title">
+                                {group.title}
+                              </div>
+                              <div className="classic-skill-tags">
+                                {tags.map((tag) => (
+                                  <span
+                                    key={`${group.id}-${tag.label}`}
+                                    className={`classic-tag${
+                                      tag.highlight
+                                        ? ' classic-tag--highlight'
+                                        : ''
+                                    }`}
+                                  >
+                                    {tag.label}
+                                  </span>
+                                ))}
+                              </div>
+                            </div>
+                          );
+                        })}
+                      </section>
+                    ) : null}
 
-            {certItems.length > 0 ? (
-              <section className="classic-sidebar-section">
-                <h2 className="classic-section-title">
-                  {copy.headings.certifications}
-                </h2>
-                {certItems.map((cert) => (
-                  <div key={cert.id} className="classic-cert-item">
-                    <div className="classic-cert-header">
-                      <span className="classic-cert-title">{cert.title}</span>
-                      {cert.period ? (
-                        <span className="classic-cert-year">{cert.period}</span>
-                      ) : null}
-                    </div>
-                    <div className="classic-cert-sub">
-                      {cert.badge ? `${cert.badge} · ` : ''}
-                      {cert.summary}
-                    </div>
-                  </div>
-                ))}
-              </section>
-            ) : null}
-
-            {interestItem &&
-            interestItem.highlights &&
-            interestItem.highlights.length > 0 ? (
-              <section className="classic-sidebar-section">
-                <h2 className="classic-section-title">
-                  {copy.headings.interests}
-                </h2>
-                <ul className="classic-interest-list">
-                  {interestItem.highlights.map((entry) => {
-                    const { lead, rest } = splitColonLead(entry);
-                    return (
-                      <li key={entry}>
-                        {lead ? <strong>{lead} </strong> : null}
-                        {rest}
-                      </li>
-                    );
-                  })}
-                </ul>
-              </section>
-            ) : null}
-          </aside>
-
-          {/* COLONNE DROITE : EXPÉRIENCES, FORMATIONS, PROJETS */}
-          <div className="classic-main">
-            {experienceItems.length > 0 ? (
-              <section>
-                <h2 className="classic-section-title">
-                  {copy.headings.experiences}
-                </h2>
-                <div className="classic-timeline">
-                  {experienceItems.map((exp, index) => (
-                    <article
-                      key={exp.id}
-                      className={`classic-timeline-item${
-                        index === 0 ? ' is-current' : ''
-                      }`}
-                    >
-                      <div className="classic-item-header">
-                        <div>
-                          <div className="classic-item-title">{exp.title}</div>
-                          <div className="classic-item-subtitle">
-                            {[exp.subtitle, exp.badge, exp.location]
-                              .filter(Boolean)
-                              .join(' · ')}
+                    {certItems.length > 0 ? (
+                      <section className="classic-sidebar-section">
+                        <h2 className="classic-section-title">
+                          {copy.headings.certifications}
+                        </h2>
+                        {certItems.map((cert) => (
+                          <div key={cert.id} className="classic-cert-item">
+                            <div className="classic-cert-header">
+                              <span className="classic-cert-title">
+                                {cert.title}
+                              </span>
+                              {cert.period ? (
+                                <span className="classic-cert-year">
+                                  {cert.period}
+                                </span>
+                              ) : null}
+                            </div>
+                            <div className="classic-cert-sub">
+                              {cert.badge ? `${cert.badge} · ` : ''}
+                              {cert.summary}
+                            </div>
                           </div>
-                        </div>
-                        {exp.period ? (
-                          <span className="classic-item-period">
-                            {exp.period}
-                          </span>
-                        ) : null}
-                      </div>
+                        ))}
+                      </section>
+                    ) : null}
 
-                      {exp.highlights && exp.highlights.length > 0 ? (
-                        <ul className="classic-item-bullets">
-                          {exp.highlights.map((bullet) => {
-                            const { lead, rest } = splitColonLead(bullet);
+                    {interestItem &&
+                    interestItem.highlights &&
+                    interestItem.highlights.length > 0 ? (
+                      <section className="classic-sidebar-section">
+                        <h2 className="classic-section-title">
+                          {copy.headings.interests}
+                        </h2>
+                        <ul className="classic-interest-list">
+                          {interestItem.highlights.map((entry) => {
+                            const { lead, rest } = splitColonLead(entry);
                             return (
-                              <li key={bullet}>
+                              <li key={entry}>
                                 {lead ? <strong>{lead} </strong> : null}
                                 {rest}
                               </li>
                             );
                           })}
                         </ul>
-                      ) : (
-                        <p className="classic-item-summary">{exp.summary}</p>
-                      )}
-                    </article>
-                  ))}
-                </div>
-              </section>
-            ) : null}
+                      </section>
+                    ) : null}
+                  </aside>
 
-            {educationItems.length > 0 ? (
-              <section>
-                <h2 className="classic-section-title">
-                  {copy.headings.education}
-                </h2>
-                <div className="classic-timeline">
-                  {educationItems.map((edu, index) => (
-                    <article
-                      key={edu.id}
-                      className={`classic-timeline-item${
-                        index === 0 ? ' is-current' : ''
-                      }`}
-                    >
-                      <div className="classic-item-header">
-                        <div>
-                          <div className="classic-item-title">{edu.title}</div>
-                          <div className="classic-item-subtitle">
-                            {[edu.subtitle, edu.badge, edu.location]
-                              .filter(Boolean)
-                              .join(' · ')}
-                          </div>
-                        </div>
-                        {edu.period ? (
-                          <span className="classic-item-period">
-                            {edu.period}
-                          </span>
-                        ) : null}
-                      </div>
-                      <p className="classic-item-summary">{edu.summary}</p>
-                    </article>
-                  ))}
-                </div>
-              </section>
-            ) : null}
+                  {/* COLONNE DROITE : EXPÉRIENCES, FORMATIONS, PROJETS */}
+                  <div className="classic-main">
+                    {experienceItems.length > 0 ? (
+                      <section>
+                        <h2 className="classic-section-title">
+                          {copy.headings.experiences}
+                        </h2>
+                        <div className="classic-timeline">
+                          {experienceItems.map((exp, index) => (
+                            <article
+                              key={exp.id}
+                              className={`classic-timeline-item${
+                                index === 0 ? ' is-current' : ''
+                              }`}
+                            >
+                              <div className="classic-item-header">
+                                <div>
+                                  <div className="classic-item-title">
+                                    {exp.title}
+                                  </div>
+                                  <div className="classic-item-subtitle">
+                                    {[exp.subtitle, exp.badge, exp.location]
+                                      .filter(Boolean)
+                                      .join(' · ')}
+                                  </div>
+                                </div>
+                                {exp.period ? (
+                                  <span className="classic-item-period">
+                                    {exp.period}
+                                  </span>
+                                ) : null}
+                              </div>
 
-            {projectItems.length > 0 ? (
-              <section>
-                <h2 className="classic-section-title">
-                  {copy.headings.projects}
-                </h2>
-                <div className="classic-projects-grid">
-                  {projectItems.map((project) => (
-                    <article key={project.id} className="classic-project-card">
-                      <div>
-                        <div className="classic-project-top">
-                          <h3 className="classic-project-title">
-                            {project.title}
-                          </h3>
-                          {project.period ? (
-                            <span className="classic-project-badge">
-                              {project.period}
-                            </span>
-                          ) : null}
-                        </div>
-                        <p className="classic-project-desc">
-                          {project.summary}
-                        </p>
-                      </div>
-                      {project.tags && project.tags.length > 0 ? (
-                        <div className="classic-project-tags">
-                          {project.tags.map((tag) => (
-                            <span key={tag} className="classic-project-tag">
-                              {tag}
-                            </span>
+                              {exp.highlights && exp.highlights.length > 0 ? (
+                                <ul className="classic-item-bullets">
+                                  {exp.highlights.map((bullet) => {
+                                    const { lead, rest } =
+                                      splitColonLead(bullet);
+                                    return (
+                                      <li key={bullet}>
+                                        {lead ? <strong>{lead} </strong> : null}
+                                        {rest}
+                                      </li>
+                                    );
+                                  })}
+                                </ul>
+                              ) : (
+                                <p className="classic-item-summary">
+                                  {exp.summary}
+                                </p>
+                              )}
+                            </article>
                           ))}
                         </div>
-                      ) : null}
-                    </article>
-                  ))}
+                      </section>
+                    ) : null}
+
+                    {educationItems.length > 0 ? (
+                      <section>
+                        <h2 className="classic-section-title">
+                          {copy.headings.education}
+                        </h2>
+                        <div className="classic-timeline">
+                          {educationItems.map((edu, index) => (
+                            <article
+                              key={edu.id}
+                              className={`classic-timeline-item${
+                                index === 0 ? ' is-current' : ''
+                              }`}
+                            >
+                              <div className="classic-item-header">
+                                <div>
+                                  <div className="classic-item-title">
+                                    {edu.title}
+                                  </div>
+                                  <div className="classic-item-subtitle">
+                                    {[edu.subtitle, edu.badge, edu.location]
+                                      .filter(Boolean)
+                                      .join(' · ')}
+                                  </div>
+                                </div>
+                                {edu.period ? (
+                                  <span className="classic-item-period">
+                                    {edu.period}
+                                  </span>
+                                ) : null}
+                              </div>
+                              <p className="classic-item-summary">
+                                {edu.summary}
+                              </p>
+                            </article>
+                          ))}
+                        </div>
+                      </section>
+                    ) : null}
+
+                    {projectItems.length > 0 ? (
+                      <section>
+                        <h2 className="classic-section-title">
+                          {copy.headings.projects}
+                        </h2>
+                        <div className="classic-projects-grid">
+                          {projectItems.map((project) => (
+                            <article
+                              key={project.id}
+                              className="classic-project-card"
+                            >
+                              <div>
+                                <div className="classic-project-top">
+                                  <h3 className="classic-project-title">
+                                    {project.title}
+                                  </h3>
+                                  {project.period ? (
+                                    <span className="classic-project-badge">
+                                      {project.period}
+                                    </span>
+                                  ) : null}
+                                </div>
+                                <p className="classic-project-desc">
+                                  {project.summary}
+                                </p>
+                              </div>
+                              {project.tags && project.tags.length > 0 ? (
+                                <div className="classic-project-tags">
+                                  {project.tags.map((tag) => (
+                                    <span
+                                      key={tag}
+                                      className="classic-project-tag"
+                                    >
+                                      {tag}
+                                    </span>
+                                  ))}
+                                </div>
+                              ) : null}
+                            </article>
+                          ))}
+                        </div>
+                      </section>
+                    ) : null}
+                  </div>
                 </div>
-              </section>
-            ) : null}
-          </div>
-        </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
 
         {/* 4. PIED DE PAGE DISCRET */}
         <footer className="classic-footer">

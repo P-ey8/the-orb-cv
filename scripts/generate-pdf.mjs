@@ -45,29 +45,6 @@ const PDF_TARGETS = [
   },
 ];
 
-function buildClassicHeaderTemplate() {
-  return `
-    <style>
-      #header, #footer { padding: 0 !important; margin: 0 !important; }
-    </style>
-    <div style="
-      width: 100%;
-      height: 10mm;
-      background: linear-gradient(
-        90deg,
-        #f3efe8 0,
-        #f3efe8 66mm,
-        #e6dfd3 66mm,
-        #e6dfd3 calc(66mm + 1px),
-        #faf8f5 calc(66mm + 1px),
-        #faf8f5 100%
-      );
-      -webkit-print-color-adjust: exact;
-      print-color-adjust: exact;
-    "></div>
-  `;
-}
-
 function buildClassicFooterTemplate(lang) {
   const leftText =
     lang === 'en'
@@ -199,9 +176,7 @@ async function generatePdfs() {
         printBackground: true,
         preferCSSPageSize: true,
         displayHeaderFooter: isClassic,
-        headerTemplate: isClassic
-          ? buildClassicHeaderTemplate()
-          : '<div></div>',
+        headerTemplate: '<div></div>',
         footerTemplate: isClassic
           ? buildClassicFooterTemplate(target.lang)
           : '',

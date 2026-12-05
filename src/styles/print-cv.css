@@ -1,10 +1,6 @@
 @page {
   size: A4 portrait;
-  margin: 10mm 0 11mm 0;
-}
-
-@page :first {
-  margin-top: 0;
+  margin: 0 0 11mm 0;
 }
 
 html.is-print-cv,
@@ -477,6 +473,38 @@ html.is-print-cv #root {
   line-height: 1.48;
 }
 
+/* Table d'enveloppe pour répéter la marge haute bicolore + trait vertical sur les pages 2+ */
+.classic-body-table {
+  width: 210mm;
+  border-collapse: collapse;
+  table-layout: fixed;
+  flex: 1;
+}
+
+.classic-page-spacer-row {
+  height: 8mm;
+}
+
+.classic-page-spacer-left {
+  width: 66mm;
+  height: 8mm;
+  padding: 0;
+  background-color: var(--classic-bg-sidebar);
+  border-right: 1px solid var(--classic-border-subtle);
+  box-sizing: border-box;
+}
+
+.classic-page-spacer-right {
+  height: 8mm;
+  padding: 0;
+  background-color: var(--classic-bg-page);
+}
+
+.classic-body-cell {
+  padding: 0;
+  vertical-align: top;
+}
+
 /* Grille asymétrique 2 colonnes */
 .classic-body {
   display: grid;
@@ -487,14 +515,14 @@ html.is-print-cv #root {
 .classic-sidebar {
   background-color: var(--classic-bg-sidebar);
   border-right: 1px solid var(--classic-border-subtle);
-  padding: 8mm 8mm 8mm 14mm;
+  padding: 0 8mm 8mm 14mm;
   display: flex;
   flex-direction: column;
   gap: 5.5mm;
 }
 
 .classic-main {
-  padding: 8mm 14mm 8mm 10mm;
+  padding: 0 14mm 8mm 10mm;
   display: flex;
   flex-direction: column;
   gap: 6.5mm;
