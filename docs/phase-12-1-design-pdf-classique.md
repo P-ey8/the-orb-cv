@@ -15,7 +15,9 @@ Habiller la variante papier **Classique** du CV PDF (`CV_Pierre_EYSSERIC_FR.pdf`
     - **Colonne principale** : Expériences et Formations en timeline verticale (`.classic-timeline`, pastille pleine `.is-current`, puces `›` avec mise en gras automatique avant `:`), Projets en grille 2 colonnes (`.classic-projects-grid`) ;
   - pied de page bilingue avec lien cliquable vers `p-ey8.github.io/the-orb-cv`.
 - [src/components/PrintableCv.tsx](file:///c:/dev/CV/src/components/PrintableCv.tsx) : délégation de `variant === 'classic'` vers `<PrintableCvClassic locale={locale} />`.
-- [src/styles/print-cv.css](file:///c:/dev/CV/src/styles/print-cv.css) : règles scopées `.print-cv-shell[data-pdf-variant='classic']`, `@page { size: A4 portrait; margin: 0; }`, typographie 100 % locale sans Google Fonts externe (conformité CSP & RGPD), et protections `break-inside: avoid` pour une pagination propre.
+- [src/styles/print-cv.css](file:///c:/dev/CV/src/styles/print-cv.css) : règles scopées `.print-cv-shell[data-pdf-variant='classic']`, `@page { size: A4 portrait; margin: 10mm 0 12mm 0; }` avec `@page :first { margin-top: 0; }` (en-tête plein cadre en page 1 et marges propres sur pages 2+), fond bicolore continu `66mm / 1fr`, typographie 100 % locale sans Google Fonts externe (conformité CSP & RGPD), disposition verticale titre + date sur les cartes Projets, et protections `break-inside: avoid`.
+- [scripts/generate-pdf.mjs](file:///c:/dev/CV/scripts/generate-pdf.mjs) : injection du pied de page natif Playwright (`displayHeaderFooter: true`, `footerTemplate` bilingue FR/EN avec numérotation `pageNumber / totalPages`) tout en bas de **chaque page** du PDF classique.
+- [src/components/PrintableCvClassic.tsx](file:///c:/dev/CV/src/components/PrintableCvClassic.tsx) : parseur équilibré de parenthèses, normalisation & capitalisation systématique des tags de compétences, et alternance régulière 1 tag sur 2 en couleur solaire.
 - [src/data/i18n.ts](file:///c:/dev/CV/src/data/i18n.ts) : ajout des libellés bilingues du pied de page et de la section _Centres d'intérêt_ / _Interests_.
 
 ## 3. Choix techniques

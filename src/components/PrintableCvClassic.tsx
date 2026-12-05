@@ -36,50 +36,97 @@ function splitColonLead(text: string): { lead: string | null; rest: string } {
   };
 }
 
+function capitalizeFirst(value: string): string {
+  if (value.length === 0) {
+    return value;
+  }
+  const first = value.charAt(0);
+  const upper = first.toLocaleUpperCase('fr-FR');
+  return `${upper}${value.slice(1)}`;
+}
+
+function normalizeSkillTag(rawPart: string): string {
+  const cleaned = rawPart
+    .replace(/^notions\s+/i, '')
+    .replace(/\s+en mode agentique.*$/i, ' · IA agentique')
+    .replace(/\s+in agentic mode.*$/i, ' · Agentic AI')
+    .replace(/\s+sur site et télétravail$/i, '')
+    .replace(/\s+on-site and remote$/i, '')
+    .replace(/^configuration\s+/i, '')
+    .replace(/^déploiement\s+~?\d+\s+/i, 'Déploiement ')
+    .replace(/^~?\d+\s+iPhone\s+rollout$/i, 'iOS Rollout')
+    .replace(/^installation\/migration\s+/i, 'Migration ')
+    .replace(/^Microsoft 365\s*:\s*/i, 'M365 ')
+    .replace(/[()]/g, '')
+    .trim();
+
+  return capitalizeFirst(cleaned);
+}
+
 /**
- * Extrait des tags compacts lisibles dans la colonne latérale à partir des
- * entrées structurées de `cvData.json` (sans coder aucun texte en dur).
+ * Extrait la dernière parenthèse équilibrée d'un libellé de compétence
+ * (évite les coupures erronées quand le titre contient déjà une parenthèse comme « (ITAM) »).
+ */
+function extractTrailingParenthetical(raw: string): string | null {
+  const trimmed = raw.trim();
+  if (!trimmed.endsWith(')')) {
+    return null;
+  }
+
+  let depth = 0;
+  for (let i = trimmed.length - 1; i >= 0; i -= 1) {
+    const ch = trimmed[i];
+    if (ch === ')') {
+      depth += 1;
+    } else if (ch === '(') {
+      depth -= 1;
+      if (depth === 0) {
+        return trimmed.slice(i + 1, trimmed.length - 1);
+      }
+    }
+  }
+  return null;
+}
+
+/**
+ * Extrait des tags courts, uniformes et capitalisés pour la colonne latérale,
+ * avec une alternance régulière 1 tag sur 2 en couleur solaire.
  */
 function extractSkillTags(skills: readonly CvSkillItem[]): ExtractedSkillTag[] {
-  const tags: ExtractedSkillTag[] = [];
+  const labels: string[] = [];
   const seen = new Set<string>();
 
   for (const skill of skills) {
-    const isHighlight =
-      skill.level.toLowerCase().startsWith('avanc') ||
-      skill.level.toLowerCase().startsWith('advanc');
     const raw = skill.name.trim();
-    const openIdx = raw.indexOf('(');
-    const closeIdx = raw.lastIndexOf(')');
+    const inner = extractTrailingParenthetical(raw);
 
-    if (openIdx > 0 && closeIdx > openIdx) {
-      const inner = raw.slice(openIdx + 1, closeIdx);
+    if (inner !== null) {
       const parts = inner
         .split(/[,;]/)
-        .map((part) => part.trim())
+        .map((part) => normalizeSkillTag(part))
         .filter((part) => part.length > 0);
 
-      for (const part of parts) {
-        const cleaned = part.replace(/^notions\s+/i, '').trim();
-        const key = cleaned.toLowerCase();
-        if (cleaned.length > 0 && !seen.has(key)) {
+      for (const label of parts) {
+        const key = label.toLowerCase();
+        if (!seen.has(key)) {
           seen.add(key);
-          tags.push({
-            label: cleaned,
-            highlight: isHighlight && tags.length < 2,
-          });
+          labels.push(label);
         }
       }
     } else {
-      const key = raw.toLowerCase();
-      if (raw.length > 0 && !seen.has(key)) {
+      const label = normalizeSkillTag(raw);
+      const key = label.toLowerCase();
+      if (label.length > 0 && !seen.has(key)) {
         seen.add(key);
-        tags.push({ label: raw, highlight: isHighlight });
+        labels.push(label);
       }
     }
   }
 
-  return tags;
+  return labels.map((label, index) => ({
+    label,
+    highlight: index % 2 === 0,
+  }));
 }
 
 function formatLinkDisplay(href: string, fallback: string): string {

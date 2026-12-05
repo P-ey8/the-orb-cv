@@ -45,6 +45,40 @@ const PDF_TARGETS = [
   },
 ];
 
+function buildClassicFooterTemplate(lang) {
+  const leftText =
+    lang === 'en'
+      ? 'Resume automatically generated from <strong>THE ORB</strong> — Pierre EYSSERIC'
+      : 'CV généré automatiquement depuis <strong>THE ORB</strong> — Pierre EYSSERIC';
+  const portfolioLabel =
+    lang === 'en' ? 'Interactive portfolio:' : 'Portfolio interactif :';
+
+  return `
+    <div style="
+      width: 100%;
+      box-sizing: border-box;
+      padding: 2.8mm 14mm 3.2mm 14mm;
+      border-top: 1px solid #e6dfd3;
+      background-color: #f3efe8;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: 'Inter', 'Segoe UI', -apple-system, sans-serif;
+      font-size: 7.2pt;
+      color: #787267;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    ">
+      <span>${leftText}</span>
+      <span>
+        ${portfolioLabel} <strong style="color:#4a463f;">p-ey8.github.io/the-orb-cv</strong>
+        &nbsp;·&nbsp;
+        <span class="pageNumber"></span> / <span class="totalPages"></span>
+      </span>
+    </div>
+  `;
+}
+
 function normalizeBasePrefix(rawBase) {
   if (!rawBase || rawBase === './' || rawBase === '/') {
     return '/';
@@ -131,11 +165,17 @@ async function generatePdfs() {
       await page.waitForSelector('.print-cv-page', { state: 'visible' });
 
       const distPdfPath = path.join(DIST_DIR, target.filename);
+      const isClassic = target.variant === 'classic';
       await page.pdf({
         path: distPdfPath,
         format: 'A4',
         printBackground: true,
         preferCSSPageSize: true,
+        displayHeaderFooter: isClassic,
+        headerTemplate: '<div></div>',
+        footerTemplate: isClassic
+          ? buildClassicFooterTemplate(target.lang)
+          : '',
       });
 
       if (shouldCopyPublic) {
