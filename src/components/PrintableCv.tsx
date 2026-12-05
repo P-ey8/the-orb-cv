@@ -3,6 +3,7 @@ import { getCvDocument } from '../data/cvData';
 import { UI_COPY } from '../data/i18n';
 import type { CvSubcategoryEntry, Locale, PdfVariant } from '../types/orb';
 import '../styles/print-cv.css';
+import { PrintableCvClassic } from './PrintableCvClassic';
 import { StandStatsRadar } from './StandStatsRadar';
 
 export interface PrintableCvProps {
@@ -27,6 +28,7 @@ export function PrintableCv({ variant, locale }: PrintableCvProps) {
   useEffect(() => {
     document.documentElement.lang = locale;
     document.documentElement.classList.add('is-print-cv');
+    document.documentElement.dataset.printVariant = variant;
     document.title =
       variant === 'jojo'
         ? `${doc.identity.fullName} — ${copy.titleSuffixStand}`
@@ -34,8 +36,13 @@ export function PrintableCv({ variant, locale }: PrintableCvProps) {
 
     return () => {
       document.documentElement.classList.remove('is-print-cv');
+      delete document.documentElement.dataset.printVariant;
     };
   }, [variant, locale, doc.identity.fullName, copy]);
+
+  if (variant === 'classic') {
+    return <PrintableCvClassic locale={locale} />;
+  }
 
   const profileItems = filterForPdf(doc.sections.profil.items);
   const experienceItems = filterForPdf(doc.sections.experiences.items);
@@ -49,9 +56,7 @@ export function PrintableCv({ variant, locale }: PrintableCvProps) {
       <article className="print-cv-page">
         <header className="print-cv-header">
           <div className="print-cv-header__main">
-            {variant === 'jojo' ? (
-              <p className="print-cv-header__kicker">{copy.standKicker}</p>
-            ) : null}
+            <p className="print-cv-header__kicker">{copy.standKicker}</p>
             <h1 className="print-cv-header__name">{doc.identity.fullName}</h1>
             <p className="print-cv-header__headline">{doc.identity.headline}</p>
           </div>
@@ -238,11 +243,9 @@ export function PrintableCv({ variant, locale }: PrintableCvProps) {
               </section>
             ) : null}
 
-            {variant === 'jojo' ? (
-              <section className="print-cv-section print-cv-radar-wrap">
-                <StandStatsRadar axes={doc.standStats} locale={locale} />
-              </section>
-            ) : null}
+            <section className="print-cv-section print-cv-radar-wrap">
+              <StandStatsRadar axes={doc.standStats} locale={locale} />
+            </section>
           </aside>
         </div>
       </article>

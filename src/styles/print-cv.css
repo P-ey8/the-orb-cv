@@ -1,6 +1,6 @@
 @page {
   size: A4 portrait;
-  margin: 10mm;
+  margin: 0;
 }
 
 html.is-print-cv,
@@ -9,10 +9,18 @@ html.is-print-cv #root {
   width: auto;
   height: auto;
   overflow: visible;
-  background-color: #ffffff;
-  color: #1c1b18;
+  background-color: #e5e0d8;
+  color: #1b1b1b;
   -webkit-print-color-adjust: exact;
   print-color-adjust: exact;
+}
+
+@media print {
+  html.is-print-cv,
+  html.is-print-cv body,
+  html.is-print-cv #root {
+    background-color: #faf8f5;
+  }
 }
 
 .print-cv-shell {
@@ -221,4 +229,593 @@ html.is-print-cv #root {
   margin-top: 0;
   padding: 2.5mm;
   border-color: rgba(168, 85, 247, 0.35);
+}
+
+/* ==========================================================================
+   Phase 12.1 — Variante Classique (Thème Solaire / Sable — THE ORB)
+   ========================================================================== */
+
+.print-cv-shell[data-pdf-variant='classic'] {
+  --classic-bg-page: #faf8f5;
+  --classic-bg-sidebar: #f3efe8;
+  --classic-bg-card: #ffffff;
+  --classic-bg-badge: #fdf6e7;
+  --classic-border-subtle: #e6dfd3;
+  --classic-border-accent: #e8c574;
+
+  --classic-text-primary: #1b1b1b;
+  --classic-text-secondary: #4a463f;
+  --classic-text-muted: #787267;
+
+  --classic-accent-solar: #d4941a;
+  --classic-accent-solar-light: #f2b84b;
+  --classic-accent-glow: rgba(242, 184, 75, 0.18);
+
+  min-height: 100vh;
+  background-color: #e5e0d8;
+  color: var(--classic-text-primary);
+  font-family:
+    'Inter',
+    'Segoe UI',
+    -apple-system,
+    BlinkMacSystemFont,
+    sans-serif;
+  line-height: 1.45;
+  font-size: 9.2pt;
+  padding: 12mm 0;
+}
+
+.print-cv-shell[data-pdf-variant='classic'] .classic-a4-sheet {
+  width: 210mm;
+  min-height: 297mm;
+  margin: 0 auto;
+  padding: 0;
+  gap: 0;
+  background-color: var(--classic-bg-page);
+  box-shadow: 0 20px 50px rgba(27, 27, 27, 0.12);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+@media print {
+  .print-cv-shell[data-pdf-variant='classic'] {
+    background: none;
+    padding: 0;
+  }
+
+  .print-cv-shell[data-pdf-variant='classic'] .classic-a4-sheet {
+    margin: 0;
+    box-shadow: none;
+    width: 210mm;
+    min-height: 297mm;
+    overflow: visible;
+  }
+}
+
+/* En-tête architectural & signature THE ORB */
+.classic-header {
+  background: linear-gradient(135deg, #faf8f5 0%, #f2ece1 100%);
+  border-bottom: 1.5px solid var(--classic-border-subtle);
+  padding: 15mm 16mm 10mm 16mm;
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12mm;
+  overflow: hidden;
+}
+
+.classic-orb-halo {
+  position: absolute;
+  top: -28mm;
+  right: -18mm;
+  width: 85mm;
+  height: 85mm;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(242, 184, 75, 0.24) 0%,
+    rgba(242, 184, 75, 0.06) 50%,
+    transparent 72%
+  );
+  pointer-events: none;
+}
+
+.classic-orb-ring {
+  position: absolute;
+  top: 10mm;
+  right: 16mm;
+  width: 22mm;
+  height: 22mm;
+  border-radius: 50%;
+  border: 1px solid rgba(212, 148, 26, 0.28);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.classic-orb-core {
+  width: 11mm;
+  height: 11mm;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #ffe29a, #e2a329);
+  box-shadow: 0 0 16px rgba(242, 184, 75, 0.55);
+}
+
+.classic-header-identity {
+  flex: 1;
+  z-index: 1;
+  padding-right: 24mm;
+}
+
+.classic-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background-color: var(--classic-bg-badge);
+  border: 1px solid var(--classic-border-accent);
+  color: #8f610c;
+  font-size: 7.8pt;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 999px;
+  margin-bottom: 6px;
+  letter-spacing: 0.02em;
+}
+
+.classic-status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--classic-accent-solar);
+  box-shadow: 0 0 6px var(--classic-accent-solar);
+}
+
+.classic-name {
+  font-family:
+    'Plus Jakarta Sans',
+    'Segoe UI',
+    -apple-system,
+    BlinkMacSystemFont,
+    sans-serif;
+  font-size: 22pt;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--classic-text-primary);
+  line-height: 1.1;
+  margin: 0 0 4px;
+}
+
+.classic-headline {
+  font-family:
+    'Plus Jakarta Sans',
+    'Segoe UI',
+    -apple-system,
+    BlinkMacSystemFont,
+    sans-serif;
+  font-size: 11pt;
+  font-weight: 600;
+  color: var(--classic-accent-solar);
+  margin-bottom: 8px;
+}
+
+.classic-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  font-size: 8.1pt;
+  color: var(--classic-text-secondary);
+}
+
+.classic-meta-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.classic-meta-item a {
+  color: var(--classic-text-primary);
+  text-decoration: none;
+  font-weight: 500;
+  border-bottom: 1px solid var(--classic-border-accent);
+}
+
+.classic-meta-icon {
+  width: 12px;
+  height: 12px;
+  color: var(--classic-accent-solar);
+  flex-shrink: 0;
+}
+
+/* Bandeau Profil */
+.classic-profile-banner {
+  padding: 7.5mm 16mm;
+  background-color: var(--classic-bg-card);
+  border-bottom: 1px solid var(--classic-border-subtle);
+  display: flex;
+  gap: 8mm;
+  align-items: center;
+}
+
+.classic-profile-bar {
+  width: 3px;
+  align-self: stretch;
+  background: linear-gradient(
+    180deg,
+    var(--classic-accent-solar-light),
+    var(--classic-accent-solar)
+  );
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+
+.classic-profile-text {
+  margin: 0;
+  font-size: 8.6pt;
+  color: var(--classic-text-secondary);
+  line-height: 1.48;
+}
+
+/* Grille asymétrique 2 colonnes */
+.classic-body {
+  display: grid;
+  grid-template-columns: 66mm 1fr;
+  flex: 1;
+}
+
+.classic-sidebar {
+  background-color: var(--classic-bg-sidebar);
+  border-right: 1px solid var(--classic-border-subtle);
+  padding: 9mm 8mm 10mm 14mm;
+  display: flex;
+  flex-direction: column;
+  gap: 7.5mm;
+}
+
+.classic-main {
+  padding: 9mm 14mm 10mm 10mm;
+  display: flex;
+  flex-direction: column;
+  gap: 7.5mm;
+}
+
+.classic-section-title {
+  font-family:
+    'Plus Jakarta Sans',
+    'Segoe UI',
+    -apple-system,
+    BlinkMacSystemFont,
+    sans-serif;
+  font-size: 9.2pt;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--classic-text-primary);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 4.5mm;
+  padding-bottom: 2mm;
+  border-bottom: 1px solid var(--classic-border-subtle);
+  break-after: avoid;
+}
+
+.classic-section-title::before {
+  content: '';
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--classic-accent-solar);
+  box-shadow: 0 0 0 3px var(--classic-accent-glow);
+}
+
+/* Compétences (Sidebar) */
+.classic-skill-group {
+  margin-bottom: 4mm;
+  break-inside: avoid;
+}
+
+.classic-skill-group:last-child {
+  margin-bottom: 0;
+}
+
+.classic-skill-group-title {
+  font-size: 8.3pt;
+  font-weight: 700;
+  color: var(--classic-text-primary);
+  margin-bottom: 1.8mm;
+}
+
+.classic-skill-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3.5px;
+}
+
+.classic-tag {
+  font-size: 7.1pt;
+  font-weight: 500;
+  background-color: var(--classic-bg-card);
+  color: var(--classic-text-secondary);
+  border: 1px solid var(--classic-border-subtle);
+  padding: 1.8px 6px;
+  border-radius: 5px;
+  line-height: 1.28;
+}
+
+.classic-tag--highlight {
+  background-color: var(--classic-bg-badge);
+  border-color: var(--classic-border-accent);
+  color: #7d5308;
+  font-weight: 600;
+}
+
+/* Certifications (Sidebar) */
+.classic-cert-item {
+  background-color: var(--classic-bg-card);
+  border: 1px solid var(--classic-border-subtle);
+  border-left: 2.5px solid var(--classic-accent-solar);
+  border-radius: 6px;
+  padding: 2.5mm 3.2mm;
+  margin-bottom: 2.8mm;
+  break-inside: avoid;
+}
+
+.classic-cert-item:last-child {
+  margin-bottom: 0;
+}
+
+.classic-cert-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 4px;
+}
+
+.classic-cert-title {
+  font-size: 8.2pt;
+  font-weight: 700;
+  color: var(--classic-text-primary);
+}
+
+.classic-cert-year {
+  font-size: 7.2pt;
+  font-weight: 600;
+  color: var(--classic-accent-solar);
+  white-space: nowrap;
+}
+
+.classic-cert-sub {
+  font-size: 7.3pt;
+  color: var(--classic-text-muted);
+  margin-top: 1.5px;
+  line-height: 1.35;
+}
+
+/* Centres d'intérêt (Sidebar) */
+.classic-interest-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2.2mm;
+}
+
+.classic-interest-list li {
+  font-size: 7.8pt;
+  color: var(--classic-text-secondary);
+  line-height: 1.35;
+}
+
+.classic-interest-list strong {
+  color: var(--classic-text-primary);
+  font-weight: 600;
+}
+
+/* Timeline Expériences & Formations */
+.classic-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 4.8mm;
+  position: relative;
+}
+
+.classic-timeline-item {
+  position: relative;
+  padding-left: 4.8mm;
+  border-left: 1.5px solid var(--classic-border-subtle);
+  break-inside: avoid;
+}
+
+.classic-timeline-item::before {
+  content: '';
+  position: absolute;
+  left: -4.25px;
+  top: 4px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--classic-bg-page);
+  border: 2px solid var(--classic-accent-solar);
+}
+
+.classic-timeline-item.is-current::before {
+  background-color: var(--classic-accent-solar);
+  box-shadow: 0 0 0 3px var(--classic-accent-glow);
+}
+
+.classic-item-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 1.4mm;
+}
+
+.classic-item-title {
+  font-family:
+    'Plus Jakarta Sans',
+    'Segoe UI',
+    -apple-system,
+    BlinkMacSystemFont,
+    sans-serif;
+  font-size: 9.4pt;
+  font-weight: 700;
+  color: var(--classic-text-primary);
+  line-height: 1.25;
+}
+
+.classic-item-subtitle {
+  font-size: 8.1pt;
+  font-weight: 600;
+  color: var(--classic-accent-solar);
+}
+
+.classic-item-period {
+  font-size: 7.4pt;
+  font-weight: 600;
+  color: var(--classic-text-muted);
+  background-color: var(--classic-bg-sidebar);
+  border: 1px solid var(--classic-border-subtle);
+  padding: 1.5px 6.5px;
+  border-radius: 4px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.classic-item-summary {
+  margin: 0;
+  font-size: 8pt;
+  color: var(--classic-text-secondary);
+  line-height: 1.4;
+}
+
+.classic-item-bullets {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.2mm;
+}
+
+.classic-item-bullets li {
+  font-size: 7.9pt;
+  color: var(--classic-text-secondary);
+  padding-left: 3.2mm;
+  position: relative;
+  line-height: 1.38;
+}
+
+.classic-item-bullets li::before {
+  content: '›';
+  position: absolute;
+  left: 0;
+  top: -0.5px;
+  color: var(--classic-accent-solar);
+  font-weight: 700;
+  font-size: 9.2pt;
+}
+
+.classic-item-bullets strong {
+  color: var(--classic-text-primary);
+  font-weight: 600;
+}
+
+/* Grille Projets 2 colonnes */
+.classic-projects-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3.2mm;
+}
+
+.classic-project-card {
+  background-color: var(--classic-bg-card);
+  border: 1px solid var(--classic-border-subtle);
+  border-radius: 7px;
+  padding: 3mm 3.5mm;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.8mm;
+  break-inside: avoid;
+}
+
+.classic-project-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 4px;
+  margin-bottom: 1mm;
+}
+
+.classic-project-title {
+  margin: 0;
+  font-size: 8.2pt;
+  font-weight: 700;
+  color: var(--classic-text-primary);
+  line-height: 1.25;
+}
+
+.classic-project-badge {
+  font-size: 6.6pt;
+  font-weight: 600;
+  color: #8f610c;
+  background-color: var(--classic-bg-badge);
+  border: 1px solid var(--classic-border-accent);
+  padding: 1px 4.5px;
+  border-radius: 4px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.classic-project-desc {
+  margin: 0;
+  font-size: 7.5pt;
+  color: var(--classic-text-secondary);
+  line-height: 1.35;
+}
+
+.classic-project-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  margin-top: 1px;
+}
+
+.classic-project-tag {
+  font-size: 6.6pt;
+  color: var(--classic-text-muted);
+  background-color: var(--classic-bg-page);
+  padding: 1px 4.5px;
+  border-radius: 3px;
+  border: 1px solid var(--classic-border-subtle);
+}
+
+/* Pied de page discret */
+.classic-footer {
+  border-top: 1px solid var(--classic-border-subtle);
+  background-color: var(--classic-bg-sidebar);
+  padding: 3.2mm 16mm;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 7.2pt;
+  color: var(--classic-text-muted);
+  margin-top: auto;
+}
+
+.classic-footer strong {
+  color: var(--classic-text-secondary);
+}
+
+.classic-footer a {
+  color: var(--classic-text-secondary);
+  text-decoration: none;
+  font-weight: 600;
 }

@@ -107,6 +107,8 @@ export interface UiCopy {
     standKicker: string;
     titleSuffixClassic: string;
     titleSuffixStand: string;
+    footerGenerated: string;
+    footerPortfolio: string;
     headings: {
       profile: string;
       experiences: string;
@@ -114,6 +116,7 @@ export interface UiCopy {
       projects: string;
       skills: string;
       certifications: string;
+      interests: string;
     };
   };
 }
@@ -276,13 +279,16 @@ export const UI_COPY: Record<Locale, UiCopy> = {
       standKicker: '★ Lignée Joestar · Édition Stand',
       titleSuffixClassic: 'CV',
       titleSuffixStand: 'CV (Édition Stand)',
+      footerGenerated: 'CV généré automatiquement depuis',
+      footerPortfolio: 'Portfolio interactif :',
       headings: {
         profile: 'Profil',
         experiences: 'Expériences professionnelles',
         education: 'Formations',
-        projects: 'Projets techniques',
+        projects: 'Réalisations & Projets techniques',
         skills: 'Compétences',
         certifications: 'Certifications',
+        interests: "Centres d'intérêt",
       },
     },
   },
@@ -442,13 +448,16 @@ export const UI_COPY: Record<Locale, UiCopy> = {
       standKicker: '★ Joestar Lineage · Stand Edition',
       titleSuffixClassic: 'Resume',
       titleSuffixStand: 'Resume (Stand Edition)',
+      footerGenerated: 'Resume automatically generated from',
+      footerPortfolio: 'Interactive portfolio:',
       headings: {
         profile: 'Profile',
         experiences: 'Work Experience',
         education: 'Education',
-        projects: 'Technical Projects',
+        projects: 'Key Projects & Achievements',
         skills: 'Skills',
         certifications: 'Certifications',
+        interests: 'Interests',
       },
     },
   },
