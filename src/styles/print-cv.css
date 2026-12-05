@@ -473,10 +473,11 @@ html.is-print-cv #root {
   line-height: 1.48;
 }
 
-/* Table d'enveloppe pour répéter la marge haute bicolore + trait vertical sur les pages 2+ */
+/* Table d'enveloppe pour répéter la marge haute bicolore + trait vertical vectoriel aligné sur les pages 2+ */
 .classic-body-table {
   width: 210mm;
-  border-collapse: collapse;
+  border-collapse: separate;
+  border-spacing: 0;
   table-layout: fixed;
   flex: 1;
 }
@@ -489,14 +490,16 @@ html.is-print-cv #root {
   width: 66mm;
   height: 8mm;
   padding: 0;
-  background-color: transparent;
+  background-color: var(--classic-bg-sidebar);
+  border-right: 1px solid var(--classic-border-subtle);
   box-sizing: border-box;
 }
 
 .classic-page-spacer-right {
   height: 8mm;
   padding: 0;
-  background-color: transparent;
+  background-color: var(--classic-bg-page);
+  box-sizing: border-box;
 }
 
 .classic-body-cell {
@@ -504,19 +507,7 @@ html.is-print-cv #root {
   vertical-align: top;
 }
 
-/* Grille asymétrique 2 colonnes (le fond bicolore + filet 1px continu est peint à 66mm) */
-.classic-body-table {
-  background: linear-gradient(
-    90deg,
-    var(--classic-bg-sidebar) 0,
-    var(--classic-bg-sidebar) 66mm,
-    var(--classic-border-subtle) 66mm,
-    var(--classic-border-subtle) calc(66mm + 1px),
-    var(--classic-bg-page) calc(66mm + 1px),
-    var(--classic-bg-page) 100%
-  );
-}
-
+/* Grille asymétrique 2 colonnes */
 .classic-body {
   display: grid;
   grid-template-columns: 66mm 1fr;
@@ -524,7 +515,9 @@ html.is-print-cv #root {
 }
 
 .classic-sidebar {
-  background-color: transparent;
+  background-color: var(--classic-bg-sidebar);
+  border-right: 1px solid var(--classic-border-subtle);
+  box-sizing: border-box;
   padding: 0 8mm 8mm 14mm;
   display: flex;
   flex-direction: column;

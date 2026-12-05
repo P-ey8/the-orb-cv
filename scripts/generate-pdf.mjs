@@ -150,7 +150,11 @@ async function generatePdfs() {
   }
 
   const origin = `http://127.0.0.1:${String(address.port)}`;
-  const browser = await chromium.launch({ headless: true });
+  const executablePath = process.env.PLAYWRIGHT_CHROME_PATH || undefined;
+  const browser = await chromium.launch({
+    headless: true,
+    executablePath,
+  });
 
   try {
     const context = await browser.newContext({
