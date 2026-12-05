@@ -3,7 +3,7 @@
     "identity": {
       "fullName": "Pierre EYSSERIC",
       "headline": "Technicien Réseaux, Systèmes & Support IT",
-      "availability": "CDI chez Smef Azur · Parcours Cybersécurité",
+      "availability": "CDI chez Smef Azur",
       "location": "Avignon (84) — Permis B, véhiculé",
       "email": "p.eysseric@gmail.com",
       "links": [
@@ -26,86 +26,73 @@
         "id": "networks-infra",
         "label": "Réseaux & Infra",
         "rank": "A",
-        "value": 0.92
+        "value": 0.90
       },
       {
         "id": "analysis-triage",
         "label": "Analyse & Triage",
         "rank": "A",
-        "value": 0.88
+        "value": 0.80
       },
       {
         "id": "delivery-comms",
         "label": "Pilotage & Pédagogie",
         "rank": "A",
-        "value": 0.86
+        "value": 0.85
       },
       {
         "id": "systems-ops",
         "label": "Systèmes & Ops",
         "rank": "B",
-        "value": 0.8
+        "value": 0.7
       },
       {
         "id": "cyber-defense",
         "label": "Défense & Cyber",
-        "rank": "B",
-        "value": 0.8
+        "rank": "C",
+        "value": 0.6
       },
       {
         "id": "scripting-dev",
         "label": "Scripting & Dev",
         "rank": "B",
-        "value": 0.74
+        "value": 0.75
       }
     ],
     "sections": {
       "profil": {
         "categoryId": "profil",
         "sectionKind": "profile",
-        "intro": "Parcours hybride alliant rigueur scientifique, infrastructures réseaux/systèmes et montée en compétences continue en cybersécurité.",
+        "intro": "Polyvalence terrain en réseaux, systèmes et support IT, portée par une rigueur scientifique et un véritable engouement pour la cybersécurité.",
         "items": [
           {
             "id": "profil-synthese",
-            "title": "Synthèse & Positionnement",
-            "subtitle": "Technicien Réseaux, Systèmes & Support IT",
-            "badge": "Avignon (84) · Mobile",
-            "summary": "Diplômé d'un BUT Réseaux & Télécommunications (parcours Cybersécurité) après une Licence SVT, j'exerce actuellement en CDI comme Technicien Informatique Support Polyvalent chez Smef Azur. À l'aise aussi bien sur l'infrastructure réseau et le support opérationnel que sur la sécurisation et l'accompagnement utilisateurs.",
+            "title": "Synthèse",
+            "subtitle": "Infrastructures, Support IT & Cybersécurité",
+            "badge": "Opérationnel · 2+ ans d'expérience",
+            "summary": "Diplômé d'un BUT Réseaux & Télécommunications (parcours Cybersécurité) après une Licence SVT, j'administre aujourd'hui en CDI le SI hybride de Smef Azur suite à deux ans d'alternance au CTI de l'Assurance Maladie. Mon double bagage scientifique et technique me permet de diagnostiquer vite, fiabiliser les infrastructures et accompagner les utilisateurs avec pédagogie, tout en développant activement mes compétences en cybersécurité.",
             "highlights": [
-              "Expérience terrain multi-environnements : flotte mobile (~100 iPhone 17), M365/AD, virtualisation Hyper-V & ESXi, infrastructures LAN/WAN/Wi-Fi.",
-              "Double culture scientifique (Licence SVT) et technique (BUT R&T Cybersécurité) favorisant l'analyse méthodique et la pédagogie.",
-              "Localisé à Avignon (84), 26 ans, Permis B et véhiculé."
+              "Infrastructures & Parc : déploiement de flotte mobile, environnements hybrides AD/M365/Azure, virtualisation (Hyper-V, ESXi) et réseaux LAN/WAN/Wi-Fi.",
+              "Méthode & Pédagogie : habitué aux environnements exigeants (Assurance Maladie, PME multi-sites), avec un fort tropisme pour le troubleshooting structuré, l'automatisation et le support utilisateurs.",
+              "Projets & Pratique Cyber : réponse à incident et forensique (simulation cyberattaque, PCA/PRA), pentest et audit web, sécurisation LAN et analyse de risques / conformité ANSSI."
             ],
             "tags": [
-              "Réseaux & Télécoms",
+              "Réseaux & Infrastructures",
               "Systèmes & Support IT",
-              "Cybersécurité",
-              "Pédagogie"
+              "Projets Cybersécurité",
+              "Pédagogie & Méthode"
             ],
-            "showInPdf": true
-          },
-          {
-            "id": "profil-veille-soc",
-            "title": "Montée en compétences Cyber",
-            "subtitle": "TryHackMe — Parcours SOC Level 1",
-            "badge": "En cours",
-            "summary": "Pratique régulière en autonomie sur les fondamentaux Blue Team et opérations de sécurité (SOC) afin d'approfondir l'analyse d'alertes, la détection d'intrusion et l'investigation.",
-            "highlights": [
-              "Parcours TryHackMe SOC Level 1 : triage d'alertes, analyse de logs, détection et réponse à incident.",
-              "Mise en pratique continue en complément des certifications CSNA et CCNA."
-            ],
-            "tags": ["TryHackMe", "SOC Level 1", "Blue Team", "Veille Cyber"],
             "showInPdf": true
           },
           {
             "id": "profil-interets",
             "title": "Centres d'intérêt",
             "subtitle": "Équilibre, discipline & nature",
-            "summary": "Des activités qui cultivent la persévérance, la maîtrise de soi et le sens de l'observation.",
+            "summary": "Des pratiques personnelles qui nourrissent ma constance, ma gestion du stress et mon sens du détail au quotidien.",
             "highlights": [
-              "Sport & Discipline : Callisthénie, Roller freeskate.",
-              "Bien-être : Méditation.",
-              "Environnement : Observation naturaliste et biodiversité."
+              "Sport & Exigence : Callisthénie (progression méthodique), Roller freeskate (agilité, équilibre et prise de décision).",
+              "Concentration : Méditation (calme et recul)",
+              "Nature : Randonnées, observation naturaliste et biodiversité (héritage de ma formation en SVT)."
             ],
             "tags": [
               "Callisthénie",
@@ -125,16 +112,16 @@
           {
             "id": "exp-smef-azur",
             "title": "Technicien Informatique Support Polyvalent",
-            "subtitle": "Smef Azur",
+            "subtitle": "Smef Azur (Groupe GPSA - GTI)",
             "badge": "CDI",
-            "period": "Depuis novembre 2026",
-            "location": "France",
+            "period": "Novembre 2026 - Aujourd'hui",
+            "location": "La Fare-les-Oliviers (13)",
             "summary": "Administration quotidienne du système d'information, déploiement de flotte mobile, support utilisateurs et premières actions de sécurité opérationnelle et d'automatisation par IA.",
             "highlights": [
               "Flotte mobile & ToIP : déploiement de ~100 iPhone 17 (procédure, atelier pédagogique, distribution), administration MDM Jamf, gestion des lignes (portail opérateur, Teams, synchronisation RH Lucca).",
-              "Identités, M365 & Virtualisation : gestion comptes/licences Microsoft 365, Teams téléphonie, Loop, Active Directory et administration Hyper-V (Windows Server 2012–2025) via PAW (VM, clonage, Multigest).",
-              "Support, hébergement & sécurité : ticketing Zammad, gestion licences métier, administration OVH (mise à jour Dolibarr, MySQL), premières interventions pare-feu Fortinet et EDR SentinelOne.",
-              "IA agentique : prise en main de Microsoft Copilot pour le diagnostic/automatisation (conception d'une procédure interactive façon jeu vidéo suite à une conférence Microsoft / Orange)."
+              "Identités, M365 & Virtualisation : gestion comptes/licences Microsoft 365, Teams téléphonie, Loop, Active Directory et administration Hyper-V (Windows Server 2012/2025) via PAW.",
+              "Support & sécurité : ticketing Zammad, gestion licences métier, administration OVH (mise à jour Dolibarr, MySQL), premières interventions pare-feu Fortinet et EDR SentinelOne.",
+              "IA agentique : prise en main de Microsoft Copilot pour le diagnostic/automatisation (troubleshooting / procédure interactive )."
             ],
             "tags": [
               "Jamf",
@@ -151,21 +138,21 @@
           {
             "id": "exp-cti-sophia",
             "title": "Technicien Réseau et Support Informatique",
-            "subtitle": "CTI de Sophia-Antipolis — Assurance Maladie (Service SILSI)",
-            "badge": "Alternance · 2 ans",
+            "subtitle": "CTI de Sophia-Antipolis (Assurance Maladie)",
+            "badge": "Contrat d'Alternance",
             "period": "Septembre 2024 – Août 2026",
             "location": "Sophia-Antipolis (06)",
-            "summary": "Participation aux projets structurants d'infrastructure réseau, téléphonie et sécurité d'un Centre de Traitement Informatique de l'Assurance Maladie.",
+            "summary": "Participation aux projets structurants d'infrastructure réseau, téléphonie et sécurité du Centre de Traitement Informatique de Sophia-Antipolis et du Centre Éditique Inter-Régional de Marseille.",
             "highlights": [
-              "Infrastructures LAN/WAN & ToIP : cartographie ZenMap et recensement RJ45 (CTI/CEIR), refonte LAN & révision WAN (changement d'opérateur), pilotage du déménagement de salle serveur (niveau 2 → niveau 1, contexte CFO/CFA), migration ToIP Alcatel vers Avaya (DECT, suivi Monday).",
-              "Pilotage projet Wi-Fi (de A à Z) : 1re couverture Wi-Fi sur 3 niveaux (interne & invités), consultation prestataires, analyse de couverture sur plan, comparaison devis, déploiement d'un cluster IAP de 10 bornes.",
-              "Cybersécurité & Supervision : analyse de vulnérabilités, intégration bastion, sécurisation switchs Cisco/HPE/Aruba, analyse de risques logiciels, droits d'accès « Passeport », conformité Bluetooth > 4.2, supervision Centreon et suivi parc Nexthink.",
-              "MCO & Documentation : installation serveurs ESXi / iDRAC, gestion ITAM/stocks, support utilisateurs et rédaction de documentation technique de passation."
+              "Infrastructures LAN/WAN & ToIP : cartographie ZenMap et recensement RJ45 (CTI/CEIR), refonte LAN & révision WAN (changement d'opérateur), pilotage du déménagement de la salle informatique (contexte travaux CFO/CFA), migration ToIP Alcatel vers Avaya (DECT, avec suivi Monday).",
+              "Pilotage projet Wi-Fi (de A à Z) : couverture Wi-Fi sur 3 niveaux (interne & invités), étude de marché et consultation prestataires, analyse de couverture sur plan, comparaison devis, déploiement d'un cluster IAP de 10 bornes.",
+              "Cybersécurité & Supervision : analyse de vulnérabilités logiciels, intégration d'équipement sur serveur bastion, sécurisation switchs HPE/Aruba, gestion des droits d'accès via Passeport, conformité Bluetooth > 4.2, supervision Centreon et suivi parc avec Nexthink.",
+              "MCO & Documentation : installation serveurs ESXi / iDRAC, gestion ITAM/stocks, support utilisateurs et rédaction de documentation technique."
             ],
             "tags": [
-              "Cisco / Aruba",
+              "HPE / Aruba",
               "Wi-Fi IAP",
-              "Avaya ToIP",
+              "ToIP",
               "Centreon",
               "Nexthink",
               "ESXi",
@@ -175,17 +162,24 @@
           },
           {
             "id": "exp-prepa-but-mairie",
-            "title": "Découverte Informatique & Préparation BUT",
-            "subtitle": "Stage en Mairie & Formations OpenClassrooms",
-            "badge": "Reconversion IT",
-            "period": "2022 – 2023",
-            "summary": "Immersion pratique et montée en autonomie sur les fondamentaux réseaux, systèmes et cybersécurité en amont de l'entrée en BUT R&T.",
+            "title": "Stage de découverte de l'informatique/cybersécurité",
+            "subtitle": "Mairie",
+            "badge": "Stage",
+            "period": "Janvier 2023",
+            "location": "Le Pontet (84)",
+            "summary": "Immersion pratique et acquisition de connaisances sur les fondamentaux en cybersécurité.",
             "highlights": [
               "Conception d'un script de déploiement d'OS à distance via FOG en environnement municipal.",
-              "Acquisition des bases réseaux, administration Windows/Linux, cybersécurité et programmation Python / scripting."
+              "Découverte des composants hardware d'un PC",
+              "Acquisition des bases en cybersécurité."
             ],
-            "tags": ["FOG", "Python", "Linux", "Windows", "Réseaux"],
-            "showInPdf": false
+            "tags": [
+              "FOG",
+              "Fondamentaux Cybersécurité",
+              "Windows",
+              "Hardware"
+            ],
+            "showInPdf": true
           },
           {
             "id": "exp-arthropologia",
@@ -200,70 +194,39 @@
               "Tri au morphotype, initiation à l'identification des bourdons, épinglage, étiquetage et gestion de collections d'abeilles sauvages.",
               "Vulgarisation scientifique et sensibilisation citoyenne aux enjeux de biodiversité."
             ],
-            "tags": ["Rigueur terrain", "Taxonomie", "Vulgarisation"],
-            "showInPdf": false
+            "tags": [
+              "Rigueur terrain",
+              "Taxonomie",
+              "Vulgarisation"
+            ],
+            "showInPdf": true
           }
         ]
       },
       "formations": {
         "categoryId": "formations",
         "sectionKind": "education",
-        "intro": "Double formation universitaire combinant spécialisation en réseaux/cybersécurité et démarche scientifique.",
+        "intro": "Double cursus universitaire (scientifique et technique) complété par une démarche active d'autoformation continue en informatique et cybersécurité.",
         "items": [
           {
-            "id": "form-but-rt",
-            "title": "BUT Réseaux et Télécommunications — Parcours Cybersécurité",
-            "subtitle": "IUT Nice Côte d'Azur",
-            "badge": "Bac+3 · Diplômé",
-            "period": "Septembre 2023 – Août 2026",
-            "location": "Sophia-Antipolis (06)",
-            "summary": "Formation professionnalisante (dont 2 ans en alternance au CTI) couvrant l'architecture réseau, la cybersécurité défensive/offensive, les systèmes, le Cloud et les télécommunications.",
+            "id": "form-tryhackme",
+            "title": "TryHackMe - Parcours Cybersécurité",
+            "subtitle": "Cyber Security 101 · Objectif SOC Level 1",
+            "badge": "Formation en ligne",
+            "period": "En cours",
+            "summary": "Entraînement pratique régulier sur laboratoires guidés et scénarios réalistes pour renforcer mes fondamentaux cybersécurité.",
             "highlights": [
-              "Réseaux & Télécoms : architectures LAN/WAN multi-sites, réseaux opérateurs, IPv4/IPv6, VLAN, OSPF, QoS, sans fil et communications IP.",
-              "Cybersécurité & Supervision : analyse de risques, conformité RGPD/ANSSI, sécurisation LAN/systèmes (ACL, cryptographie), pentesting, supervision et forensique.",
-              "Systèmes, Cloud, IoT & Dev : administration OS, virtualisation, conteneurisation, Cloud, IoT, bases de données et automatisation."
-            ],
-            "tags": ["BUT R&T", "Cybersécurité", "Réseaux", "Cloud & Systèmes"],
-            "showInPdf": true
-          },
-          {
-            "id": "form-licence-svt",
-            "title": "Licence Sciences de la Vie et de la Terre (SVT)",
-            "subtitle": "Avignon Université — Campus Jean-Henri Fabre",
-            "badge": "Bac+3 · Obtenue",
-            "period": "Obtention en 2022",
-            "location": "Avignon (84)",
-            "summary": "Socle scientifique complet ayant forgé ma rigueur méthodologique, mon esprit d'analyse critique et ma capacité à structurer des protocoles complexes.",
-            "highlights": [
-              "Sciences du vivant & Environnement : biologie cellulaire/moléculaire, génétique, microbiologie, écologie appliquée, inventaires faunistiques/botaniques et cartographie.",
-              "Démarche expérimentale : conception de protocoles, manipulations de laboratoire, statistiques appliquées et conduite de projets scientifiques."
+              "Cyber Security 101 (en cours) : fondamentaux réseaux, systèmes Linux/Windows, cryptographie, sécurité web et bases offensives/défensives.",
+              "Objectif : parcours SOC Level 1 (analyse de logs, détection d'intrusions et réponse à incident).",
+              "Application sur le terrain : mise en perspective continue avec mon exposition quotidienne aux outils de supervision et de protection (Centreon, Nexthink, SentinelOne)."
             ],
             "tags": [
-              "Démarche scientifique",
-              "Statistiques",
-              "Analyse critique"
+              "TryHackMe",
+              "Cyber Security 101",
+              "Labs pratiques",
+              "Autoformation",
+              "SOC"
             ],
-            "showInPdf": true
-          }
-        ]
-      },
-      "projets": {
-        "categoryId": "projets",
-        "sectionKind": "project",
-        "intro": "Projets académiques, industriels et entraînements cybersécurité démontrant la mise en pratique terrain.",
-        "items": [
-          {
-            "id": "projet-tryhackme-soc",
-            "title": "Entraînement pratique SOC — TryHackMe",
-            "subtitle": "Parcours SOC Level 1 (Blue Team)",
-            "badge": "En cours",
-            "period": "Continu",
-            "summary": "Réalisation régulière de laboratoires pratiques orientés Blue Team et opérations SOC : analyse d'alertes, détection d'intrusion, investigation et réponse à incident.",
-            "highlights": [
-              "Analyse d'alertes SIEM, triage d'incidents et corrélation d'événements.",
-              "Investigations réseau et système dans des scénarios d'attaques réalistes."
-            ],
-            "tags": ["TryHackMe", "SOC", "Blue Team", "Incident Response"],
             "links": [
               {
                 "label": "Voir mon profil TryHackMe",
@@ -273,31 +236,137 @@
             "showInPdf": true
           },
           {
+            "id": "form-but-rt",
+            "title": "Bachelor Universitaire de Technologie - Réseaux et Télécommunications — Parcours Cybersécurité",
+            "subtitle": "IUT Nice Côte d'Azur",
+            "badge": "Bac+3 · Diplômé",
+            "period": "Septembre 2023 – Août 2026",
+            "location": "Sophia-Antipolis (06)",
+            "summary": "Formation professionnalisante (dont 2 ans en alternance au CTI) couvrant l'architecture réseau, la cybersécurité défensive/offensive, les systèmes, le Cloud et les télécommunications.",
+            "highlights": [
+              "Réseaux & Télécoms : architectures LAN/WAN multi-sites, réseaux opérateurs, IPv4/IPv6, VLAN, OSPF, QoS, sans fil et communications IP.",
+              "Cybersécurité & Supervision : analyse de risques, conformité RGPD/ANSSI, sécurisation LAN/systèmes (ACL, cryptographie), pentesting, supervision et forensique.",
+              "Systèmes, Cloud, IoT & Dev : administration OS, virtualisation, conteneurisation, Cloud, IoT, bases de données et automatisation.",
+              "Gestion de projet : analyse de besoins et cahier des charges, planification (Gantt, PERT, cycle en v), méthodes agiles (Scrum), documentation technique, soutenances et travail collaboratif."
+            ],
+            "tags": [
+              "BUT R&T",
+              "Cybersécurité",
+              "Réseaux",
+              "Cloud & Systèmes",
+              "Gestion de projet"
+            ],
+            "showInPdf": true
+          },
+          {
+            "id": "form-openclassrooms",
+            "title": "OpenClassrooms - Fondamentaux IT",
+            "subtitle": "Préparation en autodidacte avant l'entrée en BUT R&T",
+            "badge": "Formation en ligne",
+            "period": "2022 – 2023",
+            "summary": "Parcours d'apprentissage autonome suivi en amont de ma réorientation en informatique afin d'acquérir des bases solides en réseaux, systèmes et programmation.",
+            "highlights": [
+              "Fondamentaux techniques : architecture réseau (TCP/IP), administration Windows/Linux et initiation à la cybersécurité.",
+              "Initiation au code : bases de Python et scripting d'automatisation."
+            ],
+            "tags": [
+              "OpenClassrooms",
+              "Autodidacte",
+              "Réseaux",
+              "OS"
+            ],
+            "showInPdf": false
+          },
+          {
+            "id": "form-licence-svt",
+            "title": "Licence Générale - Sciences de la Vie et de la Terre (SVT)",
+            "subtitle": "Avignon Université — Campus Jean-Henri Fabre",
+            "badge": "Bac+3 · Diplomé",
+            "period": "Septembre 2018 - Août 2021",
+            "location": "Avignon (84)",
+            "summary": "Socle scientifique universitaire ayant forgé ma rigueur méthodologique, mon esprit d'analyse critique et ma capacité à structurer et documenter des protocoles complexes.",
+            "highlights": [
+              "Démarche scientifique : conception de protocoles expérimentaux, statistiques appliquées, analyse critique de données et restitution écrite/orale.",
+              "Sciences du vivant & Environnement : biologie, microbiologie, écologie appliquée, inventaires de terrain et cartographie."
+            ],
+            "tags": [
+              "Rigueur scientifique",
+              "Analyse de données",
+              "Biologie & Environnement"
+            ],
+            "showInPdf": true
+          }
+        ]
+      },
+      "projets": {
+        "categoryId": "projets",
+        "sectionKind": "project",
+        "intro": "Projets personnels et académiques illustrant la mise en pratique terrain en réseaux, systèmes, cybersécurité et développement.",
+        "items": [
+          {
+            "id": "projet-the-orb",
+            "title": "THE ORB - CV Interactif 3D",
+            "subtitle": "React - TypeScript - Three.js - GSAP",
+            "badge": "Projet personnel",
+            "period": "2026",
+            "summary": "Conception et déploiement d'un CV web interactif 3D 100 % statique, alliant expérience immersive, architecture modulaire découplée et génération automatique de CV papier A4.",
+            "highlights": [
+              "Expérience 3D & Animations : sphère interactive WebGL (Three.js, GSAP) avec rotation libre, effets électriques au survol et énigme d'accès à 9 symboles (doublée d'un accès direct recruteur).",
+              "Architecture propre & bilingue : séparation stricte entre le rendu React/TypeScript et les données JSON (FR/EN), avec génération dynamique du CV PDF A4.",
+              "Déploiement statique : hébergement GitHub Pages, pipeline CI/CD GitHub Actions et bonnes pratiques de sécurité frontend."
+            ],
+            "tags": [
+              "React / TypeScript",
+              "Three.js",
+              "GSAP",
+              "GitHub Pages"
+            ],
+            "links": [
+              {
+                "label": "Voir le dépôt GitHub",
+                "href": "https://github.com/P-ey8"
+              }
+            ],
+            "showInPdf": true
+          },
+          {
             "id": "projet-chsf-pca-pra",
-            "title": "Réponse à incident & Continuité d'activité (Simulation CHSF)",
-            "subtitle": "Forensique · ANSSI / NIST · PCA / PRA",
+            "title": "Réponse à incident & Continuité d'activité (Simulation)",
+            "subtitle": "Forensique - ANSSI / NIST - PCA / PRA",
             "badge": "Projet BUT Cyber",
             "period": "2025 – 2026",
             "summary": "Simulation complète d'une cyberattaque majeure inspirée du cas CHSF : investigation de logs, reconstitution de chaîne d'attaque et élaboration de plans de continuité.",
             "highlights": [
               "Analyse forensique de logs et reconstitution selon les démarches ANSSI / NIST (kill-chain, timeline, arbre des causes).",
-              "Réalisation d'une analyse d'impact (BIA) et rédaction d'un PCA / PRA structuré."
+              "Réalisation d'une analyse d'impact (BIA) et rédaction d'un PCA / PRA structuré.",
+              "Formulation de recommandations de remédiation et de durcissement post-incident."
             ],
-            "tags": ["Forensique", "ANSSI / NIST", "BIA", "PCA / PRA"],
+            "tags": [
+              "Forensique",
+              "ANSSI / NIST",
+              "BIA",
+              "PCA / PRA"
+            ],
             "showInPdf": true
           },
           {
-            "id": "projet-infra-multisite",
-            "title": "Infrastructure réseau d'entreprise multi-sites sécurisée",
-            "subtitle": "Architecture 3 tiers · Cisco ASA · VPN",
-            "badge": "Projet BUT R&T",
-            "period": "2024 – 2025",
-            "summary": "Conception et déploiement (Packet Tracer et matériel réel) d'une architecture multi-sites redondante, cloisonnée et sécurisée de bout en bout.",
+            "id": "projet-legend-cup",
+            "title": "Concours Legend Cup — Infrastructure IT complète & PoC",
+            "subtitle": "1ère place · Équipe gagnante",
+            "badge": "Projet BUT",
+            "period": "Décembre 2025 – Février 2026",
+            "summary": "Défi inter-équipes simulant la création d'une ESN chargée de concevoir, chiffrer et défendre de A à Z l'infrastructure informatique et sécuritaire complète d'une entreprise cliente.",
             "highlights": [
-              "Topologie 3 tiers, VLANs Data/Voix/Gestion, OSPF multi-zones, HSRP et Rapid-PVST.",
-              "Durcissement switchs (PortFast, BPDUGuard, Port-security, SSH), pare-feu Cisco ASA (NAT/PAT, DMZ) et tunnels VPN IPsec / SSL AnyConnect."
+              "Architecture globale sécurisée : conception réseau, pare-feu, serveurs & Active Directory, Wi-Fi, téléphonie IP, sécurité physique (vidéosurveillance) et organisation du support.",
+              "Pilotage & Soutenances : présentations hebdomadaires de l'avancement et défense des choix techniques et budgétaires devant un jury jusqu'à la finale.",
+              "Victoire & PoC : désignée meilleure équipe par le jury, remportant la mise en œuvre concrète d'une partie de la solution sous forme de Proof of Concept."
             ],
-            "tags": ["OSPF", "HSRP", "Cisco ASA", "VPN IPsec / SSL", "DMZ"],
+            "tags": [
+              "Architecture IT",
+              "Sécurité globale",
+              "Avant-vente",
+              "PoC"
+            ],
             "showInPdf": true
           },
           {
@@ -306,39 +375,36 @@
             "subtitle": "Sécurité offensive éthique & conception",
             "badge": "Projet BUT Cyber",
             "period": "2025",
-            "summary": "Mise en œuvre d'une démarche complète de test d'intrusion et conception d'un outil d'audit web open source orienté white hat.",
+            "summary": "Mise en œuvre d'une démarche structurée de tests d'intrusion sur environnements virtualisés, complétée par la conception fonctionnelle d'un outil d'audit web open source non intrusif.",
             "highlights": [
-              "Exploitation de failles web (Burp Suite), de CVE (Metasploit) et reconnaissance/scan réseau (Nmap).",
-              "Conception d'un outil d'audit web open source : système de scoring, maquettes d'interface et gabarit de rapport."
+              "Tests d'intrusion : reconnaissance et scan (Nmap, Nessus), exploitation web et SQLi (Burp Suite, SQLmap), exploitation de CVE (Metasploit) et rédaction de rapports de remédiation.",
+              "Conception d'un outil d'audit web white hat : sélection d'outils open source à licences non contaminantes, modèle de scoring, maquettes d'interface et gabarit de rapport."
             ],
-            "tags": ["Burp Suite", "Metasploit", "Nmap", "Audit Web"],
-            "showInPdf": true
-          },
-          {
-            "id": "projet-thales-checklist",
-            "title": "Projet Checklist — Thales Alenia Space",
-            "subtitle": "Application web embarquée sur Raspberry Pi",
-            "badge": "Partenaire industriel",
-            "period": "2024",
-            "summary": "Développement d'une application web dynamique dédiée au partage de bonnes pratiques avioniques, déployée sur Raspberry Pi 3B+.",
-            "highlights": [
-              "Interface web interactive (HTML5, CSS3, JavaScript, PHP) avec filtrage avancé et export PDF / Excel.",
-              "Stockage léger sur base SQLite embarquée sur Raspberry Pi 3B+."
+            "tags": [
+              "Burp Suite",
+              "Metasploit",
+              "Nmap / Nessus",
+              "Audit Web"
             ],
-            "tags": ["HTML5 / CSS3 / JS", "PHP", "SQLite", "Raspberry Pi"],
             "showInPdf": true
           },
           {
             "id": "projet-securite-lan",
             "title": "Sécurité des réseaux LAN (Couche d'accès)",
-            "subtitle": "Conception pédagogique & contre-mesures",
+            "subtitle": "Conception de TP & contre-mesures couche 2",
             "badge": "Projet BUT Cyber",
-            "period": "2024 – 2025",
-            "summary": "Conception d'un TP complet dédié aux vulnérabilités de la couche d'accès réseau et au déploiement des contre-mesures associées.",
+            "period": "2025",
+            "summary": "Conception d'un TP complet (énoncé, maquette et annexes) dédié à la démonstration d'attaques internes sur la couche d'accès et au durcissement des commutateurs.",
             "highlights": [
-              "Étude pratique des attaques couche 2 et mise en œuvre des mécanismes de durcissement sur commutateurs."
+              "Vecteurs d'attaque étudiés et reproduits : VLAN Spoofing / Double Tagging, BPDU Storm, DHCP Starvation et DHCP Spoofing.",
+              "Déploiement des contre-mesures associées sur commutateurs (durcissement des ports d'accès et trunks, protection STP/BPDU, DHCP Snooping) et rédaction du support pédagogique."
             ],
-            "tags": ["Sécurité L2", "Switch Hardening", "Pédagogie"],
+            "tags": [
+              "Sécurité L2",
+              "VLAN / DHCP / STP",
+              "Switch Hardening",
+              "Pédagogie"
+            ],
             "showInPdf": false
           },
           {
@@ -349,135 +415,219 @@
             "period": "2024",
             "summary": "Développement d'une application mobile Android en Java communiquant avec un serveur distant et une API tierce.",
             "highlights": [
-              "Interface interactive sous Android Studio (Java), échanges serveur Java/PHP et intégration de l'API Tenor."
+              "Application mobile : conception de l'interface graphique interactive en Java sous Android Studio.",
+              "Backend & API : échanges client/serveur en Java/PHP et intégration de l'API REST Tenor."
             ],
-            "tags": ["Java", "Android Studio", "PHP", "API REST"],
+            "tags": [
+              "Java",
+              "Android Studio",
+              "PHP",
+              "API REST"
+            ],
             "showInPdf": false
+          },
+          {
+            "id": "projet-infra-multisite",
+            "title": "Infrastructure réseau d'entreprise multi-sites sécurisée",
+            "subtitle": "Architecture 3 tiers · Cisco ASA 5505 · VPN",
+            "badge": "Projet BUT R&T",
+            "period": "Septembre 2024 – Janvier 2025",
+            "summary": "Conception et déploiement (Packet Tracer puis matériel physique Cisco) d'une architecture multi-sites redondante, cloisonnée et sécurisée de bout en bout.",
+            "highlights": [
+              "Architecture & Routage : topologie 3 tiers, plan d'adressage IP, VLANs (Data/Voix/Gestion), OSPF multi-zones, HSRP, Rapid-PVST et EtherChannel.",
+              "Sécurisation & Pare-feu : durcissement des commutateurs (PortFast, BPDUGuard, Port-security, SSH) et filtrage périmétrique sur Cisco ASA 5505 (NAT/PAT, DMZ).",
+              "Interconnexion sécurisée : déploiement de tunnels VPN IPsec site-à-site et d'accès distants VPN SSL AnyConnect pour les utilisateurs nomades."
+            ],
+            "tags": [
+              "OSPF / HSRP",
+              "Cisco ASA 5505",
+              "VPN IPsec / SSL",
+              "DMZ"
+            ],
+            "showInPdf": true
+          },
+          {
+            "id": "projet-thales-checklist",
+            "title": "Projet Checklist — Thales Alenia Space",
+            "subtitle": "Pilotage de projet & application web sur Raspberry Pi",
+            "badge": "Projet BUT avec Thales Alenia Space",
+            "period": "Septembre 2023 - Juin 2024",
+            "summary": "Pilotage en équipe et développement d'une application web dynamique dédiée au partage de bonnes pratiques de validation avionique, déployée sur Raspberry Pi 3B+.",
+            "highlights": [
+              "Pilotage de projet : recueil du besoin client, planification (diagramme de Gantt), répartition des rôles (matrice RACI), analyse des risques et gestion des imprévus.",
+              "Développement web : interface interactive (HTML5, CSS3, JavaScript, PHP) avec filtrage multicritères et export PDF / Excel.",
+              "Déploiement embarqué : hébergement autonome avec base de données légère SQLite sur Raspberry Pi 3B+."
+            ],
+            "tags": [
+              "Gestion de projet",
+              "HTML5 / CSS3 / JS",
+              "PHP / SQLite",
+              "Raspberry Pi"
+            ],
+            "showInPdf": true
           }
         ]
       },
       "competences": {
         "categoryId": "competences",
         "sectionKind": "skill",
-        "intro": "Cartographie complète des compétences techniques et transversales, avec traçabilité de leurs sources d'acquisition.",
+        "intro": "Synthèse consolidée de mes compétences techniques, méthodologiques et transversales, reliées à leurs contextes d'acquisition et de mise en pratique.",
         "items": [
           {
-            "id": "comp-reseaux-telecoms",
-            "title": "Réseaux, Télécoms & IoT",
-            "subtitle": "Infrastructures LAN/WAN, Wi-Fi, ToIP & Flotte mobile",
-            "summary": "Conception, déploiement, cartographie et maintien en condition opérationnelle d'infrastructures réseaux, sans fil et téléphonie.",
+            "id": "comp-reseaux",
+            "title": "Réseaux, Télécoms & Mobilité",
+            "subtitle": "Architectures, sans-fil, ToIP & flottes mobiles",
+            "summary": "Conception, déploiement, cartographie et maintien en condition opérationnelle d'infrastructures réseaux, Wi-Fi et communications unifiées.",
             "skills": [
               {
-                "name": "Architecture & Routage (3 tiers, IPv4/IPv6, VLAN 802.1Q, STP/Rapid-PVST, LACP, HSRP, OSPF, RIP, notions MPLS/BGP)",
-                "level": "Avancé",
-                "sources": ["BUT R&T", "Projets BUT", "Alternance CTI"]
-              },
-              {
-                "name": "Équipements & Services (Cisco, HPE, Aruba, Packet Tracer, GNS3, Wireshark, DHCP, DNS, SSH, QoS)",
-                "level": "Avancé",
-                "sources": ["BUT R&T", "Projets BUT", "Alternance CTI"]
-              },
-              {
-                "name": "Wi-Fi, ToIP & Salle serveur (cluster IAP, AVAYA, Alcatel, DECT, LAN/WAN, CFO/CFA, ZenMap/RJ45)",
-                "level": "Opérationnel",
-                "sources": ["BUT R&T", "Projets BUT", "Alternance CTI"]
-              },
-              {
-                "name": "IoT & Flotte mobile (protocoles IoT, conformité Bluetooth > 4.2, déploiement iOS, MDM Jamf, Teams, Lucca)",
-                "level": "Opérationnel",
-                "sources": ["BUT R&T", "Alternance CTI", "CDI Smef Azur"]
-              }
-            ],
-            "showInPdf": true
-          },
-          {
-            "id": "comp-cyber-supervision",
-            "title": "Cybersécurité & Supervision",
-            "subtitle": "Sécurité périmétrique, EDR, Forensique & Monitoring",
-            "summary": "Sécurisation des équipements réseaux et accès, détection/supervision et démarches d'analyse de risques ou de réponse à incident.",
-            "skills": [
-              {
-                "name": "Sécurité périmétrique & Accès (Cisco ASA, Stormshield, Fortinet, ACL, NAT/PAT, DMZ, VPN IPsec/SSL, Port-security, BPDUGuard, bastion, LDAP, SSO « Passeport »)",
+                "name": "Architecture & Routage (3 tiers, IPv4/IPv6, VLAN 802.1Q, STP/Rapid-PVST, LACP/EtherChannel, HSRP, OSPF, RIP, notions MPLS/BGP)",
                 "level": "Avancé",
                 "sources": [
                   "BUT R&T",
                   "Projets BUT",
-                  "Alternance CTI",
-                  "CDI Smef Azur"
+                  "Legend Cup",
+                  "Alternance CTI"
                 ]
               },
               {
-                "name": "Audit, Pentest, EDR & Incident Response (ANSSI/RGPD, Burp Suite, Metasploit, Nmap, EDR SentinelOne, forensique logs, kill-chain, BIA, PCA/PRA)",
-                "level": "Intermédiaire+",
-                "sources": [
-                  "BUT R&T",
-                  "Projets BUT",
-                  "Alternance CTI",
-                  "CDI Smef Azur"
-                ]
-              },
-              {
-                "name": "Supervision & SIEM/IDS (Centreon, SNMP, Nexthink, notions Wazuh & Suricata)",
-                "level": "Opérationnel",
-                "sources": ["BUT R&T", "Alternance CTI"]
-              }
-            ],
-            "showInPdf": true
-          },
-          {
-            "id": "comp-systemes-support",
-            "title": "Systèmes, Cloud & Support IT",
-            "subtitle": "Administration OS, Virtualisation, M365 & MCO",
-            "summary": "Exploitation quotidienne des environnements serveurs, postes de travail, virtualisation et support utilisateurs N1 à N3.",
-            "skills": [
-              {
-                "name": "Systèmes, Annuaires & M365 (Windows Server 2012–2025, Linux/Bash, Active Directory, PAW, Microsoft 365, Teams, Loop)",
-                "level": "Opérationnel",
-                "sources": [
-                  "Pré-BUT",
-                  "BUT R&T",
-                  "Alternance CTI",
-                  "CDI Smef Azur"
-                ]
-              },
-              {
-                "name": "Virtualisation, Cloud & Hébergement (Hyper-V, VMware ESXi, iDRAC, Proxmox, VirtualBox, OVH/Dolibarr/MySQL ; notions Docker, K8s, Packer, Terraform, Azure)",
-                "level": "Opérationnel",
-                "sources": ["BUT R&T", "Alternance CTI", "CDI Smef Azur"]
-              },
-              {
-                "name": "MCO, Parc & Support (ITAM/stocks, déploiement FOG, licences métier, ticketing Zammad, support N1/N2/N3)",
+                "name": "Équipements, Modélisation & Services (Cisco, HPE/Aruba, Packet Tracer, GNS3, Wireshark, ZenMap, DHCP, DNS, SSH, QoS)",
                 "level": "Avancé",
                 "sources": [
-                  "Pré-BUT",
-                  "BUT R&T",
-                  "Alternance CTI",
-                  "CDI Smef Azur"
-                ]
-              }
-            ],
-            "showInPdf": true
-          },
-          {
-            "id": "comp-dev-data-ia",
-            "title": "Développement, Données & IA",
-            "subtitle": "Scripting, Web, Bases de données & IA agentique",
-            "summary": "Automatisation, développement d'outils web ou mobiles et intégration pragmatique de l'IA agentique pour le support.",
-            "skills": [
-              {
-                "name": "Programmation & Web (bases Python, scripts d'administration, HTML5/CSS3/JS/PHP, Java Android, API REST, suivi Monday)",
-                "level": "Pratique",
-                "sources": [
-                  "Pré-BUT",
                   "BUT R&T",
                   "Projets BUT",
                   "Alternance CTI"
                 ]
               },
               {
-                "name": "Bases de données & IA agentique (SQLite, MySQL, Microsoft Copilot en mode IA agentique)",
+                "name": "Wi-Fi, Salle informatique & ToIP (Ekahau, cluster IAP Aruba, CFO/CFA, AVAYA, Alcatel, DECT, Teams téléphonie)",
+                "level": "Opérationnel",
+                "sources": [
+                  "Alternance CTI",
+                  "CDI Smef Azur",
+                  "Legend Cup"
+                ]
+              },
+              {
+                "name": "Mobilité & IoT (MDM Jamf, déploiement ~100 iPhone, portail opérateur, Lucca, conformité Bluetooth > 4.2, protocoles IoT)",
+                "level": "Opérationnel",
+                "sources": [
+                  "CDI Smef Azur",
+                  "Alternance CTI",
+                  "BUT R&T"
+                ]
+              }
+            ],
+            "showInPdf": true
+          },
+          {
+            "id": "comp-cyber",
+            "title": "Cybersécurité & Supervision",
+            "subtitle": "Durcissement, détection, audit & réponse à incident",
+            "summary": "Sécurisation des équipements réseaux et accès, supervision d'infrastructure, analyse de risques et démarches offensives/défensives.",
+            "skills": [
+              {
+                "name": "Sécurité périmétrique & Accès (Cisco ASA, Stormshield, Fortinet, ACL, NAT/PAT, DMZ, VPN IPsec/SSL, Port-security, BPDUGuard, DHCP Snooping, bastion, LDAP, SSO « Passeport »)",
+                "level": "Avancé",
+                "sources": [
+                  "BUT R&T",
+                  "Projets BUT",
+                  "Alternance CTI",
+                  "CDI Smef Azur"
+                ]
+              },
+              {
+                "name": "Audit, Pentest & Réponse à incident (ANSSI/RGPD, Nmap, Nessus, Burp Suite, SQLmap, Metasploit, forensique logs, kill-chain, BIA, PCA/PRA)",
+                "level": "Opérationnel",
+                "sources": [
+                  "BUT R&T",
+                  "Projets BUT",
+                  "TryHackMe",
+                  "Alternance CTI"
+                ]
+              },
+              {
+                "name": "Supervision, EDR & SIEM/IDS (Centreon, SNMP, Nexthink, EDR SentinelOne ; notions Wazuh, Suricata)",
+                "level": "Opérationnel",
+                "sources": [
+                  "Alternance CTI",
+                  "CDI Smef Azur",
+                  "BUT R&T",
+                  "TryHackMe"
+                ]
+              }
+            ],
+            "showInPdf": true
+          },
+          {
+            "id": "comp-systemes",
+            "title": "Systèmes, Cloud & Support IT",
+            "subtitle": "Environnements hybrides, virtualisation & gestion de parc",
+            "summary": "Administration quotidienne de systèmes Windows/Linux hybrides, virtualisation, déploiement de postes et support utilisateurs.",
+            "skills": [
+              {
+                "name": "Systèmes, Annuaires & M365 (Windows Server 2012–2025, Linux/Bash, Active Directory, GPO, WSUS, PAW, Microsoft 365 : Teams, SharePoint, OneDrive, Outlook, Loop)",
+                "level": "Opérationnel",
+                "sources": [
+                  "OpenClassrooms",
+                  "BUT R&T",
+                  "Alternance CTI",
+                  "CDI Smef Azur"
+                ]
+              },
+              {
+                "name": "Virtualisation, Cloud & Hébergement (Hyper-V, VMware ESXi, iDRAC, Proxmox, VirtualBox, Azure hybride, OVH/Dolibarr/MySQL ; notions Docker, K8s, Packer, Terraform)",
+                "level": "Opérationnel",
+                "sources": [
+                  "BUT R&T",
+                  "Alternance CTI",
+                  "CDI Smef Azur"
+                ]
+              },
+              {
+                "name": "Déploiement, Parc (ITAM) & Support (MDT, FOG, Pulse, gestion de stocks/licences, ticketing Zammad & Clearquest, support N1/N2/N3)",
+                "level": "Avancé",
+                "sources": [
+                  "Stage Mairie",
+                  "Alternance CTI",
+                  "CDI Smef Azur"
+                ]
+              }
+            ],
+            "showInPdf": true
+          },
+          {
+            "id": "comp-dev-auto",
+            "title": "Développement, Automatisation & IA",
+            "subtitle": "Scripting, web, no-code & IA agentique",
+            "summary": "Automatisation de tâches d'administration, développement d'outils web/mobiles et intégration de solutions no-code et IA.",
+            "skills": [
+              {
+                "name": "Scripting & Automatisation (PowerShell, Bash, Python, Power Automate, Zapier, Airtable)",
+                "level": "Opérationnel",
+                "sources": [
+                  "OpenClassrooms",
+                  "BUT R&T",
+                  "Alternance CTI",
+                  "CDI Smef Azur"
+                ]
+              },
+              {
+                "name": "Développement Web & Mobile (HTML5, CSS3, JavaScript, PHP, React, TypeScript, Three.js, GitHub Actions, Java Android Studio, API REST)",
                 "level": "Pratique",
-                "sources": ["BUT R&T", "Projets BUT", "CDI Smef Azur"]
+                "sources": [
+                  "BUT R&T",
+                  "Projets BUT",
+                  "Projet THE ORB"
+                ]
+              },
+              {
+                "name": "Bases de données & IA agentique (SQLite, MySQL, Microsoft Copilot en mode agentique pour diagnostic et procédures)",
+                "level": "Pratique",
+                "sources": [
+                  "BUT R&T",
+                  "Projets BUT",
+                  "CDI Smef Azur"
+                ]
               }
             ],
             "showInPdf": true
@@ -485,32 +635,44 @@
           {
             "id": "comp-gestion-sciences",
             "title": "Gestion de projet & Sciences",
-            "subtitle": "Méthodologie, pilotage prestataires & rigueur expérimentale",
-            "summary": "Conduite de projets techniques de l'étude de marché à la documentation, nourrie par une solide culture scientifique.",
+            "subtitle": "Pilotage IT, avant-vente & rigueur expérimentale",
+            "summary": "Conduite de projets techniques de l'étude de besoin à la mise en production, nourrie par une solide culture scientifique.",
             "skills": [
               {
-                "name": "Gestion de projet & Méthodologie (cahier des charges, Gantt, RACI, analyse de risques, agilité, éco-responsabilité, devis prestataires, documentation de passation)",
-                "level": "Avancé",
+                "name": "Pilotage de projet IT (cahier des charges, Gantt, matrice RACI, analyse des risques, méthodes agiles/Scrum, suivi Monday)",
+                "level": "Opérationnel",
                 "sources": [
-                  "Licence SVT",
                   "BUT R&T",
                   "Projets BUT",
+                  "Legend Cup",
                   "Alternance CTI"
                 ]
               },
               {
-                "name": "Culture scientifique & Environnement (démarche expérimentale, protocoles laboratoire, statistiques appliquées, écologie)",
-                "level": "Avancé",
-                "sources": ["Licence SVT", "Stage Arthropologia"]
+                "name": "Avant-vente, Prestataires & Documentation (étude de marché, comparaison de devis, soutenances jury, documentation technique de passation)",
+                "level": "Opérationnel",
+                "sources": [
+                  "Legend Cup",
+                  "Alternance CTI",
+                  "CDI Smef Azur"
+                ]
+              },
+              {
+                "name": "Démarche scientifique & Environnement (protocoles expérimentaux, statistiques appliquées, écologie, inventaires naturalistes)",
+                "level": "Opérationnel",
+                "sources": [
+                  "Licence SVT",
+                  "Stage Arthropologia"
+                ]
               }
             ],
-            "showInPdf": false
+            "showInPdf": true
           },
           {
             "id": "comp-soft-skills",
             "title": "Compétences transversales",
             "subtitle": "Soft Skills & posture professionnelle",
-            "summary": "Savoir-être éprouvés en environnements techniques critiques, projets collaboratifs et accompagnement utilisateurs.",
+            "summary": "Savoir-être éprouvés en environnements techniques exigeants, projets collaboratifs et accompagnement utilisateurs.",
             "skills": [
               {
                 "name": "Diagnostic méthodique & Troubleshooting (modèle OSI, analyse de logs)",
@@ -523,45 +685,23 @@
                 ]
               },
               {
+                "name": "Pédagogie, vulgarisation & Accompagnement utilisateurs",
+                "level": "Clé",
+                "sources": [
+                  "Licence SVT",
+                  "Projets BUT",
+                  "Alternance CTI",
+                  "CDI Smef Azur"
+                ]
+              },
+              {
                 "name": "Analyse, synthèse & Esprit critique",
                 "level": "Clé",
                 "sources": [
                   "Licence SVT",
                   "BUT R&T",
                   "Projets BUT",
-                  "Alternance CTI",
-                  "CDI Smef Azur"
-                ]
-              },
-              {
-                "name": "Pédagogie & Accompagnement au changement",
-                "level": "Clé",
-                "sources": [
-                  "Licence SVT",
-                  "Stage Arthropologia",
-                  "Alternance CTI",
-                  "CDI Smef Azur"
-                ]
-              },
-              {
-                "name": "Communication écrite & orale (procédures, PCA/PRA, restitution)",
-                "level": "Clé",
-                "sources": [
-                  "Licence SVT",
-                  "BUT R&T",
-                  "Projets BUT",
-                  "Alternance CTI",
-                  "CDI Smef Azur"
-                ]
-              },
-              {
-                "name": "Organisation, autonomie & Gestion des priorités",
-                "level": "Clé",
-                "sources": [
-                  "Licence SVT",
-                  "Projets BUT",
-                  "Alternance CTI",
-                  "CDI Smef Azur"
+                  "Alternance CTI"
                 ]
               },
               {
@@ -569,9 +709,9 @@
                 "level": "Clé",
                 "sources": [
                   "Licence SVT",
-                  "Pré-BUT",
+                  "OpenClassrooms",
                   "BUT R&T",
-                  "Projets BUT",
+                  "TryHackMe",
                   "Alternance CTI",
                   "CDI Smef Azur"
                 ]
@@ -584,36 +724,60 @@
       "certifications": {
         "categoryId": "certifications",
         "sectionKind": "certification",
-        "intro": "Certifications techniques reconnues en cybersécurité, réseaux et maîtrise linguistique.",
+        "intro": "Certifications techniques en cybersécurité et réseaux, complétées par des validations linguistiques.",
         "items": [
           {
             "id": "cert-csna",
             "title": "Stormshield — CSNA",
             "subtitle": "Certified Stormshield Network Administrator",
-            "badge": "Obtenue · 2026",
+            "badge": "Obtenue",
             "period": "2026",
             "summary": "Validation de l'administration, du filtrage, de la politique de sécurité, des tunnels VPN et du maintien opérationnel des pare-feu Stormshield Network Security.",
-            "tags": ["Pare-feu", "Stormshield", "Sécurité périmétrique"],
+            "tags": [
+              "Stormshield",
+              "Pare-feu",
+              "Sécurité périmétrique"
+            ],
             "showInPdf": true
           },
           {
             "id": "cert-ccna",
             "title": "Cisco — CCNA 1, 2 & 3 v7",
             "subtitle": "Cisco Networking Academy",
-            "badge": "Obtenues · 2024–2025",
+            "badge": "Obtenue",
             "period": "2024 – 2025",
-            "summary": "Validation progressive des 3 modules officiels Cisco : fondamentaux réseaux (CCNA 1, 2024), commutation/routage/sans fil (CCNA 2, 2024) et réseaux d'entreprise, sécurité & automatisation (CCNA 3, 2025).",
-            "tags": ["CCNA 1 v7", "CCNA 2 v7", "CCNA 3 v7", "Cisco"],
+            "summary": "Validation progressive des 3 modules officiels Cisco : fondamentaux réseaux (CCNA 1, 2024), commutation, routage et sans-fil (CCNA 2, 2024), puis réseaux d'entreprise, sécurité et automatisation (CCNA 3, 2025).",
+            "tags": [
+              "CCNA 1 v7",
+              "CCNA 2 v7",
+              "CCNA 3 v7",
+              "Cisco"
+            ],
             "showInPdf": true
           },
           {
-            "id": "cert-langues",
-            "title": "TOEIC (Anglais) & Projet Voltaire (Français)",
+            "id": "cert-langues-français",
+            "title": "Projet Voltaire",
             "subtitle": "Certifications linguistiques",
-            "badge": "2024 – 2026",
-            "period": "2024 – 2026",
-            "summary": "Anglais technique et professionnel validé par le TOEIC (2026 — Score : [à compléter]) et maîtrise rédactionnelle du français certifiée par le Projet Voltaire (2024 — Score : [à compléter]).",
-            "tags": ["TOEIC 2026", "Projet Voltaire 2024", "Anglais pro"],
+            "badge": "Obtenue (754 pts)",
+            "period": "2024",
+            "summary": "Maîtrise rédactionnelle du français certifiée par le Projet Voltaire.",
+            "tags": [
+              "Projet Voltaire"
+            ],
+            "showInPdf": true
+          },
+          {
+            "id": "cert-langues-anglais",
+            "title": "TOEIC",
+            "subtitle": "Certifications linguistiques",
+            "badge": "Obtenue (850 pts)",
+            "period": "2026",
+            "summary": "Anglais technique et professionnel (niveau B2) validé par le TOEIC.",
+            "tags": [
+              "TOEIC 2026",
+              "Anglais B2"
+            ],
             "showInPdf": true
           }
         ]
@@ -621,7 +785,7 @@
       "contact": {
         "categoryId": "contact",
         "sectionKind": "contact",
-        "intro": "Échangeons autour de vos projets réseaux, systèmes ou cybersécurité.",
+        "intro": "Échangeons autour de projets réseaux, systèmes ou cybersécurité.",
         "items": [
           {
             "id": "contact-liens",
@@ -663,8 +827,8 @@
     "identity": {
       "fullName": "Pierre EYSSERIC",
       "headline": "Network, Systems & IT Support Technician",
-      "availability": "Permanent role at Smef Azur · Cybersecurity Track",
-      "location": "Avignon, France — Driver's license & vehicle",
+      "availability": "Permanent role (CDI) at Smef Azur",
+      "location": "Avignon (84), France — Driver's license & vehicle",
       "email": "p.eysseric@gmail.com",
       "links": [
         {
@@ -686,88 +850,80 @@
         "id": "networks-infra",
         "label": "Networks & Infra",
         "rank": "A",
-        "value": 0.92
+        "value": 0.90
       },
       {
         "id": "analysis-triage",
         "label": "Analysis & Triage",
         "rank": "A",
-        "value": 0.88
+        "value": 0.80
       },
       {
         "id": "delivery-comms",
         "label": "Delivery & Comms",
         "rank": "A",
-        "value": 0.86
+        "value": 0.85
       },
       {
         "id": "systems-ops",
         "label": "Systems & IT Ops",
         "rank": "B",
-        "value": 0.8
+        "value": 0.7
       },
       {
         "id": "cyber-defense",
         "label": "Cyber Defense",
-        "rank": "B",
-        "value": 0.8
+        "rank": "C",
+        "value": 0.6
       },
       {
         "id": "scripting-dev",
         "label": "Scripting & Dev",
         "rank": "B",
-        "value": 0.74
+        "value": 0.75
       }
     ],
     "sections": {
       "profil": {
         "categoryId": "profil",
         "sectionKind": "profile",
-        "intro": "Hybrid background combining scientific rigor, network & systems infrastructure, and ongoing cybersecurity upskilling.",
+        "intro": "Hands-on versatility in networks, systems, and IT support, backed by scientific rigor and a genuine passion for cybersecurity.",
         "items": [
           {
             "id": "profil-synthese",
-            "title": "Summary & Positioning",
-            "subtitle": "Network, Systems & IT Support Technician",
-            "badge": "Avignon, France · Mobile",
-            "summary": "Graduate of a Bachelor's degree (BUT) in Networks & Telecommunications (Cybersecurity track) following a B.Sc. in Life & Earth Sciences, currently working full-time as an IT Support Technician at Smef Azur. Comfortable across network infrastructure, operational support, security hardening, and user enablement.",
+            "title": "Summary",
+            "subtitle": "Infrastructure, IT Support & Cybersecurity",
+            "badge": "Operational · 2+ years of experience",
+            "summary": "Graduate of a Bachelor's degree (BUT) in Networks & Telecommunications (Cybersecurity track) following a B.Sc. in Life & Earth Sciences, I currently administer Smef Azur's hybrid IT infrastructure in a permanent role after a two-year apprenticeship at the French National Health Insurance IT Data Center (CTI). My dual scientific and technical background enables me to diagnose issues quickly, strengthen infrastructure reliability, and support users with clear pedagogy while actively growing my cybersecurity skills.",
             "highlights": [
-              "Hands-on multi-environment experience: ~100 iPhone 17 fleet rollout, M365/AD, Hyper-V & ESXi virtualization, LAN/WAN/Wi-Fi infrastructure.",
-              "Dual scientific (B.Sc. Life & Earth Sciences) and technical (BUT Networks & Cyber) background fostering structured diagnostics and clear communication.",
-              "Based in Avignon, France (age 26, driver's license & vehicle)."
+              "Infrastructure & Fleet: mobile fleet rollout, hybrid AD/M365/Azure environments, virtualization (Hyper-V, ESXi), and LAN/WAN/Wi-Fi networks.",
+              "Method & Pedagogy: experienced in demanding environments (National Health Insurance, multi-site SMB), with a strong focus on structured troubleshooting, automation, and user support.",
+              "Cybersecurity Projects & Practice: incident response and forensics (cyberattack simulation, BCP/DRP), pentesting and web auditing, LAN hardening, and risk analysis / ANSSI compliance."
             ],
             "tags": [
-              "Networks & Telecoms",
+              "Networks & Infrastructure",
               "Systems & IT Support",
-              "Cybersecurity",
-              "User Enablement"
+              "Cybersecurity Projects",
+              "Pedagogy & Method"
             ],
-            "showInPdf": true
-          },
-          {
-            "id": "profil-veille-soc",
-            "title": "Cybersecurity Upskilling",
-            "subtitle": "TryHackMe — SOC Level 1 Path",
-            "badge": "In progress",
-            "summary": "Continuous self-driven hands-on training in Blue Team and Security Operations (SOC) fundamentals to strengthen alert triage, intrusion detection, and investigation skills.",
-            "highlights": [
-              "TryHackMe SOC Level 1 path: alert triage, log analysis, threat detection, and incident response.",
-              "Ongoing lab practice complementing CSNA and CCNA certifications."
-            ],
-            "tags": ["TryHackMe", "SOC Level 1", "Blue Team", "Threat Watch"],
             "showInPdf": true
           },
           {
             "id": "profil-interets",
             "title": "Personal Interests",
             "subtitle": "Balance, discipline & nature",
-            "summary": "Activities that foster perseverance, self-control, and keen observation.",
+            "summary": "Personal practices that fuel my consistency, stress management, and attention to detail every day.",
             "highlights": [
-              "Sports & Discipline: Calisthenics, Freeskate inline skating.",
-              "Well-being: Meditation.",
-              "Environment: Naturalist observation and biodiversity."
+              "Sports & Discipline: Calisthenics (methodical progression), Freeskate inline skating (agility, balance, and quick decision-making).",
+              "Focus: Meditation (calm and perspective).",
+              "Nature: Hiking, naturalist observation, and biodiversity (a lasting legacy of my Life & Earth Sciences background)."
             ],
-            "tags": ["Calisthenics", "Freeskate", "Meditation", "Biodiversity"],
+            "tags": [
+              "Calisthenics",
+              "Freeskate",
+              "Meditation",
+              "Biodiversity"
+            ],
             "showInPdf": true
           }
         ]
@@ -780,16 +936,16 @@
           {
             "id": "exp-smef-azur",
             "title": "IT Support & Systems Technician",
-            "subtitle": "Smef Azur",
+            "subtitle": "Smef Azur (GPSA - GTI Group)",
             "badge": "Permanent (CDI)",
-            "period": "Since November 2026",
-            "location": "France",
-            "summary": "Day-to-day IT administration, mobile fleet deployment, user support, and operational security & agentic AI automation.",
+            "period": "November 2026 – Present",
+            "location": "La Fare-les-Oliviers (13), France",
+            "summary": "Day-to-day IT administration, mobile fleet deployment, user support, and initial operational security and AI automation initiatives.",
             "highlights": [
               "Mobile Fleet & VoIP: rolled out ~100 iPhone 17 devices (documentation, training workshop, distribution), Jamf MDM administration, mobile line management (carrier portal, Teams, Lucca HR sync).",
-              "Identity, M365 & Virtualization: Microsoft 365 account/license lifecycle, Teams telephony, Loop knowledge sharing, Active Directory, and Hyper-V administration (Windows Server 2012–2025) via PAW (VM creation/cloning, Multigest).",
-              "Support, Hosting & Security: Zammad ticketing, business software & license management, OVH hosting (Dolibarr upgrades, MySQL), initial Fortinet firewall and SentinelOne EDR operations.",
-              "Agentic AI: adopted Microsoft Copilot in agentic mode for troubleshooting & automation (built an interactive game-style procedure after a Microsoft / Orange conference)."
+              "Identity, M365 & Virtualization: Microsoft 365 account/license management, Teams telephony, Loop, Active Directory, and Hyper-V administration (Windows Server 2012/2025) via PAW.",
+              "Support & Security: Zammad ticketing, business software licenses, OVH hosting (Dolibarr updates, MySQL), initial Fortinet firewall and SentinelOne EDR operations.",
+              "Agentic AI: adopted Microsoft Copilot for diagnostics and automation (troubleshooting and interactive procedures)."
             ],
             "tags": [
               "Jamf",
@@ -806,21 +962,21 @@
           {
             "id": "exp-cti-sophia",
             "title": "Network & IT Support Technician",
-            "subtitle": "CTI Sophia-Antipolis — French National Health Insurance (SILSI)",
-            "badge": "Apprenticeship · 2 yrs",
+            "subtitle": "CTI Sophia-Antipolis (French National Health Insurance)",
+            "badge": "Apprenticeship Contract",
             "period": "September 2024 – August 2026",
-            "location": "Sophia-Antipolis, France",
-            "summary": "Contributed to core network, telephony, and security modernization projects at a National Health Insurance IT Data Processing Center.",
+            "location": "Sophia-Antipolis (06), France",
+            "summary": "Contributed to core network, telephony, and security infrastructure projects for the Sophia-Antipolis IT Data Processing Center (CTI) and the Marseille Inter-Regional Publishing Center (CEIR).",
             "highlights": [
-              "LAN/WAN & VoIP Infrastructure: ZenMap topology mapping & RJ45 inventory (CTI/CEIR), LAN redesign & WAN carrier migration, technical coordination of server room relocation (floor 2 → floor 1 during power/cabling renovation), Alcatel-to-Avaya VoIP migration (DECT, Monday tracking).",
-              "End-to-End Wi-Fi Project Ownership: first 3-floor Wi-Fi deployment (corporate & guest), vendor consultations, floorplan coverage studies, quote comparisons, and rollout of a 10-AP IAP cluster.",
-              "Operational Cybersecurity & Monitoring: vulnerability assessments, bastion onboarding, Cisco/HPE/Aruba switch hardening, software risk reviews, 'Passeport' SSO access rights, Bluetooth > 4.2 compliance audit, Centreon monitoring, and Nexthink endpoint tracking.",
-              "Run & Documentation: ESXi physical server & iDRAC setup, ITAM/inventory lifecycle, on-site/remote support, and network handover documentation."
+              "LAN/WAN & VoIP Infrastructure: ZenMap topology mapping and RJ45 inventory (CTI/CEIR), LAN redesign and WAN revision (carrier change), technical coordination of the server room relocation (power/cabling renovation), Alcatel-to-Avaya VoIP migration (DECT, tracked in Monday).",
+              "End-to-End Wi-Fi Project Ownership: 3-floor Wi-Fi coverage (corporate & guest), market study and vendor consultations, floorplan coverage analysis, quote comparisons, and rollout of a 10-AP IAP cluster.",
+              "Cybersecurity & Monitoring: software vulnerability analysis, equipment onboarding onto bastion servers, HPE/Aruba switch hardening, access rights management via Passeport, Bluetooth > 4.2 compliance, Centreon monitoring, and endpoint tracking with Nexthink.",
+              "Run & Documentation: ESXi / iDRAC server setup, ITAM/inventory management, user support, and technical documentation."
             ],
             "tags": [
-              "Cisco / Aruba",
+              "HPE / Aruba",
               "Wi-Fi IAP",
-              "Avaya VoIP",
+              "VoIP",
               "Centreon",
               "Nexthink",
               "ESXi",
@@ -830,17 +986,24 @@
           },
           {
             "id": "exp-prepa-but-mairie",
-            "title": "IT Discovery & Pre-Degree Preparation",
-            "subtitle": "Municipal IT Internship & OpenClassrooms",
-            "badge": "IT Transition",
-            "period": "2022 – 2023",
-            "summary": "Practical immersion and self-paced training in networking, Windows/Linux administration, and cybersecurity fundamentals prior to entering the BUT program.",
+            "title": "IT & Cybersecurity Discovery Internship",
+            "subtitle": "Town Hall (Mairie)",
+            "badge": "Internship",
+            "period": "January 2023",
+            "location": "Le Pontet (84), France",
+            "summary": "Practical immersion and hands-on introduction to cybersecurity fundamentals.",
             "highlights": [
               "Built a remote OS deployment script using FOG in a municipal environment.",
-              "Learned networking fundamentals, Windows/Linux administration, cybersecurity basics, and Python scripting."
+              "Explored PC hardware components.",
+              "Acquired cybersecurity fundamentals."
             ],
-            "tags": ["FOG", "Python", "Linux", "Windows", "Networking"],
-            "showInPdf": false
+            "tags": [
+              "FOG",
+              "Cybersecurity Fundamentals",
+              "Windows",
+              "Hardware"
+            ],
+            "showInPdf": true
           },
           {
             "id": "exp-arthropologia",
@@ -848,78 +1011,46 @@
             "subtitle": "Arthropologia",
             "badge": "Internship",
             "period": "May 2021 – July 2021",
-            "location": "Lyon area, France",
+            "location": "Lyon area (69), France",
             "summary": "Field biodiversity surveys, laboratory specimen curation, and public outreach on pollinator conservation.",
             "highlights": [
-              "Conducted field surveys, captures (pan traps, sweep nets), and in-flight identification.",
+              "Conducted field surveys, captures (pan traps, sweep nets), and pollinator identification.",
               "Morphotype sorting, bumblebee identification training, pinning, labeling, and wild bee collection management.",
               "Public education and scientific outreach on biodiversity."
             ],
-            "tags": ["Field Rigor", "Taxonomy", "Outreach"],
-            "showInPdf": false
+            "tags": [
+              "Field Rigor",
+              "Taxonomy",
+              "Outreach"
+            ],
+            "showInPdf": true
           }
         ]
       },
       "formations": {
         "categoryId": "formations",
         "sectionKind": "education",
-        "intro": "Dual university background combining specialized network/cybersecurity training with a scientific foundation.",
+        "intro": "Dual university background (scientific and technical) complemented by active, continuous self-learning in IT and cybersecurity.",
         "items": [
           {
-            "id": "form-but-rt",
-            "title": "Bachelor (BUT) in Networks & Telecommunications — Cybersecurity Track",
-            "subtitle": "IUT Nice Côte d'Azur",
-            "badge": "3-year Degree · Graduated",
-            "period": "September 2023 – August 2026",
-            "location": "Sophia-Antipolis, France",
-            "summary": "Practice-oriented degree (including a 2-year apprenticeship at CTI) covering enterprise networking, defensive/offensive cybersecurity, systems, Cloud, and telecommunications.",
+            "id": "form-tryhackme",
+            "title": "TryHackMe - Cybersecurity Path",
+            "subtitle": "Cyber Security 101 · Target: SOC Level 1",
+            "badge": "Online Training",
+            "period": "Ongoing",
+            "summary": "Regular hands-on practice across guided labs and realistic scenarios to strengthen core cybersecurity fundamentals.",
             "highlights": [
-              "Networks & Telecoms: multi-site LAN/WAN, carrier networks, IPv4/IPv6, VLANs, OSPF, QoS, wireless, and IP communications.",
-              "Cybersecurity & Monitoring: risk analysis, GDPR/ANSSI compliance, LAN/system hardening (ACLs, cryptography), pentesting, monitoring, and forensics.",
-              "Systems, Cloud, IoT & Dev: OS administration, virtualization, containers, Cloud, IoT, databases, and automation."
+              "Cyber Security 101 (in progress): networking fundamentals, Linux/Windows systems, cryptography, web security, and offensive/defensive basics.",
+              "Goal: SOC Level 1 path (log analysis, intrusion detection, and incident response).",
+              "Real-world tie-in: continuously connected to my day-to-day exposure to monitoring and protection tools (Centreon, Nexthink, SentinelOne)."
             ],
             "tags": [
-              "BUT Networks & Telecoms",
-              "Cybersecurity",
-              "Networking",
-              "Cloud & Systems"
+              "TryHackMe",
+              "Cyber Security 101",
+              "Hands-On Labs",
+              "Self-Learning",
+              "SOC"
             ],
-            "showInPdf": true
-          },
-          {
-            "id": "form-licence-svt",
-            "title": "B.Sc. in Life and Earth Sciences (SVT)",
-            "subtitle": "Avignon University — Jean-Henri Fabre Campus",
-            "badge": "3-year Degree · Earned",
-            "period": "Graduated in 2022",
-            "location": "Avignon, France",
-            "summary": "Comprehensive scientific education that built my methodological rigor, critical analysis, and structured experimental approach.",
-            "highlights": [
-              "Life & Environmental Sciences: cell/molecular biology, genetics, microbiology, applied ecology, field inventories, and cartography.",
-              "Experimental Method: protocol design, laboratory workflows, applied statistics, and scientific project management."
-            ],
-            "tags": ["Scientific Method", "Statistics", "Critical Analysis"],
-            "showInPdf": true
-          }
-        ]
-      },
-      "projets": {
-        "categoryId": "projets",
-        "sectionKind": "project",
-        "intro": "Academic, industrial, and hands-on cybersecurity projects demonstrating practical execution.",
-        "items": [
-          {
-            "id": "projet-tryhackme-soc",
-            "title": "Hands-On SOC Training — TryHackMe",
-            "subtitle": "SOC Level 1 Path (Blue Team)",
-            "badge": "Ongoing",
-            "period": "Ongoing",
-            "summary": "Regular practical Blue Team and SOC labs focused on alert triage, intrusion detection, log investigation, and incident response.",
-            "highlights": [
-              "SIEM alert triage, event correlation, and incident investigation.",
-              "Network and host forensics across realistic attack scenarios."
-            ],
-            "tags": ["TryHackMe", "SOC", "Blue Team", "Incident Response"],
             "links": [
               {
                 "label": "View my TryHackMe profile",
@@ -929,211 +1060,398 @@
             "showInPdf": true
           },
           {
-            "id": "projet-chsf-pca-pra",
-            "title": "Incident Response & Business Continuity (CHSF Cyberattack Simulation)",
-            "subtitle": "Forensics · ANSSI / NIST · BCP / DRP",
-            "badge": "Cyber Capstone",
-            "period": "2025 – 2026",
-            "summary": "Full-scale hospital cyberattack simulation inspired by the CHSF incident: log forensics, attack chain reconstruction, and continuity planning.",
+            "id": "form-but-rt",
+            "title": "Bachelor (BUT) in Networks & Telecommunications — Cybersecurity Track",
+            "subtitle": "IUT Nice Côte d'Azur",
+            "badge": "3-year Degree · Graduated",
+            "period": "September 2023 – August 2026",
+            "location": "Sophia-Antipolis (06), France",
+            "summary": "Practice-oriented degree (including a 2-year apprenticeship at CTI) covering enterprise networking, defensive/offensive cybersecurity, systems, Cloud, and telecommunications.",
             "highlights": [
-              "Log forensics and attack reconstruction using ANSSI / NIST frameworks (kill-chain, timeline, root-cause tree).",
-              "Business Impact Analysis (BIA) and structured BCP / DRP drafting."
+              "Networks & Telecoms: multi-site LAN/WAN, carrier networks, IPv4/IPv6, VLANs, OSPF, QoS, wireless, and IP communications.",
+              "Cybersecurity & Monitoring: risk analysis, GDPR/ANSSI compliance, LAN/system hardening (ACLs, cryptography), pentesting, monitoring, and forensics.",
+              "Systems, Cloud, IoT & Dev: OS administration, virtualization, containerization, Cloud, IoT, databases, and automation.",
+              "Project Management: requirements analysis and specifications, planning (Gantt, PERT, V-model), Agile methods (Scrum), technical documentation, jury defenses, and teamwork."
             ],
-            "tags": ["Forensics", "ANSSI / NIST", "BIA", "BCP / DRP"],
+            "tags": [
+              "BUT Networks & Telecoms",
+              "Cybersecurity",
+              "Networking",
+              "Cloud & Systems",
+              "Project Management"
+            ],
             "showInPdf": true
           },
           {
-            "id": "projet-infra-multisite",
-            "title": "Secure Multi-Site Enterprise Network Infrastructure",
-            "subtitle": "3-Tier Architecture · Cisco ASA · VPN",
-            "badge": "Networking Project",
-            "period": "2024 – 2025",
-            "summary": "Design and deployment (Packet Tracer and physical hardware) of a resilient, segmented, end-to-end hardened multi-site enterprise network.",
+            "id": "form-openclassrooms",
+            "title": "OpenClassrooms - IT Fundamentals",
+            "subtitle": "Self-taught preparation prior to entering the BUT program",
+            "badge": "Online Training",
+            "period": "2022 – 2023",
+            "summary": "Self-directed learning track completed ahead of my transition into IT to build solid foundations in networking, operating systems, and programming.",
             "highlights": [
-              "3-tier topology, Data/Voice/Management VLANs, multi-area OSPF, HSRP, and Rapid-PVST.",
-              "Switch hardening (PortFast, BPDUGuard, Port-security, SSH), Cisco ASA firewall (NAT/PAT, DMZ), and IPsec / SSL AnyConnect VPN tunnels."
+              "Technical fundamentals: network architecture (TCP/IP), Windows/Linux administration, and introduction to cybersecurity.",
+              "Coding foundations: Python basics and automation scripting."
             ],
-            "tags": ["OSPF", "HSRP", "Cisco ASA", "IPsec / SSL VPN", "DMZ"],
+            "tags": [
+              "OpenClassrooms",
+              "Self-Taught",
+              "Networking",
+              "OS"
+            ],
+            "showInPdf": false
+          },
+          {
+            "id": "form-licence-svt",
+            "title": "B.Sc. in Life and Earth Sciences (SVT)",
+            "subtitle": "Avignon University — Jean-Henri Fabre Campus",
+            "badge": "3-year Degree · Graduated",
+            "period": "September 2018 – August 2021",
+            "location": "Avignon (84), France",
+            "summary": "University scientific foundation that shaped my methodological rigor, critical analysis, and ability to structure and document complex protocols.",
+            "highlights": [
+              "Scientific method: experimental protocol design, applied statistics, critical data analysis, and written/verbal reporting.",
+              "Life & Environmental Sciences: biology, microbiology, applied ecology, field inventories, and cartography."
+            ],
+            "tags": [
+              "Scientific Rigor",
+              "Data Analysis",
+              "Biology & Environment"
+            ],
+            "showInPdf": true
+          }
+        ]
+      },
+      "projets": {
+        "categoryId": "projets",
+        "sectionKind": "project",
+        "intro": "Personal and academic projects demonstrating hands-on execution in networking, systems, cybersecurity, and development.",
+        "items": [
+          {
+            "id": "projet-the-orb",
+            "title": "THE ORB - Interactive 3D Resume",
+            "subtitle": "React - TypeScript - Three.js - GSAP",
+            "badge": "Personal Project",
+            "period": "2026",
+            "summary": "Designed and deployed a 100% static interactive 3D web resume combining an immersive experience, decoupled modular architecture, and automated A4 PDF resume generation.",
+            "highlights": [
+              "3D Experience & Animations: interactive WebGL orb (Three.js, GSAP) with free rotation, electric hover effects, and a 9-symbol entry puzzle (paired with direct recruiter access).",
+              "Clean Bilingual Architecture: strict separation between React/TypeScript rendering and JSON data (FR/EN), with automated A4 PDF resume generation.",
+              "Static Deployment: GitHub Pages hosting, GitHub Actions CI/CD pipeline, and frontend security best practices."
+            ],
+            "tags": [
+              "React / TypeScript",
+              "Three.js",
+              "GSAP",
+              "GitHub Pages"
+            ],
+            "links": [
+              {
+                "label": "View GitHub repository",
+                "href": "https://github.com/P-ey8"
+              }
+            ],
+            "showInPdf": true
+          },
+          {
+            "id": "projet-chsf-pca-pra",
+            "title": "Incident Response & Business Continuity (Simulation)",
+            "subtitle": "Forensics - ANSSI / NIST - BCP / DRP",
+            "badge": "BUT Cyber Project",
+            "period": "2025 – 2026",
+            "summary": "Full-scale major cyberattack simulation inspired by the CHSF hospital incident: log investigation, attack chain reconstruction, and continuity planning.",
+            "highlights": [
+              "Log forensics and attack reconstruction using ANSSI / NIST frameworks (kill-chain, timeline, root-cause tree).",
+              "Business Impact Analysis (BIA) and structured BCP / DRP drafting.",
+              "Post-incident remediation and hardening recommendations."
+            ],
+            "tags": [
+              "Forensics",
+              "ANSSI / NIST",
+              "BIA",
+              "BCP / DRP"
+            ],
+            "showInPdf": true
+          },
+          {
+            "id": "projet-legend-cup",
+            "title": "Legend Cup Competition — Full IT Infrastructure & PoC",
+            "subtitle": "1st Place · Winning Team",
+            "badge": "BUT Project",
+            "period": "December 2025 – February 2026",
+            "summary": "Inter-team challenge simulating the creation of an IT consulting firm tasked with designing, budgeting, and defending a complete enterprise IT and security infrastructure from end to end.",
+            "highlights": [
+              "End-to-End Secure Architecture: network design, firewalling, servers & Active Directory, Wi-Fi, VoIP, physical security (CCTV), and support organization.",
+              "Delivery & Jury Defenses: weekly progress presentations defending technical and budgetary choices before a jury through to the finals.",
+              "Victory & PoC: selected as best team by the jury, winning the opportunity to implement part of the solution as a working Proof of Concept."
+            ],
+            "tags": [
+              "IT Architecture",
+              "Holistic Security",
+              "Pre-Sales",
+              "PoC"
+            ],
             "showInPdf": true
           },
           {
             "id": "projet-pentest-audit-web",
             "title": "Pentest Methodology & Web Audit Tool Design",
-            "subtitle": "Ethical Offensive Security & Architecture",
-            "badge": "Cyber Project",
+            "subtitle": "Ethical Offensive Security & Design",
+            "badge": "BUT Cyber Project",
             "period": "2025",
-            "summary": "End-to-end penetration testing methodology and design of an open-source white-hat web auditing tool.",
+            "summary": "Executed a structured penetration testing methodology on virtualized environments, paired with the functional design of a non-intrusive open-source web auditing tool.",
             "highlights": [
-              "Web vulnerability exploitation (Burp Suite), CVE exploitation (Metasploit), and network scanning (Nmap).",
-              "Designed an open-source web audit tool with scoring model, UI mockups, and automated report layout."
+              "Penetration Testing: reconnaissance and scanning (Nmap, Nessus), web & SQLi exploitation (Burp Suite, SQLmap), CVE exploitation (Metasploit), and remediation reporting.",
+              "White-Hat Web Audit Tool Design: selection of permissive open-source tools, scoring model, UI mockups, and automated report template."
             ],
-            "tags": ["Burp Suite", "Metasploit", "Nmap", "Web Audit"],
-            "showInPdf": true
-          },
-          {
-            "id": "projet-thales-checklist",
-            "title": "Checklist Project — Thales Alenia Space",
-            "subtitle": "Embedded Web App on Raspberry Pi",
-            "badge": "Industry Partner",
-            "period": "2024",
-            "summary": "Built a dynamic web application for sharing avionics best practices, hosted on a Raspberry Pi 3B+.",
-            "highlights": [
-              "Interactive web UI (HTML5, CSS3, JavaScript, PHP) with dynamic filtering and PDF / Excel export.",
-              "Lightweight SQLite database deployed on Raspberry Pi 3B+."
+            "tags": [
+              "Burp Suite",
+              "Metasploit",
+              "Nmap / Nessus",
+              "Web Audit"
             ],
-            "tags": ["HTML5 / CSS3 / JS", "PHP", "SQLite", "Raspberry Pi"],
             "showInPdf": true
           },
           {
             "id": "projet-securite-lan",
-            "title": "LAN Access-Layer Security Lab",
-            "subtitle": "Lab Authoring & Countermeasures",
-            "badge": "Cyber Project",
-            "period": "2024 – 2025",
-            "summary": "Authored a complete hands-on lab covering Layer-2 access vulnerabilities and corresponding switch countermeasures.",
+            "title": "LAN Access-Layer Security",
+            "subtitle": "Lab Authoring & Layer-2 Countermeasures",
+            "badge": "BUT Cyber Project",
+            "period": "2025",
+            "summary": "Authored a complete hands-on lab (brief, topology, and appendices) demonstrating internal access-layer attacks and switch hardening countermeasures.",
             "highlights": [
-              "Demonstrated Layer-2 attack vectors and practical hardening configurations on managed switches."
+              "Attack vectors studied and reproduced: VLAN Spoofing / Double Tagging, BPDU Storm, DHCP Starvation, and DHCP Spoofing.",
+              "Deployed switch countermeasures (access & trunk port hardening, STP/BPDU protection, DHCP Snooping) and wrote the training guide."
             ],
-            "tags": ["Layer-2 Security", "Switch Hardening", "Training"],
+            "tags": [
+              "Layer-2 Security",
+              "VLAN / DHCP / STP",
+              "Switch Hardening",
+              "Training"
+            ],
             "showInPdf": false
           },
           {
             "id": "projet-android-tenor",
             "title": "Connected Android Application",
             "subtitle": "Mobile & Client/Server Development",
-            "badge": "Dev Project",
+            "badge": "BUT R&T Project",
             "period": "2024",
-            "summary": "Developed an interactive Java Android application communicating with a remote server and a third-party API.",
+            "summary": "Developed an interactive Java Android mobile application communicating with a remote server and a third-party API.",
             "highlights": [
-              "Android Studio UI (Java), Java/PHP server communication, and Tenor API integration."
+              "Mobile App: designed the interactive user interface in Java using Android Studio.",
+              "Backend & API: implemented Java/PHP client-server exchanges and integrated the Tenor REST API."
             ],
-            "tags": ["Java", "Android Studio", "PHP", "REST API"],
+            "tags": [
+              "Java",
+              "Android Studio",
+              "PHP",
+              "REST API"
+            ],
             "showInPdf": false
+          },
+          {
+            "id": "projet-infra-multisite",
+            "title": "Secure Multi-Site Enterprise Network Infrastructure",
+            "subtitle": "3-Tier Architecture · Cisco ASA 5505 · VPN",
+            "badge": "BUT R&T Project",
+            "period": "September 2024 – January 2025",
+            "summary": "Designed and deployed (Packet Tracer followed by physical Cisco hardware) a resilient, segmented, end-to-end hardened multi-site enterprise network.",
+            "highlights": [
+              "Architecture & Routing: 3-tier topology, IP addressing plan, Data/Voice/Management VLANs, multi-area OSPF, HSRP, Rapid-PVST, and EtherChannel.",
+              "Hardening & Firewalling: switch hardening (PortFast, BPDUGuard, Port-security, SSH) and perimeter filtering on Cisco ASA 5505 (NAT/PAT, DMZ).",
+              "Secure Interconnect: deployed site-to-site IPsec VPN tunnels and remote-access SSL AnyConnect VPN for mobile users."
+            ],
+            "tags": [
+              "OSPF / HSRP",
+              "Cisco ASA 5505",
+              "IPsec / SSL VPN",
+              "DMZ"
+            ],
+            "showInPdf": true
+          },
+          {
+            "id": "projet-thales-checklist",
+            "title": "Checklist Project — Thales Alenia Space",
+            "subtitle": "Project Management & Embedded Web App on Raspberry Pi",
+            "badge": "BUT Project with Thales Alenia Space",
+            "period": "September 2023 – June 2024",
+            "summary": "Team-led project management and development of a dynamic web application for sharing avionics validation best practices, deployed on Raspberry Pi 3B+.",
+            "highlights": [
+              "Project Management: client requirements gathering, scheduling (Gantt chart), role assignment (RACI matrix), risk analysis, and contingency handling.",
+              "Web Development: interactive UI (HTML5, CSS3, JavaScript, PHP) with multi-criteria filtering and PDF / Excel export.",
+              "Embedded Deployment: standalone hosting with a lightweight SQLite database on Raspberry Pi 3B+."
+            ],
+            "tags": [
+              "Project Management",
+              "HTML5 / CSS3 / JS",
+              "PHP / SQLite",
+              "Raspberry Pi"
+            ],
+            "showInPdf": true
           }
         ]
       },
       "competences": {
         "categoryId": "competences",
         "sectionKind": "skill",
-        "intro": "Comprehensive map of technical and transversal skills, preserving the exact provenance of each competency.",
+        "intro": "Consolidated overview of my technical, methodological, and transversal skills, linked to their learning and hands-on contexts.",
         "items": [
           {
-            "id": "comp-reseaux-telecoms",
-            "title": "Networks, Telecoms & IoT",
-            "subtitle": "LAN/WAN, Wi-Fi, VoIP & Mobile Fleet",
-            "summary": "Design, deployment, mapping, and operation of wired, wireless, telephony, and mobile infrastructures.",
+            "id": "comp-reseaux",
+            "title": "Networks, Telecoms & Mobility",
+            "subtitle": "Architectures, wireless, VoIP & mobile fleets",
+            "summary": "Design, deployment, mapping, and operation of wired networks, Wi-Fi, and unified communications infrastructures.",
             "skills": [
               {
-                "name": "Architecture & Routing (3-tier, IPv4/IPv6, 802.1Q VLANs, STP/Rapid-PVST, LACP, HSRP, OSPF, RIP, MPLS/BGP basics)",
-                "level": "Advanced",
-                "sources": ["BUT R&T", "BUT Projects", "CTI Apprenticeship"]
-              },
-              {
-                "name": "Hardware & Core Services (Cisco, HPE, Aruba, Packet Tracer, GNS3, Wireshark, DHCP, DNS, SSH, QoS)",
-                "level": "Advanced",
-                "sources": ["BUT R&T", "BUT Projects", "CTI Apprenticeship"]
-              },
-              {
-                "name": "Wi-Fi, VoIP & Server Room (IAP cluster, AVAYA, Alcatel, DECT, LAN/WAN, power/cabling, ZenMap/RJ45)",
-                "level": "Operational",
-                "sources": ["BUT R&T", "BUT Projects", "CTI Apprenticeship"]
-              },
-              {
-                "name": "IoT & Mobile Fleet (IoT protocols, Bluetooth > 4.2 compliance, iOS rollout, Jamf MDM, Teams, Lucca)",
-                "level": "Operational",
-                "sources": ["BUT R&T", "CTI Apprenticeship", "Smef Azur CDI"]
-              }
-            ],
-            "showInPdf": true
-          },
-          {
-            "id": "comp-cyber-supervision",
-            "title": "Cybersecurity & Monitoring",
-            "subtitle": "Perimeter Security, EDR, Forensics & Monitoring",
-            "summary": "Network and access hardening, infrastructure monitoring, risk analysis, and incident response workflows.",
-            "skills": [
-              {
-                "name": "Perimeter & Access Security (Cisco ASA, Stormshield, Fortinet, ACLs, NAT/PAT, DMZ, IPsec/SSL VPN, Port-security, BPDUGuard, bastion, LDAP, 'Passeport' SSO)",
+                "name": "Architecture & Routing (3-tier, IPv4/IPv6, 802.1Q VLANs, STP/Rapid-PVST, LACP/EtherChannel, HSRP, OSPF, RIP, MPLS/BGP basics)",
                 "level": "Advanced",
                 "sources": [
                   "BUT R&T",
                   "BUT Projects",
-                  "CTI Apprenticeship",
-                  "Smef Azur CDI"
+                  "Legend Cup",
+                  "CTI Apprenticeship"
                 ]
               },
               {
-                "name": "Audit, Pentest, EDR & Incident Response (ANSSI/GDPR, Burp Suite, Metasploit, Nmap, SentinelOne EDR, log forensics, kill-chain, BIA, BCP/DRP)",
-                "level": "Upper-Intermediate",
-                "sources": [
-                  "BUT R&T",
-                  "BUT Projects",
-                  "CTI Apprenticeship",
-                  "Smef Azur CDI"
-                ]
-              },
-              {
-                "name": "Monitoring & SIEM/IDS (Centreon, SNMP, Nexthink, Wazuh & Suricata basics)",
-                "level": "Operational",
-                "sources": ["BUT R&T", "CTI Apprenticeship"]
-              }
-            ],
-            "showInPdf": true
-          },
-          {
-            "id": "comp-systemes-support",
-            "title": "Systems, Cloud & IT Support",
-            "subtitle": "OS Administration, Virtualization, M365 & Run",
-            "summary": "Daily administration of servers, endpoints, virtualization platforms, and Tier 1–3 user support.",
-            "skills": [
-              {
-                "name": "Systems, Directories & M365 (Windows Server 2012–2025, Linux/Bash, Active Directory, PAW, Microsoft 365, Teams, Loop)",
-                "level": "Operational",
-                "sources": [
-                  "Pre-BUT",
-                  "BUT R&T",
-                  "CTI Apprenticeship",
-                  "Smef Azur CDI"
-                ]
-              },
-              {
-                "name": "Virtualization, Cloud & Hosting (Hyper-V, VMware ESXi, iDRAC, Proxmox, VirtualBox, OVH/Dolibarr/MySQL; Docker, K8s, Packer, Terraform, Azure basics)",
-                "level": "Operational",
-                "sources": ["BUT R&T", "CTI Apprenticeship", "Smef Azur CDI"]
-              },
-              {
-                "name": "Run, ITAM & Support (lifecycle/inventory, FOG OS deployment, business licenses, Zammad ticketing, Tier 1–3 support)",
+                "name": "Hardware, Modeling & Core Services (Cisco, HPE/Aruba, Packet Tracer, GNS3, Wireshark, ZenMap, DHCP, DNS, SSH, QoS)",
                 "level": "Advanced",
                 "sources": [
-                  "Pre-BUT",
-                  "BUT R&T",
-                  "CTI Apprenticeship",
-                  "Smef Azur CDI"
-                ]
-              }
-            ],
-            "showInPdf": true
-          },
-          {
-            "id": "comp-dev-data-ia",
-            "title": "Development, Data & AI",
-            "subtitle": "Scripting, Web, Databases & Agentic AI",
-            "summary": "Automation, web/mobile tooling, and practical adoption of agentic AI for IT diagnostics.",
-            "skills": [
-              {
-                "name": "Programming & Web (Python basics, admin scripts, HTML5/CSS3/JS/PHP, Java Android, REST APIs, Monday tracking)",
-                "level": "Hands-on",
-                "sources": [
-                  "Pre-BUT",
                   "BUT R&T",
                   "BUT Projects",
                   "CTI Apprenticeship"
                 ]
               },
               {
-                "name": "Databases & Agentic AI (SQLite, MySQL, Microsoft Copilot agentic workflows)",
+                "name": "Wi-Fi, Server Room & VoIP (Ekahau, Aruba IAP cluster, power/cabling, AVAYA, Alcatel, DECT, Teams telephony)",
+                "level": "Operational",
+                "sources": [
+                  "CTI Apprenticeship",
+                  "Smef Azur CDI",
+                  "Legend Cup"
+                ]
+              },
+              {
+                "name": "Mobility & IoT (Jamf MDM, ~100 iPhone rollout, carrier portal, Lucca, Bluetooth > 4.2 compliance, IoT protocols)",
+                "level": "Operational",
+                "sources": [
+                  "Smef Azur CDI",
+                  "CTI Apprenticeship",
+                  "BUT R&T"
+                ]
+              }
+            ],
+            "showInPdf": true
+          },
+          {
+            "id": "comp-cyber",
+            "title": "Cybersecurity & Monitoring",
+            "subtitle": "Hardening, detection, audit & incident response",
+            "summary": "Network and access hardening, infrastructure monitoring, risk analysis, and offensive/defensive security workflows.",
+            "skills": [
+              {
+                "name": "Perimeter & Access Security (Cisco ASA, Stormshield, Fortinet, ACLs, NAT/PAT, DMZ, IPsec/SSL VPN, Port-security, BPDUGuard, DHCP Snooping, bastion, LDAP, 'Passeport' SSO)",
+                "level": "Advanced",
+                "sources": [
+                  "BUT R&T",
+                  "BUT Projects",
+                  "CTI Apprenticeship",
+                  "Smef Azur CDI"
+                ]
+              },
+              {
+                "name": "Audit, Pentest & Incident Response (ANSSI/GDPR, Nmap, Nessus, Burp Suite, SQLmap, Metasploit, log forensics, kill-chain, BIA, BCP/DRP)",
+                "level": "Operational",
+                "sources": [
+                  "BUT R&T",
+                  "BUT Projects",
+                  "TryHackMe",
+                  "CTI Apprenticeship"
+                ]
+              },
+              {
+                "name": "Monitoring, EDR & SIEM/IDS (Centreon, SNMP, Nexthink, SentinelOne EDR; Wazuh & Suricata basics)",
+                "level": "Operational",
+                "sources": [
+                  "CTI Apprenticeship",
+                  "Smef Azur CDI",
+                  "BUT R&T",
+                  "TryHackMe"
+                ]
+              }
+            ],
+            "showInPdf": true
+          },
+          {
+            "id": "comp-systemes",
+            "title": "Systems, Cloud & IT Support",
+            "subtitle": "Hybrid environments, virtualization & fleet management",
+            "summary": "Daily administration of hybrid Windows/Linux systems, virtualization, workstation deployment, and user support.",
+            "skills": [
+              {
+                "name": "Systems, Directories & M365 (Windows Server 2012–2025, Linux/Bash, Active Directory, GPO, WSUS, PAW, Microsoft 365: Teams, SharePoint, OneDrive, Outlook, Loop)",
+                "level": "Operational",
+                "sources": [
+                  "OpenClassrooms",
+                  "BUT R&T",
+                  "CTI Apprenticeship",
+                  "Smef Azur CDI"
+                ]
+              },
+              {
+                "name": "Virtualization, Cloud & Hosting (Hyper-V, VMware ESXi, iDRAC, Proxmox, VirtualBox, hybrid Azure, OVH/Dolibarr/MySQL; Docker, K8s, Packer, Terraform basics)",
+                "level": "Operational",
+                "sources": [
+                  "BUT R&T",
+                  "CTI Apprenticeship",
+                  "Smef Azur CDI"
+                ]
+              },
+              {
+                "name": "Deployment, Fleet (ITAM) & Support (MDT, FOG, Pulse, inventory/license management, Zammad & ClearQuest ticketing, Tier 1–3 support)",
+                "level": "Advanced",
+                "sources": [
+                  "Town Hall Internship",
+                  "CTI Apprenticeship",
+                  "Smef Azur CDI"
+                ]
+              }
+            ],
+            "showInPdf": true
+          },
+          {
+            "id": "comp-dev-auto",
+            "title": "Development, Automation & AI",
+            "subtitle": "Scripting, web, no-code & agentic AI",
+            "summary": "Administrative task automation, web/mobile tooling development, and integration of no-code and AI solutions.",
+            "skills": [
+              {
+                "name": "Scripting & Automation (PowerShell, Bash, Python, Power Automate, Zapier, Airtable)",
+                "level": "Operational",
+                "sources": [
+                  "OpenClassrooms",
+                  "BUT R&T",
+                  "CTI Apprenticeship",
+                  "Smef Azur CDI"
+                ]
+              },
+              {
+                "name": "Web & Mobile Development (HTML5, CSS3, JavaScript, PHP, React, TypeScript, Three.js, GitHub Actions, Java Android Studio, REST APIs)",
                 "level": "Hands-on",
-                "sources": ["BUT R&T", "BUT Projects", "Smef Azur CDI"]
+                "sources": [
+                  "BUT R&T",
+                  "BUT Projects",
+                  "THE ORB Project"
+                ]
+              },
+              {
+                "name": "Databases & Agentic AI (SQLite, MySQL, Microsoft Copilot in agentic mode for diagnostics and procedures)",
+                "level": "Hands-on",
+                "sources": [
+                  "BUT R&T",
+                  "BUT Projects",
+                  "Smef Azur CDI"
+                ]
               }
             ],
             "showInPdf": true
@@ -1141,32 +1459,44 @@
           {
             "id": "comp-gestion-sciences",
             "title": "Project Management & Science",
-            "subtitle": "Delivery, vendor coordination & scientific rigor",
-            "summary": "End-to-end technical project delivery from vendor quotes to handover documentation, grounded in scientific methodology.",
+            "subtitle": "IT delivery, pre-sales & experimental rigor",
+            "summary": "End-to-end technical project delivery from requirements to production, backed by a strong scientific background.",
             "skills": [
               {
-                "name": "Project Management & Methodology (specs, Gantt, RACI, risk analysis, Agile, eco-responsibility, vendor quotes, handover docs)",
-                "level": "Advanced",
+                "name": "IT Project Delivery (specifications, Gantt, RACI matrix, risk analysis, Agile/Scrum, Monday tracking)",
+                "level": "Operational",
                 "sources": [
-                  "B.Sc. SVT",
                   "BUT R&T",
                   "BUT Projects",
+                  "Legend Cup",
                   "CTI Apprenticeship"
                 ]
               },
               {
-                "name": "Scientific Culture & Environment (experimental design, lab protocols, applied statistics, ecology)",
-                "level": "Advanced",
-                "sources": ["B.Sc. SVT", "Arthropologia Internship"]
+                "name": "Pre-Sales, Vendors & Documentation (market studies, quote comparisons, jury defenses, technical handover documentation)",
+                "level": "Operational",
+                "sources": [
+                  "Legend Cup",
+                  "CTI Apprenticeship",
+                  "Smef Azur CDI"
+                ]
+              },
+              {
+                "name": "Scientific Method & Environment (experimental protocols, applied statistics, ecology, naturalist surveys)",
+                "level": "Operational",
+                "sources": [
+                  "B.Sc. SVT",
+                  "Arthropologia Internship"
+                ]
               }
             ],
-            "showInPdf": false
+            "showInPdf": true
           },
           {
             "id": "comp-soft-skills",
             "title": "Soft Skills",
             "subtitle": "Professional posture & collaboration",
-            "summary": "Interpersonal and analytical strengths proven in mission-critical IT environments and user-facing projects.",
+            "summary": "Interpersonal and analytical strengths proven in demanding technical environments, team projects, and user enablement.",
             "skills": [
               {
                 "name": "Methodical Diagnostics & Troubleshooting (OSI model, log analysis)",
@@ -1179,55 +1509,33 @@
                 ]
               },
               {
+                "name": "Pedagogy, Simplification & User Enablement",
+                "level": "Core",
+                "sources": [
+                  "B.Sc. SVT",
+                  "BUT Projects",
+                  "CTI Apprenticeship",
+                  "Smef Azur CDI"
+                ]
+              },
+              {
                 "name": "Analysis, Synthesis & Critical Thinking",
                 "level": "Core",
                 "sources": [
                   "B.Sc. SVT",
                   "BUT R&T",
                   "BUT Projects",
-                  "CTI Apprenticeship",
-                  "Smef Azur CDI"
+                  "CTI Apprenticeship"
                 ]
               },
               {
-                "name": "Pedagogy & Change Enablement",
+                "name": "Collaboration, Adaptability & Continuous Learning",
                 "level": "Core",
                 "sources": [
                   "B.Sc. SVT",
-                  "Arthropologia Internship",
-                  "CTI Apprenticeship",
-                  "Smef Azur CDI"
-                ]
-              },
-              {
-                "name": "Written & Verbal Communication (procedures, BCP/DRP, briefings)",
-                "level": "Core",
-                "sources": [
-                  "B.Sc. SVT",
+                  "OpenClassrooms",
                   "BUT R&T",
-                  "BUT Projects",
-                  "CTI Apprenticeship",
-                  "Smef Azur CDI"
-                ]
-              },
-              {
-                "name": "Organization, Autonomy & Prioritization",
-                "level": "Core",
-                "sources": [
-                  "B.Sc. SVT",
-                  "BUT Projects",
-                  "CTI Apprenticeship",
-                  "Smef Azur CDI"
-                ]
-              },
-              {
-                "name": "Teamwork, Adaptability & Continuous Learning",
-                "level": "Core",
-                "sources": [
-                  "B.Sc. SVT",
-                  "Pre-BUT",
-                  "BUT R&T",
-                  "BUT Projects",
+                  "TryHackMe",
                   "CTI Apprenticeship",
                   "Smef Azur CDI"
                 ]
@@ -1240,39 +1548,59 @@
       "certifications": {
         "categoryId": "certifications",
         "sectionKind": "certification",
-        "intro": "Industry-recognized certifications in cybersecurity, networking, and languages.",
+        "intro": "Technical certifications in cybersecurity and networking, complemented by language credentials.",
         "items": [
           {
             "id": "cert-csna",
             "title": "Stormshield — CSNA",
             "subtitle": "Certified Stormshield Network Administrator",
-            "badge": "Earned · 2026",
+            "badge": "Earned",
             "period": "2026",
             "summary": "Validates administration, filtering policies, VPN tunnels, and operational maintenance of Stormshield Network Security firewalls.",
-            "tags": ["Firewall", "Stormshield", "Perimeter Security"],
+            "tags": [
+              "Stormshield",
+              "Firewall",
+              "Perimeter Security"
+            ],
             "showInPdf": true
           },
           {
             "id": "cert-ccna",
             "title": "Cisco — CCNA 1, 2 & 3 v7",
             "subtitle": "Cisco Networking Academy",
-            "badge": "Earned · 2024–2025",
+            "badge": "Earned",
             "period": "2024 – 2025",
             "summary": "Completed all 3 official Cisco modules: Introduction to Networks (CCNA 1, 2024), Switching, Routing & Wireless Essentials (CCNA 2, 2024), and Enterprise Networking, Security & Automation (CCNA 3, 2025).",
-            "tags": ["CCNA 1 v7", "CCNA 2 v7", "CCNA 3 v7", "Cisco"],
+            "tags": [
+              "CCNA 1 v7",
+              "CCNA 2 v7",
+              "CCNA 3 v7",
+              "Cisco"
+            ],
             "showInPdf": true
           },
           {
-            "id": "cert-langues",
-            "title": "TOEIC (English) & Projet Voltaire (French)",
+            "id": "cert-langues-français",
+            "title": "Projet Voltaire",
             "subtitle": "Language Certifications",
-            "badge": "2024 – 2026",
-            "period": "2024 – 2026",
-            "summary": "Technical and professional English certified by TOEIC (2026 — Score: [to be completed]) and written French proficiency certified by Projet Voltaire (2024 — Score: [to be completed]).",
+            "badge": "Earned (754 pts)",
+            "period": "2024",
+            "summary": "Written French proficiency certified by Projet Voltaire.",
+            "tags": [
+              "Projet Voltaire"
+            ],
+            "showInPdf": true
+          },
+          {
+            "id": "cert-langues-anglais",
+            "title": "TOEIC",
+            "subtitle": "Language Certifications",
+            "badge": "Earned (850 pts)",
+            "period": "2026",
+            "summary": "Technical and professional English (B2 level) certified by TOEIC.",
             "tags": [
               "TOEIC 2026",
-              "Projet Voltaire 2024",
-              "Professional English"
+              "English B2"
             ],
             "showInPdf": true
           }
@@ -1281,12 +1609,12 @@
       "contact": {
         "categoryId": "contact",
         "sectionKind": "contact",
-        "intro": "Let's connect to discuss networking, systems, or cybersecurity opportunities.",
+        "intro": "Let's connect to discuss networking, systems, or cybersecurity projects.",
         "items": [
           {
             "id": "contact-liens",
             "title": "Contact & Profiles",
-            "subtitle": "Avignon, France · Driver's license & vehicle",
+            "subtitle": "Avignon (84), France · Driver's license & vehicle",
             "summary": "Reach out directly by email or explore my professional and technical profiles below.",
             "links": [
               {

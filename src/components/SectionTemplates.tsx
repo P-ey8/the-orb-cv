@@ -107,6 +107,24 @@ function ActionLinkList({ links }: { links?: readonly CvActionLink[] }) {
   );
 }
 
+function splitSkillLabel(raw: string): {
+  title: string;
+  details: string | null;
+} {
+  const trimmed = raw.trim();
+  if (!trimmed.endsWith(')')) {
+    return { title: trimmed, details: null };
+  }
+  const openIdx = trimmed.indexOf('(');
+  if (openIdx <= 0) {
+    return { title: trimmed, details: null };
+  }
+  return {
+    title: trimmed.slice(0, openIdx).trim(),
+    details: trimmed.slice(openIdx + 1, -1).trim(),
+  };
+}
+
 function ContactLegalNotice({ locale }: { locale: Locale }) {
   const [open, setOpen] = useState(false);
   const triggerRef = useRef<HTMLButtonElement | null>(null);
@@ -227,21 +245,31 @@ export function SectionTemplate({
           <p className="subcategory-panel__summary">{entry.summary}</p>
           {entry.skills && entry.skills.length > 0 ? (
             <div className="tpl-skill-grid">
-              {entry.skills.map((skill) => (
-                <div key={skill.name} className="tpl-skill-card">
-                  <span className="tpl-skill-card__name">{skill.name}</span>
-                  <span className="tpl-skill-card__level">{skill.level}</span>
-                  {skill.sources && skill.sources.length > 0 ? (
-                    <div className="tpl-skill-card__sources">
-                      {skill.sources.map((src) => (
-                        <span key={src} className="tpl-skill-card__source">
-                          {src}
-                        </span>
-                      ))}
+              {entry.skills.map((skill) => {
+                const { title, details } = splitSkillLabel(skill.name);
+                return (
+                  <div key={skill.name} className="tpl-skill-card">
+                    <div className="tpl-skill-card__head">
+                      <span className="tpl-skill-card__name">{title}</span>
+                      <span className="tpl-skill-card__level">
+                        {skill.level}
+                      </span>
                     </div>
-                  ) : null}
-                </div>
-              ))}
+                    {details ? (
+                      <p className="tpl-skill-card__details">{details}</p>
+                    ) : null}
+                    {skill.sources && skill.sources.length > 0 ? (
+                      <div className="tpl-skill-card__sources">
+                        {skill.sources.map((src) => (
+                          <span key={src} className="tpl-skill-card__source">
+                            {src}
+                          </span>
+                        ))}
+                      </div>
+                    ) : null}
+                  </div>
+                );
+              })}
             </div>
           ) : null}
           {isJojoUnlocked ? (
