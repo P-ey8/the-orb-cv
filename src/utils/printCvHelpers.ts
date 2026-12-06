@@ -33,26 +33,21 @@ function capitalizeFirst(value: string): string {
     return value;
   }
   const first = value.charAt(0);
+  const second = value.charAt(1);
+  // Préserve la casse des marques/sigles en camelCase (ex. « iPhone », « iDRAC », « iOS »)
+  if (
+    second &&
+    first === first.toLocaleLowerCase('fr-FR') &&
+    second !== second.toLocaleLowerCase('fr-FR')
+  ) {
+    return value;
+  }
   const upper = first.toLocaleUpperCase('fr-FR');
   return `${upper}${value.slice(1)}`;
 }
 
 function normalizeSkillTag(rawPart: string): string {
-  const cleaned = rawPart
-    .replace(/^notions\s+/i, '')
-    .replace(/\s+en mode agentique.*$/i, ' · IA agentique')
-    .replace(/\s+in agentic mode.*$/i, ' · Agentic AI')
-    .replace(/\s+sur site et télétravail$/i, '')
-    .replace(/\s+on-site and remote$/i, '')
-    .replace(/^configuration\s+/i, '')
-    .replace(/^déploiement\s+~?\d+\s+/i, 'Déploiement ')
-    .replace(/^~?\d+\s+iPhone\s+rollout$/i, 'iOS Rollout')
-    .replace(/^installation\/migration\s+/i, 'Migration ')
-    .replace(/^Microsoft 365\s*:\s*/i, 'M365 ')
-    .replace(/[()]/g, '')
-    .trim();
-
-  return capitalizeFirst(cleaned);
+  return capitalizeFirst(rawPart.trim());
 }
 
 /**
@@ -81,8 +76,13 @@ function extractTrailingParenthetical(raw: string): string | null {
 }
 
 /**
- * Extrait des tags courts, uniformes et capitalisés pour la colonne latérale,
+ * Extrait des tags uniformes et capitalisés pour la colonne latérale du CV PDF,
  * avec une alternance régulière 1 tag sur 2 en couleur d'accent.
+ *
+ * Règle unique & transparente (aucune réécriture cachée) :
+ * 1. Si `skill.pdfTags` est renseigné, on utilise exactement cette liste.
+ * 2. Sinon, on extrait le contenu entre les dernières parenthèses `(...)`, découpé par `,` ou `;`.
+ * 3. S'il n'y a pas de parenthèses finales, on conserve `skill.name` tel quel.
  */
 export function extractSkillTags(
   skills: readonly CvSkillItem[],
@@ -90,30 +90,33 @@ export function extractSkillTags(
   const labels: string[] = [];
   const seen = new Set<string>();
 
+  const pushUnique = (rawPart: string) => {
+    const label = normalizeSkillTag(rawPart);
+    const key = label.toLowerCase();
+    if (label.length > 0 && !seen.has(key)) {
+      seen.add(key);
+      labels.push(label);
+    }
+  };
+
   for (const skill of skills) {
+    if (skill.pdfTags && skill.pdfTags.length > 0) {
+      for (const explicitTag of skill.pdfTags) {
+        pushUnique(explicitTag);
+      }
+      continue;
+    }
+
     const raw = skill.name.trim();
     const inner = extractTrailingParenthetical(raw);
 
     if (inner !== null) {
-      const parts = inner
-        .split(/[,;]/)
-        .map((part) => normalizeSkillTag(part))
-        .filter((part) => part.length > 0);
-
-      for (const label of parts) {
-        const key = label.toLowerCase();
-        if (!seen.has(key)) {
-          seen.add(key);
-          labels.push(label);
-        }
+      const parts = inner.split(/[,;]/);
+      for (const part of parts) {
+        pushUnique(part);
       }
     } else {
-      const label = normalizeSkillTag(raw);
-      const key = label.toLowerCase();
-      if (label.length > 0 && !seen.has(key)) {
-        seen.add(key);
-        labels.push(label);
-      }
+      pushUnique(raw);
     }
   }
 

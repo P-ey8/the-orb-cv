@@ -73,6 +73,11 @@ export interface CvSkillItem {
   name: string;
   level: string;
   sources?: readonly string[];
+  /**
+   * Tags explicites pour le CV PDF A4 (optionnel).
+   * S'il est omis, le PDF extrait automatiquement le contenu entre les dernières parenthèses `(...)` de `name`.
+   */
+  pdfTags?: readonly string[];
 }
 
 /**
